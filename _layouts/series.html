@@ -113,7 +113,9 @@ layout: default
 					{%- assign stationDateStr = station.date | date: "%Y-%m-%d" -%}
 
 					{%- assign displayResults = '' -%}
-					{%- if stationDateStr < today -%}
+					{%- comment %} Rain dates never have results, even once the date has passed {% endcomment -%}
+					{%- assign stationNameLower = station.name | downcase | strip -%}
+					{%- if stationDateStr < today and stationNameLower != "rain date" -%}
 					  {%- assign displayResults = 'display-results' -%}
 					{%- endif -%}
 
@@ -142,6 +144,7 @@ layout: default
 
           {%- assign seriesPath = page.url -%}
 
+          {% if stationNameLower != "rain date" %}
           <div class="series-results">
             <div><strong>Latest results: </strong>
               <a href="/results{{ seriesPath }}?&course={{ station.name }}" target="_blank" style="padding-right: 0.25em">All</a>
@@ -150,6 +153,7 @@ layout: default
               <a href="/results{{ seriesPath }}?&course={{ station.name }}&gender=M" target="_blank" style="padding-right: 0.25em">Men</a>
             </div>
           </div>
+          {% endif %}
 
           {% if station.parking %}
             <div class="series-location">
