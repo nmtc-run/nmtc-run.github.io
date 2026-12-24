@@ -19,13 +19,15 @@ races:
     time: 6:00 PM
   - course: hartley
     date: 2027-09-08
-    time: 6:00 PM
+    time: 5:30 PM
+    note: 'Practice note: meet at the lower lot.'
   - course: browns-point
     date: 2027-09-15
     time: 6:00 PM
   - course: rock-hill
     date: 2027-09-22
     time: 6:00 PM
+    cancelled: true
   - course: pine-valley
     date: 2027-09-29
     time: 6:00 PM
