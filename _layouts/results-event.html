@@ -58,7 +58,7 @@ layout: default
 	<div class="" style="height:3em;">&nbsp;</div>
 	<h1 id="course-records">Course records</h1>
 	<table id="courseRecordsTable" class="display stripe"></table>
-	{%- if page.permalink contains "voyageur" -%}
+	{%- if page.recordsSince -%}
 		<br>
 		<p>
 			Course records begin in 1986. We exclude results from 1982 to 1985 because the course was 48 miles in those years, not 50.
@@ -68,199 +68,172 @@ layout: default
 	<h1 id="past-champions">Past champions</h1>
 	<table id="pastChampionsTable" class="display stripe"></table>
 
-	{% if page.mostFinishes1000 %} 
+	{% if page.thousandMiles %} 
 		<div class="" style="height:2em;">&nbsp;</div>
 		<h1 id="top-finishers-1000">1,000 Mile Club</h1>
-		<table id="mostFinishes1000Table" class="display stripe"></table>		
+		<table id="thousandMilesTable" class="display stripe"></table>		
 	{% endif %}
 	
 	<div class="" style="height:2em;">&nbsp;</div>
 	<h1 id="top-finishers">500 Mile Club</h1>
-	<table id="mostFinishesTable" class="display stripe"></table>	
+	<table id="fiveHundredMilesTable" class="display stripe"></table>	
 
 	<div class="" style="height:2em;">&nbsp;</div>
 	{{ content }}
 </div>
 
 <script>
-	const allResults = '{{ page.allResults }}';
+	// Everything on this page comes from the results in _data, by way of
+	// {{ page.results }}. There is nothing else to keep up to date.
+	const RECORD_AGES = [
+	  ["Open", 0, 999], ["U17", 1, 17], ["18-29", 18, 29], ["30-39", 30, 39],
+	  ["40-49", 40, 49], ["50-59", 50, 59], ["60-69", 60, 69], ["70+", 70, 999]
+	];
+	const RECORDS_SINCE = {{ page.recordsSince | default: 0 }};
 
-  $(document).ready(function() {
-    $.getJSON(allResults + "?nocache=" + new Date().getTime(), function(data) {
+	$(document).ready(function() {
+	  $.getJSON("{{ page.results }}?v={{ site.time | date: '%s' }}", function(years) {
+	    const results = readResults(years);
+	    showFinishers(results);
+	    showRecords(results);
+	    showChampions(results);
+	    showClub("#fiveHundredMilesTable", results, {{ page.fiveHundredMiles }}, {{ page.thousandMiles | default: 'Infinity' }});
+	    {% if page.thousandMiles %}showClub("#thousandMilesTable", results, {{ page.thousandMiles }}, Infinity);{% endif %}
+	  });
+	});
 
-      // Transform data
-      const rows = data.map(runner => {
-        let timeStr = runner.time;
-        // If it's an ISO string, convert it to HH:MM:SS. The spreadsheet it
-        // came from wrote it 6 hours ahead, whatever the visitor's time zone
-        if (runner.time && runner.time.includes("T")) {
-          const date = new Date(new Date(runner.time) - 6 * 60 * 60 * 1000);
-          if (!isNaN(date)) {
-            timeStr = date.toISOString().slice(11, 19);
-          }
-        }
-        return [
-          runner.year,
-          runner.place,          
-          runner.genderPlace,
-          runner.first,
-          runner.last,
-          timeStr,
-          runner.age,
-          runner.gender,
-          runner.finishNumber
-        ];
-      });
+	// Every finish, oldest year first, with its gender place and finish number
+	function readResults(years) {
+	  const results = [], finishes = {};
+	  Object.keys(years).sort().forEach(year => {
+	    const genders = {};
+	    years[year]
+	      .map(row => ({ ...row, year: Number(year), place: Number(row.place), age: Number(row.age) || "" }))
+	      .sort((a, b) => a.place - b.place)
+	      .forEach(row => {
+	        row.first = row.first || "";
+	        row.last = row.last || "";
+	        row.name = `${row.first} ${row.last}`.trim();
+	        // person is only there to tell apart two people with the same name
+	        row.runner = `${row.name.toLowerCase()} ${row.person || 0}`;
+	        row.genderPlace = genders[row.gender] = (genders[row.gender] || 0) + 1;
+	        row.finishNumber = finishes[row.runner] = (finishes[row.runner] || 0) + 1;
+	        const [hours, minutes, seconds] = row.time.split(":").map(Number);
+	        row.seconds = hours * 3600 + minutes * 60 + seconds;
+	        results.push(row);
+	      });
+	  });
+	  return results;
+	}
 
-      const table = $('#resultsTable').DataTable({
-        data: rows,
-        columns: [
-          { title: "Year" },
-          { title: "P" },          
-          { title: "GP" },
-          { title: "First" },
-          { title: "Last" },
-          { title: "Time" },
-          { title: "Age" },
-          { title: "G" },
-          { title: "#Fin" }
-        ],
-        pageLength: 10,
-        order: [[0, 'desc']],
-        dom: '<"top-controls"lf>rt<"bottom"ip>', // custom wrapper
-        autoWidth: false, // prevent DataTables from auto-picking padding columns
-			  columnDefs: [
-			    // Tell columns 4 and 5 that they can expand
-			    { targets: [3, 4], width: "20%" },
+	function showFinishers(results) {
+	  const text = $.fn.dataTable.render.text();
+	  const rows = [...results]
+	    .sort((a, b) => b.year - a.year || a.place - b.place)
+	    .map(row => [
+	      row.year, row.place, row.genderPlace, row.first, row.last, row.time,
+	      row.age, row.gender, row.finishNumber
+	    ]);
+	  const table = $('#resultsTable').DataTable({
+	    data: rows,
+	    columns: [
+	      { title: "Year" },
+	      { title: "P" },
+	      { title: "GP" },
+	      { title: "First", render: text },
+	      { title: "Last", render: text },
+	      // 9:59:59 is before 10:00:00
+	      { title: "Time", render: (time, use) => use === "sort" ? time.padStart(8, "0") : time },
+	      { title: "Age" },
+	      { title: "G" },
+	      { title: "#Fin" }
+	    ],
+	    pageLength: 10,
+	    order: [[0, 'desc']],
+	    dom: '<"top-controls"lf>rt<"bottom"ip>', // custom wrapper
+	    autoWidth: false, // prevent DataTables from auto-picking padding columns
+	    columnDefs: [
+	      // The names can expand. The rest fit their content
+	      { targets: [3, 4], width: "20%" },
+	      { targets: [0, 1, 2, 5, 6, 7, 8], width: "1%" }
+	    ]
+	  });
 
-			    // Tell other columns to fit content only
-			    { targets: [0,1,2,5,6,7,8], width: "1%" }
-			  ]
-      });
+	  // Move DataTables controls into the same row as the dropdowns
+	  const wrapper = $('#resultsTable_wrapper');
+	  $('.filters')
+	    .append(wrapper.find('.dataTables_length'))
+	    .append(wrapper.find('.dataTables_filter'))
+	    .css({
+	      display: 'flex',
+	      'flex-wrap': 'wrap',
+	      'align-items': 'center',
+	      'gap': '1rem',
+	      'margin-bottom': '0.5rem'
+	    });
 
-      // Move DataTables controls into your custom .filters div
-		  const dataTableWrapper = $('#resultsTable_wrapper');
-		  const length = dataTableWrapper.find('.dataTables_length');
-		  const filter = dataTableWrapper.find('.dataTables_filter');
-
-		  // Append them into the same row as your dropdowns
-  		$('.filters').append(length).append(filter);
-
-  		// Optional: tweak CSS for alignment
-		  $('.filters').css({
-		    display: 'flex',
-		    'flex-wrap': 'wrap',
-		    'align-items': 'center',
-		    'gap': '1rem',
-		    'margin-bottom': '0.5rem'
-		  });
-
-      // Populate filter dropdowns
-      function populateFilter(selector, colIndex) {
-        const unique = new Set(table.column(colIndex).data().toArray());
-        [...unique].sort().forEach(val => {
-          $(selector).append(`<option value="${val}">${val}</option>`);
-        });
-      }
-      populateFilter("#yearFilter", 0);
-      populateFilter("#genderFilter", 7);
-
-      // Hook up filters
-      $('#yearFilter').on('change', function() {
-        table.column(0).search(this.value).draw();
-      });
-      $('#genderFilter').on('change', function() {
-        table.column(7).search(this.value).draw();
-      })
-    });
-  });
-
-  // ------- Helper to load + initialize a simple DataTable -------
-	function loadSimpleTable(jsonUrl, tableSelector, columns, columnDefs) {
-	  $.getJSON(jsonUrl + "?nocache=" + new Date().getTime(), function(data) {
-
-	    // Convert objects into row arrays
-	    const rows = data.map(obj => columns.map(col => obj[col] ?? ""));
-
-	    $(tableSelector).DataTable({
-	      data: rows,
-	      columns: columns.map(col => ({ title: col.replace(/^\w/, c => c.toUpperCase()) })),
-	      paging: false,
-	      searching: false,
-	      info: false,
-	      ordering: false,
-	      autoWidth: !!columnDefs,
-	      columnDefs: columnDefs
+	  [["#yearFilter", 0], ["#genderFilter", 7]].forEach(([selector, column]) => {
+	    [...new Set(table.column(column).data().toArray())].sort().forEach(value => {
+	      $(selector).append(`<option value="${value}">${value}</option>`);
+	    });
+	    $(selector).on('change', function() {
+	      table.column(column).search(this.value).draw();
 	    });
 	  });
 	}
 
-	$(document).ready(function () {
+	// The best result for each gender, as "Ann Lee 3:27:04"
+	function best(results, isBetter) {
+	  return ["M", "W", "X"].map(gender => results
+	    .filter(row => row.gender === gender)
+	    .reduce((found, row) => !found || isBetter(row, found) ? row : found, null));
+	}
 
-	  // 1. Course Records
-	  loadSimpleTable(
-	    "{{ page.courseRecords }}",
-	    "#courseRecordsTable",
-	    ["category", "men", "women", "nonbinary"],
-	    [
-		    { targets: [1, 2, 3], width: "20%" }, // cols 2, 3, 4 can expand
-		    { targets: [0], width: "1%" } // col 1 fit content only
-		  ]
-	  );
+	function showRecords(results) {
+	  results = results.filter(row => row.year >= RECORDS_SINCE);
+	  showTable("#courseRecordsTable", ["Category", "Men", "Women", "Nonbinary"],
+	    RECORD_AGES.map(([category, from, to]) => [
+	      category,
+	      ...best(
+	        results.filter(row => row.age >= from && row.age <= to),
+	        (row, found) => row.seconds < found.seconds
+	      ).map(row => row ? `${row.name} ${row.time} (${row.year})` : "")
+	    ]), [{ targets: [1, 2, 3], width: "20%" }, { targets: [0], width: "1%" }]);
+	}
 
-	  // 2. Past Champions
-	  loadSimpleTable(
-	    "{{ page.pastChampions }}",
-	    "#pastChampionsTable",
-	    ["year", "men", "women", "nonbinary"],
-	    [
-		    // Tell columns 2, 3, and 4 that they can expand
-		    { targets: [1, 2, 3], width: "20%" },
+	function showChampions(results) {
+	  const years = [...new Set(results.map(row => row.year))];
+	  showTable("#pastChampionsTable", ["Year", "Men", "Women", "Nonbinary"],
+	    years.map(year => [
+	      year,
+	      ...best(
+	        results.filter(row => row.year === year),
+	        (row, found) => row.place < found.place
+	      ).map(row => row ? `${row.name} ${row.time}` : "")
+	    ]), [{ targets: [1, 2, 3], width: "20%" }, { targets: [0], width: "1%" }]);
+	}
 
-		    // Tell other columns to fit content only
-		    { targets: [0], width: "1%" }
-		  ]
-	  );
+	// Everyone with at least this many finishes, but fewer than the next club
+	function showClub(selector, results, from, next) {
+	  const runners = {};
+	  results.forEach(row => (runners[row.runner] = runners[row.runner] || []).push(row));
+	  const rows = Object.values(runners)
+	    .filter(finishes => finishes.length >= from && finishes.length < next)
+	    .map(finishes => ({ count: finishes.length, first: finishes[0], last: finishes[finishes.length - 1] }))
+	    .sort((a, b) => b.count - a.count || b.last.year - a.last.year || a.first.year - b.first.year)
+	    .map(({ count, first, last }) => [last.name, `${count} (${first.year} - ${last.year})`]);
+	  showTable(selector, ["Name", "Finishes"], rows, [{ targets: [0, 1], width: "50%" }]);
+	}
 
-	  // 3. Most Finishes
-	  loadSimpleTable(
-	    "{{ page.mostFinishes }}",
-	    "#mostFinishesTable",
-	    [
-	      "name",
-	      "finishes",
-	    ],
-	    [
-		    // Tell columns 2, 3, and 4 that they can expand
-		    { targets: [1], width: "50%" },
-
-		    // Tell other columns to fit content only
-		    { targets: [0], width: "50%" }
-		  ]
-	  );
-
-	  const mostFinishes1000 = "{{ page.mostFinishes1000 }}"; 
-
-	  if (mostFinishes1000) {
-	  	// 3. Voyageur's 1,000 Mile Club
-		  loadSimpleTable(
-		    mostFinishes1000,
-		    "#mostFinishes1000Table",
-		    [
-		      "name",
-		      "finishes",
-		    ],
-	    [
-		    // Tell columns 2, 3, and 4 that they can expand
-		    { targets: [1], width: "50%" },
-
-		    // Tell other columns to fit content only
-		    { targets: [0], width: "50%" }
-		  ]
-		  );
-	  }
-
-	  
-
-	});
+	function showTable(selector, titles, rows, columnDefs) {
+	  $(selector).DataTable({
+	    data: rows,
+	    columns: titles.map(title => ({ title, render: $.fn.dataTable.render.text() })),
+	    paging: false,
+	    searching: false,
+	    info: false,
+	    ordering: false,
+	    columnDefs
+	  });
+	}
 </script>

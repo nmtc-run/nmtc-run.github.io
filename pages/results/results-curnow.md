@@ -4,10 +4,9 @@ title: Curnow Results
 description: Historical results and course records for the Eugene Curnow Trail Marathon 
 permalink: /results/curnow
 useDataTables: true 
-allResults: /results/Curnow/all-results.json
-courseRecords: /results/Curnow/course-records.json
-pastChampions: /results/Curnow/past-champions.json
-mostFinishes: /results/Curnow/most-finishes.json
+results: /results/curnow.json
+# How many finishes earn the 500 Mile Club
+fiveHundredMiles: 20
 
 # Content added below will appear in the *footer* of the results page. 
 ---
