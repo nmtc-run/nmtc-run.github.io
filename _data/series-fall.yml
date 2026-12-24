@@ -28,8 +28,8 @@ races:
     date: 2027-09-22
     time: 6:00 PM
     cancelled: true
-  - course: pine-valey
-    date: 2027-09-31
+  - course: pine-valley
+    date: 2027-09-29
     time: 6:00 PM
   - course: rolling-stone
     date: 2027-10-03
