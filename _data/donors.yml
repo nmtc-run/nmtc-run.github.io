@@ -103,6 +103,8 @@
       url: https://example.com
     - name: Second Shop
       url:
+- person: Racertron Added
+  places:
 - person:
   places:
     - name: Red Skeleton
@@ -145,9 +147,9 @@
   places:
     - name: Trailfitters
       url: https://trailfitters.com/
+- person: Volunteer Added
+  places:
 - person:
   places:
     - name: Wild State Cider
       url: https://wildstatecider.com/
-- person: Volunteer Added
-  places:
