@@ -1,0 +1,145 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# Who gives prizes for the Spring and Fall Series. The website lists them from
+# A to Z, such as "Rod Raymond of Burrito Union and Fitger's Brewhouse".
+# Each needs a person, one or more places, or both. A url can be left out.
+
+- person:
+  places:
+    - name: Adventure Running Co
+      url: https://www.adventurerunningco.com/
+- person:
+  places:
+    - name: Amsoil, Inc
+      url: https://www.amsoil.com/
+- person:
+  places:
+    - name: Austin-Jarrow
+      url: https://www.austin-jarrow.com/
+- person: Benjamin Welch
+  places:
+    - name: North Shore Ballroom
+      url: https://northshoreballroom.dance/
+- person:
+  places:
+    - name: Brewhouse Triathlon
+      url: https://www.brewhousetriathlon.com/
+    - name: Great Lake Superior Swim
+      url: https://www.greatlakesuperiorswim.com/
+- person:
+  places:
+    - name: Burgers Shoes & Repair
+      url: https://www.burgershoes.com/
+- person:
+  places:
+    - name: Chester Bowl
+      url: https://www.chesterbowl.org/
+- person:
+  places:
+    - name: Dick's Sporting Goods
+      url: https://stores.dickssportinggoods.com/mn/duluth/
+- person:
+  places:
+    - name: Duluth Area YMCA
+      url: https://www.ymca.org/locations/duluth-area-family-ymca-downtown-branch
+- person:
+  places:
+    - name: Duluth Running Company
+      url: https://duluthrunning.com/
+- person: Jamison and Lisa Swift
+  places:
+    - name: Fire Tower Trail Races
+      url: https://firetowertrailraces.com/
+    - name: St. Croix 40
+      url: https://stcroixwinterultra.com/about-us/
+- person: John Storkamp
+  places:
+    - name: Rocksteady Running
+      url: https://www.rocksteadyrunning.com/
+- person:
+  places:
+    - name: Kari Toyota
+      url: https://www.karitoyota.com/
+- person: Kim & Andy Holak
+  places:
+    - name: Wild Duluth Races
+      url: https://www.wildduluthraces.com/
+    - name: Duluth Winter Trailrunning Series
+      url: https://www.duluthwintertrailseries.com/
+- person:
+  places:
+    - name: Lester Amity Chalet
+      url:
+- person:
+  places:
+    - name: Lisa Byrne
+      url: https://www.theduluthrundown.com/tag/lisa-byrne/
+- person:
+  places:
+    - name: Marquette Trail 50
+      url: https://www.marquettetrail50.com/
+- person:
+  places:
+    - name: Mike Ward
+      url: https://mikeward.cool/
+- person:
+  places:
+    - name: Minnesota Voyageur Trail Ultra
+      url: /voyageur
+    - name: Curnow Marathon
+      url: /curnow
+- person: Nikk Adams
+  places:
+    - name: Trail Life Coaching, NCTRaces
+      url: https://www.traillifellc.com/about
+- person:
+  places:
+    - name: Northwest Outlet
+      url: https://www.northwestoutlet.com/
+- person:
+  places:
+    - name: Red Skeleton
+      url:
+- person: Rod Raymond
+  places:
+    - name: Burrito Union
+      url: https://burritounion.com/
+    - name: Fitger's Brewhouse
+      url: https://fitgersbrewhouse.com/
+    - name: The Rathskeller
+      url: https://rathskellerduluth.com/
+    - name: The Brewhouse Beer Store
+      url: https://store.fitgersbrewhouse.com/
+- person: Ron Hendrickson
+  places:
+- person: Siiri Morse
+  places:
+    - name: Grand Traverse
+      url: https://grandtraverseduluth.com/
+    - name: Midnight Sun
+      url: https://www.mnspas.com/
+- person:
+  places:
+    - name: Ski Hut
+      url: https://www.skihut.com/
+- person:
+  places:
+    - name: Streetcar Kitchen & Pub
+      url: https://streetcarkitchenandpub.toast.site/
+- person:
+  places:
+    - name: Superior Hiking Trail Association
+      url: https://superiorhiking.org/
+- person:
+  places:
+    - name: Tortoise & Hare
+      url: https://tortoiseharefootwear.com/
+- person:
+  places:
+    - name: Trailfitters
+      url: https://trailfitters.com/
+- person:
+  places:
+    - name: Wild State Cider
+      url: https://wildstatecider.com/
