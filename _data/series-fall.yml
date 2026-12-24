@@ -14,6 +14,7 @@ races:
   - course: lester-park
     date: 2027-08-25
     time: 6:00 PM
+    note: Practice note.
   - course: zapps-loop
     date: 2027-09-02
     time: 6:00 PM
