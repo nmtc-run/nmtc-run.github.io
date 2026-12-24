@@ -1,0 +1,35 @@
+{%- comment -%}
+  What a series' schedule adds up to, for the season in `include.season`:
+  facts_dates ("April to June, 2027"), facts_distance ("5.5 to 16 km"), and
+  facts_count ("Six"). Rain dates and cancelled races don't count.
+{%- endcomment -%}
+{%- assign facts_file = "series-" | append: include.season -%}
+{%- assign facts_races = site.data[facts_file].races | sort: "date" -%}
+{%- assign facts_number = 0 -%}
+{%- assign facts_first = nil -%}
+{%- assign facts_last = nil -%}
+{%- assign facts_short = nil -%}
+{%- assign facts_long = nil -%}
+{%- for race in facts_races -%}
+  {%- if race.course == "rain-date" or race.cancelled -%}{%- continue -%}{%- endif -%}
+  {%- assign facts_number = facts_number | plus: 1 -%}
+  {%- if facts_first == nil -%}{%- assign facts_first = race.date -%}{%- endif -%}
+  {%- assign facts_last = race.date -%}
+  {%- assign facts_course = site.data.courses | where: "id", race.course | first -%}
+  {%- assign facts_km = facts_course.distance_km -%}
+  {%- if facts_km -%}
+    {%- if facts_short == nil or facts_km < facts_short -%}{%- assign facts_short = facts_km -%}{%- endif -%}
+    {%- if facts_long == nil or facts_km > facts_long -%}{%- assign facts_long = facts_km -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign facts_from = facts_first | date: "%B" -%}
+{%- assign facts_to = facts_last | date: "%B" -%}
+{%- capture facts_dates -%}
+  {%- if facts_from != facts_to %}{{ facts_from }} to {% endif %}{{ facts_to }}, {{ site.data[facts_file].year }}
+{%- endcapture -%}
+{%- capture facts_distance -%}
+  {%- if facts_short != facts_long %}{% include km.html km=facts_short %} to {% endif %}{% include km.html km=facts_long %} km
+{%- endcapture -%}
+{%- assign facts_words = "No,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve" | split: "," -%}
+{%- assign facts_count = facts_words[facts_number] | default: facts_number -%}

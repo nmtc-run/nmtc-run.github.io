@@ -1,11 +1,7 @@
-{% assign springFall = '' %}
+{% assign springFall = page.season | capitalize %}
 {% assign potluck = '' %}
-{% if page.permalink == '/spring-series' %}
-  {% assign springFall = 'Spring' %}
-  {% assign potluck = 'at the Cloquet Forestry Center' %}
-{% else if page.permalink == '/fall-series' %}
-  {% assign springFall = 'Fall' %}
-  {% assign potluck = 'at the Lester Amity Chalet' %}
+{% if series.potluck %}
+  {% assign potluck = series.potluck | prepend: ' at ' %}
 {% endif %}
 
 # Fun events and competitive racing
@@ -14,7 +10,7 @@
 
 **Overall series standings:** Runners are awarded points based on the order in which they finish. We update [race results](/results{{ page.permalink }}) and [overall standings](/standings{{ page.permalink }}) after each race. 
 
-**Series finale potluck and prizes:** At the final race, join us for awards and a potluck {{ potluck }}. Bring a dish! Everyone who runs or volunteers at any Series race receives a prize. Prizes are generously donated by individuals and local businesses.
+**Series finale potluck and prizes:** At the final race, join us for awards and a potluck{{ potluck }}. Bring a dish! Everyone who runs or volunteers at any Series race receives a prize. Prizes are generously donated by individuals and local businesses.
 
 **Everyone is welcome:** All ages and experience levels are well represented at our running events. The vibe is a lot like a neighborhood barbecue—a community gathering to meet old friends and make new ones. Come join a bunch of folks who like to play in the woods!
 
@@ -52,7 +48,7 @@ If you're interested in volunteering, [contact us](/contact) in advance or show 
 
 # Potluck & prizes
 
-Join us after the final race for the potluck {{ potluck }}. Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
+Join us after the final race for the potluck{{ potluck }}. Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
 
 * [Adventure Running Co](https://www.adventurerunningco.com/){:target="_blank"}
 * [Amsoil, Inc](https://www.amsoil.com/){:target="_blank"}

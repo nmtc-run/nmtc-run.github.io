@@ -1,13 +1,22 @@
 <div class="events-list">
   {% for event in site.data.event-data %}
+    {% assign event_date = event.date %}
+    {% assign event_distance = event.distance %}
+    {% assign event_description = event.description %}
+    {% if event.series %}
+      {% include series-facts.html season=event.series %}
+      {% assign event_date = facts_dates %}
+      {% assign event_distance = facts_distance %}
+      {% assign event_description = event_description | replace: "{races}", facts_count %}
+    {% endif %}
     <a href="{{ event.page }}">
       <div class="event">
         <div class="photo" style="background-image: url( {{ event.img }} )"></div>
         <div class="content">
-          <div class="event-date-dist">{{ event.date }} • {{ event.distance }}</div>
+          <div class="event-date-dist">{{ event_date }} • {{ event_distance }}</div>
           <div class="event-name">{{ event.name }}</div>
           <div class="event-desc">
-            {{ event.description | newline_to_br }}
+            {{ event_description | newline_to_br }}
             <div class="container" style="display:flex;">
                 <div class="button" style="margin: 0.5em auto 0.25em auto;">{{ event.button-text }}</div>
             </div>

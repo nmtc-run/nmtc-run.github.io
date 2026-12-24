@@ -1,0 +1,3 @@
+{%- comment -%} A distance without a needless .0: 9, 10.5 {%- endcomment -%}
+{%- assign km_whole = include.km | round -%}
+{%- if km_whole == include.km -%}{{ km_whole }}{%- else -%}{{ include.km }}{%- endif -%}
