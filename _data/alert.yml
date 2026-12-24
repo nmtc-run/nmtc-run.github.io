@@ -2,11 +2,11 @@
 # both sides' changes, but it rewrites the file, so comments won't last.
 #
 # The banner on the home page. It shows while show is true, through the last
-# day given (such as 2027-05-33). color is red or dark blue. The link and its
+# day given (such as 2027-05-03). color is red or dark blue. The link and its
 # text can be left out.
 
 show: true
-through: 2027-05-33
+through: 2027-05-03
 message: 'Practice: lots are full.'
 link_text: See the schedule
 link: /spring-series
