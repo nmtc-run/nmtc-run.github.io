@@ -15,14 +15,18 @@ layout: default
 </div>
 
 <div class="sponsors-list">
-  {% for sponsor in site.data.sponsors %}
+  {% assign sponsors = site.data.sponsors | sort_natural: "name" %}
+  {% for sponsor in sponsors %}
+    {% assign logo = sponsor.id | prepend: "/assets/sponsors/" | append: ".png" %}
+    {% assign has_logo = site.static_files | where: "path", logo | first %}
     <a href="{{ sponsor.url }}">
       <div class="sponsor">
-        <div class="photo" style="background-image: url( {{ sponsor.img }} )"></div>
+        <div class="photo"{% if has_logo %} style="background-image: url( {{ logo }} )"{% endif %}></div>
         <div class="content">
           <div class="sponsor-name">{{ sponsor.name }}</div>
           <div class="sponsor-desc">
-            {{ sponsor.description | newline_to_br }}
+            {{ sponsor.description | escape | newline_to_br }}
+            {% if sponsor.url %}Website: <em>{{ sponsor.url | remove: "https://" | remove: "http://" | remove_first: "www." | split: "/" | first }}</em>{% endif %}
           </div>
 
         </div>

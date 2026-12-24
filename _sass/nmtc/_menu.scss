@@ -89,7 +89,9 @@
 }
 
 #alert {
-  background-color: $brand-brown;
+  background-color: #a8323e;
+  &.dark-blue { background-color: #002e5d; }
+  &[hidden] { display: none; }
   & .alertText {
     padding: 1em;
     color: white;
