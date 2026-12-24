@@ -37,9 +37,10 @@ races:
   - course: bull-run
     date: 2027-10-10
     time: 2:00 PM
+    note: Park at the trailhead.
   - course: rain-date
     date: 2027-10-17
     note: If a previous race is canceled, watch this space for updates.
   - course: hawk-ridge
     date: 2027-10-24
-    time: 2:00 PM
+    time: 3:00 PM
