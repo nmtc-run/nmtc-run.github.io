@@ -61,19 +61,8 @@ layout: default
 	{%- if page.permalink contains "voyageur" -%}
 		<br>
 		<p>
-			Note: From 1982 to 1985, the course ran 48 miles. Another caveat: we do not posess age data for roughly 60 runners from 1982-1987. 
+			Course records begin in 1986. We exclude results from 1982 to 1985 because the course was 48 miles in those years, not 50.
 		</p>
-		<ul>
-			<li>
-				As of this writing (in 2025), Justin Stewart ran the men's fastest 50-mile time of 6:38:34 to win the 2023 edition; that performance also makes Justin the 50-mile age-group record holder for men aged 30-39. 
-			</li>
-			<li> 
-				Meanwhile, at 15 years old, Levi Button recorded the 50-mile U17 age-group record in 2017 with a time of 11:16:16. 
-			</li>	
-			<li>
-				All other course records were set at the 50-mile distance. 
-			</li>
-		</ul>
 	{%- endif -%}
 	<div class="" style="height:3em;">&nbsp;</div>
 	<h1 id="past-champions">Past champions</h1>
@@ -102,11 +91,12 @@ layout: default
       // Transform data
       const rows = data.map(runner => {
         let timeStr = runner.time;
-        // If it's an ISO string, convert it to HH:MM:SS
+        // If it's an ISO string, convert it to HH:MM:SS. The spreadsheet it
+        // came from wrote it 6 hours ahead, whatever the visitor's time zone
         if (runner.time && runner.time.includes("T")) {
-          const date = new Date(runner.time);
+          const date = new Date(new Date(runner.time) - 6 * 60 * 60 * 1000);
           if (!isNaN(date)) {
-            timeStr = date.toTimeString().split(' ')[0];
+            timeStr = date.toISOString().slice(11, 19);
           }
         }
         return [
