@@ -1,30 +1,13 @@
-display-now: true
-display-expires: 2025-04-01
-text: |-
-      Registration is now open for Curnow and Voyageur, and we heartily welcome volunteers to let us know you're in for 2025.
-button-text: See you in July!
-button-url: /volunteer
-
-
-# display-now: true
-# display-expires: 2025-05-12
-# text: |-
-#       The 2025 edition of the Spirit Mountain 10 Mile follows a temporary reroute due to road construction on the original race course. For more info, see the <a href="/spring-series" style="">Spring Series</a> page.
-# button-text:
-# button-url:
-
-
-# See below options for `background-color`.
-# Leave blank for default (red).
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
 #
-# Text is white, so if you are using
-# a custom color, make it a dark one!
-#
-# no background:  fdfdfd      (matches the page background color)
-# grey:           eee         (matches other subtle alert boxes)
-# red/brown:      cc6f77      (typical color of a running track)
-# green:          1abc9c      (green from old NMTC website)
-# dark blue:      002e5d      (dark blue from Minn. flag)
+# The banner on the home page. It shows while show is true, through the last
+# day given (such as 2027-05-03). color is red or dark blue. The link and its
+# text can be left out.
 
-background-color:
-text-color: fff
+show: false
+through:
+message:
+link_text:
+link:
+color: red

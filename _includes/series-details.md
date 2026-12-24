@@ -50,40 +50,18 @@ If you're interested in volunteering, [contact us](/contact) in advance or show 
 
 Join us after the final race for the potluck{{ potluck }}. Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
 
-* [Adventure Running Co](https://www.adventurerunningco.com/){:target="_blank"}
-* [Amsoil, Inc](https://www.amsoil.com/){:target="_blank"}
-* [Austin-Jarrow](https://www.austin-jarrow.com/){:target="_blank"}
-* Benjamin Welch of [North Shore Ballroom](https://northshoreballroom.dance/){:target="_blank"}
-* [Burgers Shoes & Repair](https://www.burgershoes.com/){:target="_blank"}
-* [Brewhouse Triathlon](https://www.brewhousetriathlon.com/){:target="_blank"} & [Great Lake Superior Swim](https://www.greatlakesuperiorswim.com/){:target="_blank"}
-* [Chester Bowl](https://www.chesterbowl.org/){:target="_blank"}
-* [Dick's Sporting Goods](https://stores.dickssportinggoods.com/mn/duluth/){:target="_blank"}
-* [Duluth Area YMCA](https://www.ymca.org/locations/duluth-area-family-ymca-downtown-branch){:target="_blank"}
-* [Duluth Running Company](https://duluthrunning.com/){:target="_blank"}
-* Jamison and Lisa Swift of [Fire Tower Trail Races](https://firetowertrailraces.com/){:target="_blank"} and
-  [St. Croix 40](https://stcroixwinterultra.com/about-us/){:target="_blank"}
-* John Storkamp of [Rocksteady Running](https://www.rocksteadyrunning.com/){:target="_blank"}
-* [Kari Toyota](https://www.karitoyota.com/){:target="_blank"}
-* Kim & Andy Holak of [Wild Duluth Races](https://www.wildduluthraces.com/){:target="_blank"} and
-[Duluth Winter Trailrunning Series](https://www.duluthwintertrailseries.com/){:target="_blank"}
-* Lester Amity Chalet[](){:target="_blank"}
-* [Lisa Byrne](https://www.theduluthrundown.com/tag/lisa-byrne/){:target="_blank"}
-* [Marquette Trail 50](https://www.marquettetrail50.com/){:target="_blank"}
-* [Minnesota Voyageur Trail Ultra](/voyageur){:target="_blank"} and [Curnow Marathon](/curnow){:target="_blank"}
-* [Mike Ward](https://mikeward.cool/){:target="_blank"}
-* Nikk Adams of [Trail Life Coaching, NCTRaces](https://www.traillifellc.com/about){:target="_blank"}
-* [Northwest Outlet](https://www.northwestoutlet.com/){:target="_blank"}
-* Red Skeleton[](){:target="_blank"}
-* Rod Raymond of [Burrito Union](https://burritounion.com/){:target="_blank"},
-  [Fitger's Brewhouse](https://fitgersbrewhouse.com/){:target="_blank"},
-  [The Rathsceller](https://rathskellerduluth.com/){:target="_blank"} and
-  [The Brewhouse Beer Store](https://store.fitgersbrewhouse.com/){:target="_blank"}
-* Ron Hendrickson
-* Siiri Morse of [Grand Traverse](https://grandtraverseduluth.com/){:target="_blank"} and
-  [Midnight Sun](https://www.mnspas.com/){:target="_blank"}
-* [Ski Hut](https://www.skihut.com/){:target="_blank"}
-* [Superior Hiking Trail Association](https://superiorhiking.org/){:target="_blank"}
-* [Streetcar Kitchen & Pub](https://streetcarkitchenandpub.toast.site/){:target="_blank"}
-* [Tortise & Hare](https://tortoiseharefootwear.com/){:target="_blank"}
-* [Trailfitters](https://trailfitters.com/){:target="_blank"}
-* [Wild State Cider](https://wildstatecider.com/){:target="_blank"}
+{% assign labels = '' %}
+{% for donor in site.data.donors %}
+  {% assign label = donor.person | default: donor.places[0].name %}
+  {% assign labels = labels | append: label | append: '¦' | append: forloop.index0 | append: '¬' %}
+{% endfor %}
+{% assign labels = labels | split: '¬' | sort_natural %}
+{% for label in labels %}
+{%- assign index = label | split: '¦' | last | plus: 0 -%}
+{%- assign donor = site.data.donors[index] -%}
+* {{ donor.person }}{% if donor.person and donor.places %} of {% endif %}
+{%- for place in donor.places -%}
+  {%- if forloop.last and forloop.length > 1 -%}{% if forloop.length > 2 %},{% endif %} and {% elsif forloop.first == false %}, {% endif -%}
+  {%- if place.url -%}[{{ place.name }}]({{ place.url }}){:target="_blank"}{%- else -%}{{ place.name }}{%- endif -%}
+{%- endfor %}
+{% endfor %}

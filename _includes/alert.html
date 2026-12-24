@@ -1,18 +1,21 @@
+{%- comment -%}
+  The home page's banner, from _data/alert.yml. Whether its last day has
+  passed is decided when the page is opened, so it always ends on time.
+{%- endcomment -%}
 {% assign alert = site.data.alert %}
-{% assign today = 'now' | date: "%Y-%m-%d" %}
-{% assign expires = alert.display-expires | date: "%Y-%m-%d" %}
-{% if alert.display-now == true and expires >= today %}
-  {% assign bgColor = cc6f77 %}
-  {% if alert.background-color %}
-    {% assign bgColor = alert.background-color %}
-  {% endif %}
-  {% if alert.text-color %}
-    {% assign textColor = alert.text-color %}
-  {% endif %}
-  <div id="alert" class="headerSub" style="background-color:#{{ bgColor }}">
-    <div class="alertText" style="color:#{{ textColor }}">
-      {{ alert.text }}
-      <a href="{{ alert.button-url }}" style="color:#{{ textColor }}">{{ alert.button-text }}</a>
+{% if alert.show and alert.message %}
+  <div id="alert" class="headerSub {{ alert.color | default: 'red' | slugify }}" data-through="{{ alert.through | date: '%Y-%m-%d' }}" hidden>
+    <div class="alertText">
+      {{ alert.message | escape | newline_to_br }}
+      {% if alert.link and alert.link_text %}<a href="{{ alert.link | escape }}">{{ alert.link_text | escape }}</a>{% endif %}
     </div>
   </div>
+  <script>
+    (() => {
+      const alert = document.getElementById('alert');
+      const today = new Date().toLocaleDateString('en-CA', {timeZone: 'America/Chicago'});
+      const through = alert.dataset.through;
+      alert.hidden = through !== '' && today > through;
+    })();
+  </script>
 {% endif %}

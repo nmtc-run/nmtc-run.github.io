@@ -9,5 +9,6 @@ NMTC thanks our sponsors for enhancing everyone's experience at the [Voyageur 50
 
 <!-- 
 	The list of sponsors will appear below the above text. 
-	To update sponsors, make adjustments in /_data/sponsors.yml 
+	To update sponsors, use Racertron, or edit /_data/sponsors.yml and
+	add each logo to /assets/sponsors 
 -->

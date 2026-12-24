@@ -35,29 +35,20 @@ Time commitments vary and many important tasks are appropriate for all ages. Tha
 
 You can volunteer before, during, and after the race—including weeks before the race, through our Trail Maintence days. The earlier you sign up, the easier it is for us to plan—and you can always return to edit your registration at a later date, if need. So, sign up today! 
 
+{% assign sign_ups = site.data.signup-genius | where_exp: "button", "button.url" %}
+{% if sign_ups.size == 0 %}
+**Sign-ups aren’t open yet.** Please check back, or [contact us](/contact).
+{% else %}
 <div class="container" style="display:flex; flex-wrap: wrap; padding-bottom:1em;">
-  {% for button in site.data.signup-genius %}
+  {% for button in sign_ups %}
     <a href="{{ button.url }}" style="margin: 0 auto;" target="_blank" rel="noopener">
-      <div class="button" onclick="ga('send', 'event', 'Button', 'Click', '{{ button.analytics-slug }}')">
+      <div class="button">
         {{ button.text }}
       </div>
     </a>
   {% endfor %}
 </div>
-
-<!-- <div class="container" style="display:flex;padding-bottom:1em;">
-
-  <a href="https://www.signupgenius.com/go/10C0A45AFAC2AABFBC16-54927800-eugene#/" style="margin: 0 auto;" target="blank">
-    <div class="button" onclick="ga('send', 'event', 'Button', 'Click', 'curnow-volunteer')">
-      Curnow volunteers
-    </div>
-  </a>
-  <a href="https://www.signupgenius.com/go/10C0A45AFAC2AABFBC16-54265403-minnesota" style="margin: 0 auto;" target="blank">
-    <div class="button" onclick="ga('send', 'event', 'Button', 'Click', 'voyageur-volunteer')">
-      Voyageur volunteers
-    </div>
-  </a>
-</div> -->
+{% endif %}
 
 Opportunities include:
 
