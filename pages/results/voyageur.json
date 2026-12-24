@@ -1,0 +1,5 @@
+---
+# Every year in _data/results-voyageur, for the results page to show
+permalink: /results/voyageur.json
+---
+{{ site.data["results-voyageur"] | jsonify }}

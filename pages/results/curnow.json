@@ -1,0 +1,5 @@
+---
+# Every year in _data/results-curnow, for the results page to show
+permalink: /results/curnow.json
+---
+{{ site.data["results-curnow"] | jsonify }}
