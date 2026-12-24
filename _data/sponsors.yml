@@ -40,6 +40,10 @@
   name: Perception Coaching
   url: https://perceptioncoaching.org/
   description: Perception Coaching supports the efforts of leaders, entrepreneurs, and their teams—and has been a longstanding and outstanding supporter of NMTC. Over the past several decades, Barb and Haley Bengtson have been runners, supervolunteers, and former NMTC Board Chairs—not only devoting their time but also making Perception Coaching's Duluth office available to support NMTC's mission.
+- id: practice-sponsor
+  name: Practice Sponsor
+  url: https://example.com
+  description: 'A “practice” sponsor: yes'
 - id: superone-foods
   name: SuperOne Foods
   url: https://www.superonefoods.com/

@@ -97,6 +97,12 @@
   places:
     - name: Northwest Outlet
       url: https://www.northwestoutlet.com/
+- person: Practice Person
+  places:
+    - name: Practice Café
+      url: https://example.com
+    - name: Second Shop
+      url:
 - person:
   places:
     - name: Red Skeleton
