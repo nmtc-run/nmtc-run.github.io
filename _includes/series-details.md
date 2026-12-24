@@ -1,11 +1,7 @@
-{% assign springFall = '' %}
+{% assign springFall = page.season | capitalize %}
 {% assign potluck = '' %}
-{% if page.permalink == '/spring-series' %}
-  {% assign springFall = 'Spring' %}
-  {% assign potluck = 'at the Cloquet Forestry Center' %}
-{% else if page.permalink == '/fall-series' %}
-  {% assign springFall = 'Fall' %}
-  {% assign potluck = 'at the Lester Amity Chalet' %}
+{% if series.potluck %}
+  {% assign potluck = series.potluck | prepend: ' at ' %}
 {% endif %}
 
 # Fun events and competitive racing
@@ -14,7 +10,7 @@
 
 **Overall series standings:** Runners are awarded points based on the order in which they finish. We update [race results](/results{{ page.permalink }}) and [overall standings](/standings{{ page.permalink }}) after each race. 
 
-**Series finale potluck and prizes:** At the final race, join us for awards and a potluck {{ potluck }}. Bring a dish! Everyone who runs or volunteers at any Series race receives a prize. Prizes are generously donated by individuals and local businesses.
+**Series finale potluck and prizes:** At the final race, join us for awards and a potluck{{ potluck }}. Bring a dish! Everyone who runs or volunteers at any Series race receives a prize. Prizes are generously donated by individuals and local businesses.
 
 **Everyone is welcome:** All ages and experience levels are well represented at our running events. The vibe is a lot like a neighborhood barbecue—a community gathering to meet old friends and make new ones. Come join a bunch of folks who like to play in the woods!
 
@@ -52,12 +48,17 @@ If you're interested in volunteering, [contact us](/contact) in advance or show 
 
 # Potluck & prizes
 
-Join us after the final race for the potluck {{ potluck }}. Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
+Join us after the final race for the potluck{{ potluck }}. Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
 
+* [Adventure Running Co](https://www.adventurerunningco.com/){:target="_blank"}
 * [Amsoil, Inc](https://www.amsoil.com/){:target="_blank"}
 * [Austin-Jarrow](https://www.austin-jarrow.com/){:target="_blank"}
 * Benjamin Welch of [North Shore Ballroom](https://northshoreballroom.dance/){:target="_blank"}
+* [Burgers Shoes & Repair](https://www.burgershoes.com/){:target="_blank"}
+* [Brewhouse Triathlon](https://www.brewhousetriathlon.com/){:target="_blank"} & [Great Lake Superior Swim](https://www.greatlakesuperiorswim.com/){:target="_blank"}
 * [Chester Bowl](https://www.chesterbowl.org/){:target="_blank"}
+* [Dick's Sporting Goods](https://stores.dickssportinggoods.com/mn/duluth/){:target="_blank"}
+* [Duluth Area YMCA](https://www.ymca.org/locations/duluth-area-family-ymca-downtown-branch){:target="_blank"}
 * [Duluth Running Company](https://duluthrunning.com/){:target="_blank"}
 * Jamison and Lisa Swift of [Fire Tower Trail Races](https://firetowertrailraces.com/){:target="_blank"} and
   [St. Croix 40](https://stcroixwinterultra.com/about-us/){:target="_blank"}
@@ -71,14 +72,18 @@ Join us after the final race for the potluck {{ potluck }}. Everyone who runs or
 * [Minnesota Voyageur Trail Ultra](/voyageur){:target="_blank"} and [Curnow Marathon](/curnow){:target="_blank"}
 * [Mike Ward](https://mikeward.cool/){:target="_blank"}
 * Nikk Adams of [Trail Life Coaching, NCTRaces](https://www.traillifellc.com/about){:target="_blank"}
+* [Northwest Outlet](https://www.northwestoutlet.com/){:target="_blank"}
 * Red Skeleton[](){:target="_blank"}
 * Rod Raymond of [Burrito Union](https://burritounion.com/){:target="_blank"},
   [Fitger's Brewhouse](https://fitgersbrewhouse.com/){:target="_blank"},
   [The Rathsceller](https://rathskellerduluth.com/){:target="_blank"} and
   [The Brewhouse Beer Store](https://store.fitgersbrewhouse.com/){:target="_blank"}
+* Ron Hendrickson
 * Siiri Morse of [Grand Traverse](https://grandtraverseduluth.com/){:target="_blank"} and
   [Midnight Sun](https://www.mnspas.com/){:target="_blank"}
 * [Ski Hut](https://www.skihut.com/){:target="_blank"}
 * [Superior Hiking Trail Association](https://superiorhiking.org/){:target="_blank"}
+* [Streetcar Kitchen & Pub](https://streetcarkitchenandpub.toast.site/){:target="_blank"}
+* [Tortise & Hare](https://tortoiseharefootwear.com/){:target="_blank"}
 * [Trailfitters](https://trailfitters.com/){:target="_blank"}
 * [Wild State Cider](https://wildstatecider.com/){:target="_blank"}

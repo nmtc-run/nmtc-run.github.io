@@ -1,0 +1,142 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# Don't change a course's id: the schedules and its route use it.
+# map_color is one of the pin colors in Racertron, such as Purple or "#9c27b0".
+
+- id: bear-creek
+  name: Bear Creek
+  distance_km: 7.3
+  start_address: 110 Moccasin Mike Rd, Superior, WI 54880
+  start_gps: 46.672789, -92.00188
+  map_color: '#0097a7'
+  parking:
+  description: Bear Creek (Makwa Ziibiins) is a non-technical out-and-back course that connects the paved Osaugie Trail at Bear Creek Park to Wisconsin Point Road. The trail surface is raised and packed gravel path (well-drained) that winds and dips through young aspen, balsam poplar, and birch forest. There are an impressive 34 numbered bridges or boardwalks that you can use to track your progress on the course.  Midway there is an overlook that provides a view west over the outer St. Louis River estuary and Superior port. This is a fast, non-technical course and perfect Spring Series opener.
+- id: billings-drive
+  name: Billings Drive
+  distance_km: 7.0
+  start_address: Billings Dr & 42nd St, Superior, WI 54880
+  start_gps: 46.691779, -92.144101
+  map_color: '#795548'
+  parking:
+  description: Billings Drive is an out-and-back course on all-weather gravel roads in the Superior Municipal Forest with rolling hills throughout. The road is tree-lined with nearby water. The road to the start may be rough in the Spring. Start/Finish across from parking lot at Billings Dr and 42nd street, near disc golf course in Superior WI.
+- id: browns-point
+  name: Brown's Point
+  distance_km: 8.0
+  start_address: Billings Dr & 42nd St Superior, WI 54880
+  start_gps: 46.691779, -92.144101
+  map_color: '#795548'
+  parking:
+  description: Parking lot at the intersection of of 42nd St. and Billings Dr. A 5-mile out-and-back course on gravel road and ski trails in the Superior Municipal Forest (Superior, WI). Steep rolling hills. Not technical, but the course is muddy/slippery in wet weather.
+- id: bull-run
+  name: Bull Run
+  distance_km: 10.5
+  start_address: Spruce Trailhead, 1820 Veterans Evergreen Mem Dr, Wrenshall, MN 55797
+  start_gps: 46.644918, -92.30763
+  map_color: '#9c27b0'
+  parking:
+  description: All the way around the Spruce and Upper Lake Loop Trails on the far end of Jay Cooke State Park. Begins and ends at the trailhead off of HWY 23, past Chamber’s Grove. Very hilly, moderately technical ski trails with some wet spots in the lower areas. One of the longer and more difficult races in the series.
+- id: chester-bowl
+  name: Chester Bowl
+  distance_km: 5.8
+  start_address: 1801 E Skyline Pkwy, Duluth, MN 55812
+  start_gps: 46.813871, -92.098662
+  map_color: '#880e4f'
+  parking:
+  description: Chester Bowl is run within the 117 acre Chester Park on ski trails and on the Dan Proctor Hiking Trail singletrack, which runs along both sides of Chester Creek.  The course is very hilly and technical and is a popular hiking destination.  Be sure to say “Hi!” when you cross paths with a hiker!
+- id: cloquet-forestry-center
+  name: Cloquet Forestry Center
+  distance_km: 6.5
+  start_address: 175 University Rd, Cloquet, MN 55720
+  start_gps: 46.7049, -92.52591
+  map_color: '#880e4f'
+  parking:
+  description: Traverse the internal forest roads and trails of the University of Minnesota Cloquet Forestry Center, within the boundaries of the Fond du Lac Reservation. The race course traverses flat to gently rolling terrain, with mixed surfaces including mowed path, old logging railroad grades, and sandy gravel two-track road. Expect a diverse mix of managed forest conditions and occasional glimpses of wet meadows along Otter Creek.
+- id: hartley
+  name: Hartley
+  distance_km: 9.0
+  start_address: 3001 Woodland Ave, Duluth, MN 55803
+  start_gps: 46.8382665, -92.081956
+  map_color: '#0097a7'
+  parking:
+  description: Loop course beginning on Old Hartley Road and ending in front of the nature center. Moderately technical and moderately hilly multi use singletrack. Mixed forest with pines and the occasional wild flower. Begins and ends near the main parking lot.
+- id: hawk-ridge
+  name: Hawk Ridge
+  distance_km: 6.0
+  start_address: Snively Trail, Duluth, MN 55804
+  start_gps: 46.860622, -92.016414
+  map_color: '#817717'
+  parking:
+  description: Loop course with a combination of asphalt, gravel road, two-track, and singletrack. Moderate hills and not too technical. Much of the second half runs along a creek, and there may be a few wet spots. Begins and ends in parking lot off of East Skyline Blvd above Lester Park. Join us at the Lester-Amity Chalet immediately following the race for end of season potluck and prizes for all!
+- id: lester-park
+  name: Lester Park
+  distance_km: 10.5
+  start_address: 61 Lester River Rd, Duluth, MN 55804
+  start_gps: 46.840449, -92.007994
+  map_color: '#e65100'
+  parking:
+  description: Begins near the lower parking lot in Lester Park accessed from Lester River Road. Lollipop course with three laps around ski loop B before returning to the start. Moderately technical and hilly ski trails with occasional loose rocks. Wide trails make passing easier. Playground at the start/finish for the kiddos.
+- id: pine-valley
+  name: Pine Valley
+  distance_km: 5.5
+  start_address: 1106 Olympic Dr, Cloquet, MN 55720
+  start_gps: 46.706666, -92.462607
+  map_color: '#f9a825'
+  parking:
+  description: A quick 5K loop on the ski trails at Pine Valley ski area in Cloquet. Wide, grassy non-technical ski trail with rolling hills. This is our last Wednesday night race of the season. Slower runners may experience some dwindling light. (Subsequent races move to Sunday afternoons.)
+- id: point-pine
+  name: Point Pine
+  distance_km: 6.5
+  start_address: 5000 Minnesota Ave, Duluth, MN 55802
+  start_gps: 46.727079, -92.046745
+  map_color: '#e65100'
+  parking:
+  description: Point Pine (Neyaashi) is a lollipop course with a long out-and-back section that passes through Pine Point Scientific Natural Area, a remnant of old-growth coastal red and white pine forest. The route offers beautiful views of the outer St. Louis River estuary and Lake Superior. The trail is mostly flat and well drained with a mix of packed gravel, packed earth and short sections with loose sand. The outermost loop portion of the course passes by the brick ruins of the Minnesota Point Light, a navigational aid constructed in 1858. It is the oldest brick structure in Duluth. This is a fast, non-technical course but get ready for some sand in your shoes.
+- id: rock-hill
+  name: Rock Hill
+  distance_km: 6.0
+  start_address: 1737 Bayview Ave, Duluth, MN 55811
+  start_gps: 46.82349, -92.082271
+  map_color: '#880e4f'
+  parking:
+  description: Two figure-eight loops on the ski trails in Bagley nature area adjacent to UMD. Begins and ends at the baseball field. Pretty wide and not technical, but there are some respectable hills. Boardwalks can be very slippery in wetter conditions. Beautiful pines and a pond with occasional ducks.
+- id: rolling-stone
+  name: Rolling Stone
+  distance_km: 6.0
+  start_address: Parking Lot B, 9500 Spirit Mountain Pl, Duluth, MN 55810
+  start_gps: 46.72255, -92.218458
+  map_color: '#097138'
+  parking:
+  description: Loop course beginning and ending in the parking lot near the upper Chalet of Spirit Mountain. Combination of hilly, rocky access roads, double track and singletrack.
+- id: spirit-mountain
+  name: Spirit Mountain
+  distance_km: 16.0
+  start_address: 8551 Grand Ave, Duluth, MN 55808
+  start_gps: 46.71529, -92.2055
+  map_color: '#0288d1'
+  parking: New in 2026, park near the Grand Ave Chalet 8551 Grand Ave, Duluth, MN 55808. Walk up the ski hill, and you will see the check-in table (which will be located at the finish line). To reach the start line, follow standard NMTC course markings 500 m uphill to the cat track; turn left and continue following orange pin flags 250 m to the start line; you are now warmed up and ready to race.
+  description: Spirit Mountain (Manidoo Wajiw) is a point-to-point road and rails-to-trails run. The 2026 edition introduced a new course, which follows the westernmost section of Skyline Parkway (gravel and asphalt) and returns on the DWP (gravel), finishing near Grand Ave Chalet.
+- id: waabizheshikana
+  name: Waabizheshikana
+  distance_km: 6.5
+  start_address: Blackmer Park 8301 Beverly St, Duluth, MN 55808
+  start_gps: 46.69285, -92.20562
+  map_color: '#795548'
+  parking: Blackmer Park 8301 Beverly St, Duluth, MN 55808
+  description: Waabizheshikana takes runners along the western waterfront of the St. Louis River estuary. The loopy out-and-back course starts and finishes at Blackmer Park. Racers head south on the mostly crushed stone path, u-turn, and run with water to the left and right toward the end of a narrow spit before looping back to the start.
+- id: woodland-run
+  name: Woodland Run
+  distance_km: 5.5
+  start_address: 1800 Jean Duluth Rd, Duluth, MN 55804
+  start_gps: 46.844861, -92.054553
+  map_color: '#097138'
+  parking:
+  description: The Woodland course is on singletrack with a small portion of road. It is a loop course with some hilly sections. Starting out at the Morningside Gravel pit on Jean Duluth Road, run this 5.5k course through the surrounding woods and neighborhood. Enjoy a mix of rolling slopes, and small hills to climb on this rarely flat singletrack loop using a mix of trails in the area.
+- id: zapps-loop
+  name: Zapp's Loop
+  distance_km: 9.0
+  start_address: 131st Ave W &, W 5th St, Duluth, MN 55808
+  start_gps: 46.66166, -92.273425
+  map_color: '#0288d1'
+  parking:
+  description: Technical, hilly, singletrack loop course in the Fond du Lac neighborhood. Begins on the paved road next the the park/playground area on 131st street and ends at the trailhead just up the street. Combination of Superior Hiking Trail, Mission Creek Boulevard, and other singletrack. The route crosses Mission Creek twice. You may or may not get your feet wet depending on the water level. Beautiful forest with mushrooms and wildflowers.

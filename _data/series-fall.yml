@@ -1,189 +1,43 @@
-- name: Lester Park
-  date: 2026-08-26 # use format: YYYY-MM-DD
-  time: "6:00 PM"
-  dist: 10.5
-  sunset: "7:51 PM"
-  time-to-dark: "1:51"
-  min-pace: "17:01"
-  start-address: 61 Lester River Rd, Duluth, MN 55804
-  start-gps: 46.840449, -92.007994 # use decimal lat, long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(230,81,0)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/Lester.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Lester-Park-1.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1l4wrVHgqb-ndbaRQM5eFygXlmUqUMxD9/view
-  description: Begins near the lower parking lot in Lester Park accessed from Lester River Road. Lollipop course with three laps around ski loop B before returning to the start. Moderately technical and hilly ski trails with occasional loose rocks. Wide trails make passing easier. Playground at the start/finish for the kiddos.
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# Each race's course is an id from courses.yml. Use tbd if it isn't decided,
+# and rain-date for a rain date. A race can also have a note for runners, or
+# cancelled: true. The website works out sunset and minimum pace by itself.
+# The fall series shown on the website is this one.
 
-- name: Zapp's Loop
-  date: 2026-09-02 # use format: YYYY-MM-DD
-  time: "6:00 PM"
-  dist: 9
-  sunset: "7:38 PM"
-  time-to-dark: "1:38"
-  min-pace: "17:31"
-  start-address: 131st Ave W &, W 5th St, Duluth, MN 55808
-  start-gps: 46.661660, -92.273425 # use decimal lat, long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(2,136,209)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/Zapps-Loop.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Zapps-Loop.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1uHZa2ziMqeD9Zc8lPtAGFi153yb82JxS/view
-  description: Technical, hilly, singletrack loop course in the Fond du Lac neighborhood. Begins on the paved road next the the park/playground area on 131st street and ends at the trailhead just up the street. Combination of Superior Hiking Trail, Mission Creek Boulevard, and other singletrack. The route crosses Mission Creek twice. You may or may not get your feet wet depending on the water level. Beautiful forest with mushrooms and wildflowers.
-
-- name: Hartley
-  date: 2026-09-09 # use format: YYYY-MM-DD
-  time: "6:00 PM"
-  dist: 9
-  sunset: "7:24 PM"
-  time-to-dark: "1:24"
-  min-pace: "15:01"
-  start-address: 3001 Woodland Ave, Duluth, MN 55803
-  start-gps: 46.8382665, -92.081956 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(0,151,167)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Hartley.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Hartley.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1rLPgCoYblT1JGAueNsQKt_hgmWwP_SgE/view?usp=drive_link
-  description: Loop course beginning on Old Hartley Road and ending in front of the nature center. Moderately technical and moderately hilly multi use singletrack. Mixed forest with pines and the occasional wild flower. Begins and ends near the main parking lot.
-
-- name: Brown's Point
-  date: 2026-09-16 # use format: YYYY-MM-DD
-  time: "6:00 PM"
-  dist: 8
-  sunset: "7:10 PM"
-  time-to-dark: "1:10"
-  min-pace: "14:05"
-  start-address: Billings Dr & 42nd St Superior, WI 54880
-  start-gps: 46.691779, -92.144101 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(121,85,72)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Browns-Point.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Browns-Point-2.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1WLRoE5kv6Ef3p44A_4KTNmtrHg4-FE9N/view?usp=drive_link
-  description: Parking lot at the intersection of of 42nd St. and Billings Dr. A 5-mile out-and-back course on gravel road and ski trails in the Superior Municipal Forest (Superior, WI). Steep rolling hills. Not technical, but the course is muddy/slippery in wet weather.
-
-- name: Rock Hill
-  date: 2026-09-23 # use format: YYYY-MM-DD
-  time: "6:00 PM"
-  dist: 6
-  sunset: "6:56 PM"
-  time-to-dark: "0:56"
-  min-pace: "15:01"
-  start-address: 1737 Bayview Ave, Duluth, MN 55811
-  start-gps: 46.823490, -92.082271 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(136,14,79)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Rock-Hill.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Rock-Hill.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1Cei8LCyp0lKOWb2FBBn-HH-CDHWxamI-/view?usp=drive_link
-  description: Two figure-eight loops on the ski trails in Bagley nature area adjacent to UMD. Begins and ends at the baseball field. Pretty wide and not technical, but there are some respectable hills. Boardwalks can be very slippery in wetter conditions. Beautiful pines and a pond with occasional ducks.
-
-
-- name: Pine Valley
-  date: 2026-09-30 # use format: YYYY-MM-DD
-  time: "6:00 PM"
-  dist: 5.5
-  sunset: "6:42 PM"
-  time-to-dark: "0:42"
-  min-pace: "12:17"
-  start-address: 1106 Olympic Dr, Cloquet, MN 55720
-  start-gps: 46.706666, -92.462607 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(249,168,37)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Pine-Valley.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Pine-Valley.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1AJKukzZRkjQvZv2L_JSFG6O5UAwknic3/view?usp=drive_link
-  description: A quick 5K loop on the ski trails at Pine Valley ski area in Cloquet. Wide, grassy non-technical ski trail with rolling hills. This is our last Wednesday night race of the season. Slower runners may experience some dwindling light. (Subsequent races move to Sunday afternoons.)
-
-- name: Rolling Stone
-  date: 2026-10-04 # use format: YYYY-MM-DD
-  time: "2:00 PM"
-  dist: 6
-  sunset:
-  time-to-dark:
-  min-pace:
-  start-address: Parking Lot B, 9500 Spirit Mountain Pl, Duluth, MN 55810
-  start-gps: 46.722550, -92.218458 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(9,113,56)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Rolling-Stone.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Rolling-Stone.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1RH-PWppj0JFFyL1xGTpJMljd7fP5agWF/view?usp=drive_link
-  description: Loop course beginning and ending in the parking lot near the upper Chalet of Spirit Mountain. Combination of hilly, rocky access roads, double track and singletrack.
-
-- name: Bull Run
-  date: 2026-10-11 # use format: YYYY-MM-DD
-  time: "2:00 PM"
-  dist: 10.5
-  sunset:
-  time-to-dark:
-  min-pace:
-  start-address: Spruce Trailhead, 1820 Veterans Evergreen Mem Dr, Wrenshall, MN 55797
-  start-gps: 46.6449180, -92.307630 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(156,39,76)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Bull-Run.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Bull-Run.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1lLfYIFgrMiifO-v2zg2dhBt2_ITDREZB/view?usp=drive_link
-  description: All the way around the Spruce and Upper Lake Loop Trails on the far end of Jay Cooke State Park. Begins and ends at the trailhead off of HWY 23, past Chamber’s Grove. Very hilly, moderately technical ski trails with some wet spots in the lower areas. One of the longer and more difficult races in the series.
-
-- name: Rain date
-  date: 2026-10-18 # use format: YYYY-MM-DD
-  time:
-  dist: 0
-  sunset:
-  time-to-dark:
-  min-pace:
-  start-address:
-  start-gps:  # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: '#646464'
-  description: If a previous race is canceled, watch this space for updates.
-
-- name: Hawk Ridge
-  date: 2026-10-25 # use format: YYYY-MM-DD
-  time: "2:00 PM"
-  dist: 6
-  sunset:
-  time-to-dark:
-  min-pace:
-  start-address: Snively Trail, Duluth, MN 55804
-  start-gps: 46.860622, -92.016414 # use decimal lat,long format: X.XXXXXXX, X,XXXXXXX
-  map-color: rgb(129,119,23)
-  results:
-    - year: 2023
-      url: /results/FallSeries/2023/2023-Hawk-ridge.pdf
-    - year: 2024
-      url: /results/FallSeries/2024/2024-Hawk-Ridge.pdf
-    - year: 2025
-      url: https://drive.google.com/file/d/1LB7nL1-mdJ8t3dXG1WIogOV5IxKCziHx/view?usp=drive_link
-  description: Loop course with a combination of asphalt, gravel road, two-track, and singletrack. Moderate hills and not too technical. Much of the second half runs along a creek, and there may be a few wet spots. Begins and ends in parking lot off of East Skyline Blvd above Lester Park. Join us at the Lester-Amity Chalet immediately following the race for end of season potluck and prizes for all!
-
-- metadata:
-   overall-standings:
-      women: https://drive.google.com/file/d/1FU2tBAjnzMhl7e4Vym_FmYe2p8Sp3wna/view?usp=drive_link
-      men: https://drive.google.com/file/d/1bESP9ak08s-3gmwZeqqbSTDnOS5fMoM6/view?usp=drive_link
-      nonbinary: https://drive.google.com/file/d/1J377bNq3B-dh5353W3XL8E_Boq8wMhEu/view?usp=drive_link
+year: 2027
+intro: The Fall Series consists of nine short-distance races showcasing many of the area's most fun woodland singletrack trails. Races are held across the Twin Ports starting on Wednesday evenings and switching to Sunday afternoons as it gets darker earlier. The final race is followed by a potluck and prizes for all.
+whats_new:
+potluck: the Lester Amity Chalet
+races:
+  - course: lester-park
+    date: 2027-08-25
+    time: 6:00 PM
+  - course: zapps-loop
+    date: 2027-09-01
+    time: 6:00 PM
+  - course: hartley
+    date: 2027-09-08
+    time: 6:00 PM
+  - course: browns-point
+    date: 2027-09-15
+    time: 6:00 PM
+  - course: rock-hill
+    date: 2027-09-22
+    time: 6:00 PM
+  - course: pine-valley
+    date: 2027-09-29
+    time: 6:00 PM
+  - course: rolling-stone
+    date: 2027-10-03
+    time: 2:00 PM
+  - course: bull-run
+    date: 2027-10-10
+    time: 2:00 PM
+  - course: rain-date
+    date: 2027-10-17
+    note: If a previous race is canceled, watch this space for updates.
+  - course: hawk-ridge
+    date: 2027-10-24
+    time: 2:00 PM

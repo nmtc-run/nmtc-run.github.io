@@ -90,7 +90,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   const params = new URLSearchParams(window.location.search);
   let currentYear = params.get("year");
 
-	if (!currentYear) {
+	// Given a course without a year, the results page finds the year itself
+	if (!currentYear && params.get("course") && document.getElementById("courseSelect")) {
+	  // Nothing to do yet
+	} else if (!currentYear) {
 	  // Fetch latest year if none in URL
 	  const seriesName = getSeriesName();
 	  if (seriesName) {

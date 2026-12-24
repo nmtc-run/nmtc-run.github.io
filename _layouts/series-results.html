@@ -171,9 +171,28 @@ layout: default
 		  // Sort descending
 		  years.sort((a, b) => b - a);
 
-		  // If no year in URL → default to most recent
+		  // The newest year that has results for a course
+		  async function newestYearWith(course) {
+		    for (const year of years) {
+		      try {
+		        const res = await fetch(`/results/${series}/${year}.json`);
+		        const json = await res.json();
+		        const data = Array.isArray(json) ? json : json.results;
+		        if (data.some(r => r.course === course)) return year;
+		      } catch (err) {
+		        console.error(`No results file for ${year}:`, err);
+		      }
+		    }
+		    return null;
+		  }
+
+		  // If no year in URL → default to most recent, for the course if any
 		  if (!currentYear || !years.includes(Number(currentYear))) {
 		    currentYear = years[0];
+		    if (currentCourse !== "All") {
+		      currentYear = await newestYearWith(currentCourse) || currentYear;
+		      loadSchedule(currentYear);
+		    }
 		  }
 
 		  // Populate dropdown

@@ -2,16 +2,14 @@
 layout: default
 ---
 
-{% if page.permalink == '/spring-series' %}
-  {% assign event = site.data.event-data[0] %}
-  {% assign series = site.data.series-spring %}
-{% else if page.permalink == '/fall-series' %}
-  {% assign event = site.data.event-data[3] %}
-  {% assign series = site.data.series-fall %}
-{% endif %}
+{% assign event = site.data.event-data | where: "series", page.season | first %}
+{% assign series_file = "series-" | append: page.season %}
+{% assign series = site.data[series_file] %}
+{% assign races = series.races | sort: "date" %}
+{% include series-facts.html season=page.season %}
 
 <div class="article-title"> {{ page.title }}</div>
-<div class="article-subtitle"> {{ event.date }}</div>
+<div class="article-subtitle"> {{ facts_dates }}</div>
 
 <div class="event-hero" style="background-image:url({% if event.img %}{{ event.img }}{% else %}/img/vintage-team.jpeg{% endif %})">
   <div class="spacer"></div>
@@ -39,10 +37,15 @@ layout: default
   <div class="key-details">
     <h1>{{ event.name }}</h1>
     <ul>
-      <li><strong>Date:</strong> {{ event.date }}</li>
-      <li><strong>Distance:</strong> {{ event.distance }}</li>
+      <li><strong>Date:</strong> {{ facts_dates }}</li>
+      <li><strong>Distance:</strong> {{ facts_distance }}</li>
     </ul>
-    <p>{{ content }}</p>
+    {{ series.intro | markdownify }}
+    {% if series.whats_new %}
+      <p><strong><span class="nb">(!)</span></strong> New in {{ series.year }}:</p>
+      {{ series.whats_new | markdownify }}
+    {% endif %}
+    {{ content }}
   </div>
 </div>
 
@@ -50,124 +53,96 @@ layout: default
   <h1 id="schedule-and-race-results">Schedule</h1>
 </div>
 
-<div class="map-container" style="border:none;position:relative;">
-  <iframe id="map-iframe" src="https://www.google.com/maps/d/u/0/embed?mid={{ page.google-map-id }}&ehbc=2E312F&noprof=1" width="100%" height="480"></iframe>
-  <a style="width: 60px; height: 60px; position: absolute; bottom: 22px; right: 15px; background-color: #000; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); border-radius: 2px; text-align: right; background-image: url(/assets/icons/sat-view.png); background-position: center; background-repeat: no-repeat; background-size: cover;" href="https://www.google.com/maps/d/u/2/edit?mid={{ page.google-map-id }}&amp;usp=sharing" target="_blank">
-    <img class="arrow-blank" src="/assets/icons/arrow-up-right-from-square-light.svg" alt="" style="box-shadow: 0 2px 6px rgba(0, 0, 0, .3)">
-  </a>
-</div>
-
-{%- assign now_ts = "now" | date: "%Y-%m-%d" -%}
-
-{%- assign next_event = "" -%}
-{%- assign next_event_ts = nil -%}
-
-{%- assign first_event = "" -%}
-{%- assign first_event_ts = nil -%}
-
-{%- for station in series -%}
-  {%- assign station_ts = station.date | date: "%Y-%m-%d" -%}
-
-  {%- comment %} Track earliest event (fallback) {% endcomment -%}
-  {%- if first_event_ts == nil or station_ts < first_event_ts -%}
-    {%- assign first_event = station.name -%}
-    {%- assign first_event_ts = station_ts -%}
-  {%- endif -%}
-
-  {%- comment %} Find next upcoming event {% endcomment -%}
-  {%- if station_ts >= now_ts -%}
-    {%- if next_event_ts == nil or station_ts < next_event_ts -%}
-      {%- assign next_event = station.name -%}
-      {%- assign next_event_ts = station_ts -%}
-    {%- endif -%}
-  {%- endif -%}
-
-{%- endfor -%}
-
-{%- comment %} Final assignment {% endcomment -%}
-{%- if next_event != "" -%}
-  {%- assign active_event = next_event -%}
-{%- else -%}
-  {%- assign active_event = first_event -%}
-{%- endif -%}
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<div id="series-map" role="region" aria-label="Map of the race courses"></div>
 
 <div class="aid-station-wrapper">
-  {% for station in series %}
-    {% if station.name %}
-      {% assign event_id = station.name | downcase | replace: ' ', '-' | replace: ',', '' | replace: '.', '' | replace: "'", "" %}
-      <div class="aid-station click-map {% if active_event == station.name %}active{% endif %}" onclick="panToLocation({{ station.start-gps }},13)" id="{{ event_id }}">
-        <div class="series-arrow-name">
-          {% assign fill = station.map-color %}
-          <div class="series-pin right">
-            {% include icon-map-right.html fill=fill %}
-          </div>
-          <div class="series-pin down">
-            {% include icon-map-down.html fill=fill %}
-          </div>
-          {% if station.dist %}
-            <div class="as-dist">{{ station.dist }} km</div>
-          {% endif %}
-          <div class="as-name">{{ station.name }}</div>
-          <div class="as-spacer"></div>
-          {%- assign today = "now" | date: "%Y-%m-%d" -%}
-					{%- assign stationDateStr = station.date | date: "%Y-%m-%d" -%}
-
-					{%- assign displayResults = '' -%}
-					{%- if stationDateStr < today -%}
-					  {%- assign displayResults = 'display-results' -%}
-					{%- endif -%}
-
-					<div class="series-date">{{ station.date | date: "%a %-d %b" }}</div>
-					<div class="results-icon {{ displayResults }}">Results</div>
-					<div class="series-time {{ displayResults }}">{{ station.time }}</div>
+  {% for race in races %}
+    {% assign course = nil %}
+    {% assign fill = "#646464" %}
+    {% if race.course == "tbd" %}
+      {% assign kind = "tbd" %}
+      {% assign name = "TBD" %}
+    {% elsif race.course == "rain-date" %}
+      {% assign kind = "rain-date" %}
+      {% assign name = "Rain date" %}
+    {% else %}
+      {% assign kind = "race" %}
+      {% assign course = site.data.courses | where: "id", race.course | first %}
+      {% assign name = course.name | default: race.course %}
+      {% assign fill = course.map_color | default: fill %}
+    {% endif %}
+    {% assign route = nil %}
+    {% if course %}
+      {% capture route_path %}/assets/routes/{{ course.id }}.gpx{% endcapture %}
+      {% assign route = site.static_files | where: "path", route_path | first %}
+    {% endif %}
+    {% assign day = race.date | date: "%a %-d %b" %}
+    <div class="aid-station click-map" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ fill }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
+      <div class="series-arrow-name" role="button" tabindex="0" aria-expanded="false">
+        <div class="series-pin right">
+          {% include icon-map-right.html fill=fill %}
         </div>
-        <div class="as-details">
-          <div class="series-location series-date-time-details">
-            <div><strong>Date/time: </strong>{{ station.date | date: "%a %-d %b" }} {{ station.time }}</div>
+        <div class="series-pin down">
+          {% include icon-map-down.html fill=fill %}
+        </div>
+        <div class="as-dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</div>
+        <div class="as-name">{{ name }}</div>
+        <div class="as-spacer"></div>
+        <div class="series-date">{{ day }}</div>
+        {% if race.cancelled %}
+          <div class="race-cancelled">Cancelled</div>
+        {% else %}
+          <div class="results-icon">Results</div>
+          <div class="series-time race-time">{{ race.time }}</div>
+        {% endif %}
+      </div>
+      <div class="as-details">
+        <div class="series-location series-date-time-details">
+          <div><strong>Date/time: </strong>{{ day }} <span class="race-time">{{ race.time }}</span></div>
+        </div>
+        {% if race.note %}
+          <div class="race-note">{{ race.note | markdownify }}</div>
+        {% endif %}
+        {% if course %}
+          <div class="series-location">
+            <div data-show="sunset" hidden><strong>Sunset: </strong><span></span></div>
+            <div data-show="time-to-dark" hidden><strong>Time-to-dark: </strong><span></span></div>
+            <div data-show="min-pace" hidden><strong>Min pace: </strong><span></span></div>
           </div>
-          {% if station.sunset %}
-            <div class="series-location">
-              <div><strong>Sunset: </strong>{{ station.sunset }}</div>
-              <div><strong>Time-to-dark: </strong>{{ station.time-to-dark }}</div>
-              <div><strong>Min pace: </strong>{{ station.min-pace }}</div>
-            </div>
-          {% endif %}
-          {% if station.start-gps %}
+          {% if course.start_gps %}
             <div class="series-location">
               <div><strong>Start/finish: </strong>
-                <a class="" href="https://www.google.com/maps/search/?api=1&query={{ station.start-gps }}" target="_blank">{{ station.start-gps }}<img class="arrow-blank" src="/assets/icons/arrow-up-right-from-square.svg" alt="" style="padding-left:0.4em"></a>
+                <a href="https://www.google.com/maps/search/?api=1&query={{ course.start_gps | url_encode }}" target="_blank">{{ course.start_gps }}<img class="arrow-blank" src="/assets/icons/arrow-up-right-from-square.svg" alt="" style="padding-left:0.4em"></a>
               </div>
             </div>
           {% endif %}
-
-          {%- assign seriesPath = page.url -%}
-
+          {% capture results %}/results{{ page.url }}?course={{ course.name | url_encode }}{% endcapture %}
           <div class="series-results">
             <div><strong>Latest results: </strong>
-              <a href="/results{{ seriesPath }}?&course={{ station.name }}" target="_blank" style="padding-right: 0.25em">All</a>
-              <a href="/results{{ seriesPath }}?&course={{ station.name }}&gender=X" target="_blank" style="padding-right: 0.25em">Nonbinary</a>
-              <a href="/results{{ seriesPath }}?&course={{ station.name }}&gender=W" target="_blank" style="padding-right: 0.25em">Women</a>
-              <a href="/results{{ seriesPath }}?&course={{ station.name }}&gender=M" target="_blank" style="padding-right: 0.25em">Men</a>
+              <a href="{{ results }}" target="_blank" style="padding-right: 0.25em">All</a>
+              <a href="{{ results }}&gender=X" target="_blank" style="padding-right: 0.25em">Nonbinary</a>
+              <a href="{{ results }}&gender=W" target="_blank" style="padding-right: 0.25em">Women</a>
+              <a href="{{ results }}&gender=M" target="_blank" style="padding-right: 0.25em">Men</a>
             </div>
           </div>
-
-          {% if station.parking %}
+          {% if course.parking %}
             <div class="series-location">
               <div><strong>Parking: </strong>
-                {{ station.parking }}
+                {{ course.parking }}
               </div>
             </div>
           {% endif %}
-          {% if station.description %}
+          {% if course.description %}
             <div class="series-location">
               <div><strong>Course description: </strong>
-                {{ station.description }}
+                {{ course.description }}
               </div>
             </div>
           {% endif %}
-        </div>
+        {% endif %}
       </div>
-    {% endif %}
+    </div>
   {% endfor %}
 </div>
 
@@ -179,99 +154,27 @@ layout: default
 
 <div class="container" style="display:flex;padding-bottom:1em;">
   <div style="margin: 0 auto;">
-    <a href="/results{{ seriesPath }}?gender=All">
+    <a href="/results{{ page.url }}?gender=All">
       <div class="button">Results</div><br>
     </a>
-    <!-- <a href="/results{{ seriesPath }}?gender=X">X</a> • 
-    <a href="/results{{ seriesPath }}?gender=W">W</a> •
-    <a href="/results{{ seriesPath }}?gender=M">M</a> -->
+    <!-- <a href="/results{{ page.url }}?gender=X">X</a> • 
+    <a href="/results{{ page.url }}?gender=W">W</a> •
+    <a href="/results{{ page.url }}?gender=M">M</a> -->
   </div>
   <div style="margin: 0 auto;">
-    <a href="/standings{{ seriesPath }}?gender=All">
+    <a href="/standings{{ page.url }}?gender=All">
       <div class="button">Standings</div><br>
     </a>
-    <!-- <a href="/standings{{ seriesPath }}?gender=X">X</a> • 
-    <a href="/standings{{ seriesPath }}?gender=W">W</a> •
-    <a href="/standings{{ seriesPath }}?gender=M">M</a> -->
+    <!-- <a href="/standings{{ page.url }}?gender=X">X</a> • 
+    <a href="/standings{{ page.url }}?gender=W">W</a> •
+    <a href="/standings{{ page.url }}?gender=M">M</a> -->
   </div>
 </div>
 
-<script type="text/javascript">
-  // Function to automatically expand the div if the URL has a #section
-  function expandDivFromHash() {
-    var hash = window.location.hash.substring(1); // Get the #section part of the URL without the #
-    if (hash) {
-      var sectionContentDiv = document.getElementById(hash);
-      if (sectionContentDiv) {
-        // Expand the corresponding div
-        sectionContentDiv.classList.add('active');
-        // Scroll to the section
-        sectionContentDiv.scrollIntoView();
-      }
-    }
-  }
-
-  // Run function expandDivFromHash() when the page loads
-  window.onload = expandDivFromHash;
-
-  // Define an async function to load the Google Maps JavaScript API
-  async function loadGoogleMaps() {
-    // Import the Maps library using importLibrary function
-    const { Map } = await google.maps.importLibrary("maps");
-  }
-
-  // Call the loadGoogleMaps function to initialize the map
-  loadGoogleMaps().catch(error => {
-    console.error('Error loading Google Maps:', error);
-  });
-
-  // Define the panToLocation function
-  function panToLocation(latitude, longitude, zoom) {
-    console.log('Pan to:', latitude, longitude, 'Zoom:', zoom);
-
-    // Get the embedded map iframe
-    const mapIframe = document.getElementById("map-iframe");
-
-    // Extract the current map URL
-    let mapSrc = mapIframe.src;
-
-    // Construct the new map URL with latitude, longitude, and zoom level
-    const newMapSrc = mapSrc.includes('ll=') ? mapSrc.replace(/ll=[^&]+/, `ll=${latitude},${longitude}&z=${zoom}`) : `${mapSrc}&ll=${latitude},${longitude}&z=${zoom}`;
-
-    // Update the map iframe src with the new URL to pan the map
-    mapIframe.src = newMapSrc;
-  }
-
-  // Dropdown functionality to view event details
-  document.addEventListener('DOMContentLoaded', function() {
-    // Get all series-event.click-map elements
-    var seriesEvents = document.querySelectorAll('.aid-station.click-map');
-
-    // Add click event listener to each series-event.click-map element
-    seriesEvents.forEach(function(event) {
-      event.addEventListener('click', function(e) {
-        // Check if the click target is a link with target="_blank"
-        if (e.target.tagName === 'A' && e.target.target === '_blank') {
-          // If true, do nothing (allow the default behavior of opening the link)
-          return;
-        }
-
-        if (this.classList.contains('active')) {
-          // If the clicked element is already active, remove the 'active' class
-          this.classList.remove('active');
-        } else {
-          // Remove "active" class from all series-event.click-map elements
-          seriesEvents.forEach(function(event) {
-            event.classList.remove('active');
-          });
-
-          // Add "active" class to the clicked series-event.click-map element
-          this.classList.add('active');
-        }
-      });
-    });
-  });
-</script>
+{% assign built = site.time | date: "%s" %}
+<script src="/assets/leaflet/leaflet.js"></script>
+<script src="/assets/js/daylight.js?v={{ built }}"></script>
+<script src="/assets/js/series.js?v={{ built }}"></script>
 
 
 <div class="event-content">
