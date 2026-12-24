@@ -5,9 +5,9 @@
 # day given (such as 2027-05-03). color is red or dark blue. The link and its
 # text can be left out.
 
-show: false
-through:
-message:
-link_text:
-link:
+show: true
+through: 2026-12-25
+message: Hello! Just testing this alert message. Don't mind me...
+link_text: Donate
+link: /donate
 color: red
