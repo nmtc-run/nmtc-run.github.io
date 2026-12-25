@@ -59,7 +59,7 @@ place,first,last,time,age,gender,city,state,person
 58,Joe,Granger,11:38:07,50,M,Duluth,MN,
 59,Jackson,Kochendorfer,11:38:37,25,M,Ankeny,IA,
 60,Joe,Buckentine,11:40:19,63,M,St Cloud,MN,
-61,Mark,Johnson,11:40:33,46,M,Delano,MN,
+61,Mark,Johnson,11:40:33,46,M,Delano,MN,3
 62,Maxwell,Botz,11:41:37,26,M,Saint Joseph,MN,
 63,Chris,Massey,11:41:49,41,M,Mahtomedi,MN,
 64,Ethan,Tjelmeland,11:42:50,28,M,Maple Grove,MN,

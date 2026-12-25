@@ -61,7 +61,7 @@ place,first,last,time,age,gender,city,state,person
 60,TJ,Jeannette,11:40:47,49,M,North Mankato,MN,
 61,John,Focke,11:42:28,44,M,Minneapolis,MN,
 62,Michael,Fuller,11:42:31,32,M,Minnetonka,MN,
-63,Ben,Martin,11:42:32,19,M,St. Paul,MN,
+63,Ben,Martin,11:42:32,19,M,St. Paul,MN,2
 64,Max,Reemtsma,11:42:32,19,M,St. Paul,MN,
 65,Christopher,Hanson,11:44:04,53,M,Nisswa,MN,
 66,Ryan,Teegarden,11:44:56,48,M,Woodbury,MN,
@@ -112,7 +112,7 @@ place,first,last,time,age,gender,city,state,person
 111,Mark,Schmelzle,13:18:49,28,M,Hancock,MI,
 112,Christopher,Lofgren,13:20:07,40,M,St. Paul,MN,
 113,Joshua,Malenius,13:25:37,42,M,Duluth,MN,
-114,Derek,Johnson,13:25:38,41,M,Farr West,UT,
+114,Derek,Johnson,13:25:38,41,M,Farr West,UT,2
 115,Cale,Prosen,13:28:11,20,M,Esko,MN,
 116,Kaden,Hacker,13:28:12,20,M,Duluth,MN,
 117,Kari,Wiklund,13:28:15,38,W,Forest Lake,MN,

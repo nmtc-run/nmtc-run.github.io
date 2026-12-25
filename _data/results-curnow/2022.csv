@@ -27,7 +27,7 @@ place,first,last,time,age,gender,city,state,person
 26,Brian,Janaszak,4:38:38,45,M,Apple Valley,MN,
 27,Alex,Kasparek,4:42:27,25,M,Superior,WI,
 28,Sam,Jacobson,4:43:13,35,M,Wrenshall,MN,
-29,Matt,Livingston,4:44:21,47,M,Duluth,MN,
+29,Matthew,Livingston,4:44:21,47,M,Duluth,MN,
 30,Amber,Hardwig,4:44:24,46,W,Duluth,MN,
 31,Trent,Saari,4:47:19,32,M,Saint Paul,MN,
 32,Peter,Caldwell,4:49:59,37,M,Minneapolis,MN,
@@ -126,7 +126,7 @@ place,first,last,time,age,gender,city,state,person
 125,Charlie,Knudsen,6:15:22,41,M,Brooklyn Park,MN,
 126,Lara,Roelandt,6:15:55,27,W,Duluth,MN,
 127,Sophie,Tibbetts,6:16:50,35,W,Cloquet,MN,
-128,Jacob,Johnson,6:16:51,25,M,Duluth,MN,
+128,Jacob,Johnson,6:16:51,25,M,Duluth,MN,2
 129,Tom,Forti,6:19:09,44,M,St. Paul,MN,
 130,Anne,Giefer,6:19:09,41,W,St. Louis Park,MN,
 131,Tammy,Eastlund,6:19:20,58,W,Edina,MN,
