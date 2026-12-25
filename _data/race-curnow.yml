@@ -51,7 +51,7 @@ aid_stations:
     gps: 46.72757, -92.19056
     parking: We encourage runners to take advantage of the bus from the finish line; however, there are limited spaces available in the Fairmount Park gravel parking lot (adjacent to the Lake Superior Zoo). Runners are responsible for finding a way back to their vehicles.
   - name: Becks Road
-    miles: 7.3
+    miles: 7.2
     cutoff: 8:45 AM
     first_runner: 7:00 AM
     crew: true
@@ -60,7 +60,7 @@ aid_stations:
     gps: 46.69069, -92.27712
     parking:
   - name: Hwy 210 (water only)
-    miles: 10.6
+    miles: 10.2
     cutoff:
     first_runner: 7:30 AM
     crew: false
@@ -69,7 +69,7 @@ aid_stations:
     gps: 46.67367, -92.29232
     parking:
   - name: Peterson's
-    miles: 17.2
+    miles: 16.8
     cutoff: 12:30 PM
     first_runner: 8:30 AM
     crew: false
@@ -78,7 +78,7 @@ aid_stations:
     gps: 46.67616, -92.33634
     parking:
   - name: Jay Cooke
-    miles: 23.4
+    miles: 23.0
     cutoff: 2:40 PM
     first_runner: 9:00 AM
     crew: true
@@ -87,7 +87,7 @@ aid_stations:
     gps: 46.6538, -92.37318
     parking:
   - name: 'Finish: Munger Trailhead'
-    miles: 26.9
+    miles: 26.2
     cutoff: 4:00 PM
     first_runner: 9:30 AM
     crew: true

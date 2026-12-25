@@ -146,6 +146,15 @@
         }
       });
     });
+    // A GPX file never measures quite the official distance, so stretch it to
+    // end where the list does. A list without its finish would be far off
+    var finish = Math.max.apply(null, stations.map(function (station) {
+      return station.miles;
+    }));
+    var stretch = finish / (meters / MILE);
+    if (stretch > 0.95 && stretch < 1.05) {
+      profile.forEach(function (point) { point[0] *= stretch; });
+    }
   }
 
   /* Where the route passes a station: the nearest point to it, not far from
