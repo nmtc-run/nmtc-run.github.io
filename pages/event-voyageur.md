@@ -126,13 +126,7 @@ Please review the Minnesota Voyageur Trail Ultramarathon race rules at [nmtc.run
 Registration via Ultrasignup typically opens in March. In addition to the info on this page, runners should review the [race rules](/rules), and the [registration and refund policies](/registration) before registering. When you sign up early, you help us plan. We place our shirt order three weeks before race day, and you must register before then to guarantee yourself a shirt in your size. 
 
 <a id="register-results"></a>
-<div class="container" style="display:flex;padding-bottom:1em;">
-	<a href="https://ultrasignup.com/register.aspx?did=134725" style="margin: 0 auto;" target="blank">
-    <div class="button" onclick="ga('send', 'event', 'Button', 'Click', 'voyageur-ultrasignup')">
-      Ultrasignup <img class="arrow-blank" src="/assets/icons/arrow-up-right-from-square-light.svg" alt="" style="padding-left: 0.25em;">
-    </div>
-  </a>
-</div>
+<p style="text-align:center;padding-bottom:1em;"><strong>Registration opens in March</strong></p>
 
 # Results
 
