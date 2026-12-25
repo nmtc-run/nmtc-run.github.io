@@ -1,6 +1,6 @@
 {% assign today = "now" | date: "%Y-%m-%d" %}
-{% assign curnDate = site.data.event-data[1].date | date: "%Y-%m-%d" %}
-{% assign voyaDate = site.data.event-data[2].date | date: "%Y-%m-%d" %}
+{% assign curnDate = site.data.race-curnow.date | date: "%Y-%m-%d" %}
+{% assign voyaDate = site.data.race-voyageur.date | date: "%Y-%m-%d" %}
 
 {% if today <= curnDate %}
   {% assign series = site.data.series-spring %}

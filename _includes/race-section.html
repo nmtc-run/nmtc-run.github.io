@@ -1,0 +1,26 @@
+{%- comment -%}
+  A section of _data/july-text.yml, by its id in `include.id`: what both
+  races share, and then this race's own. Leaves its text in section_html, and
+  its title in section_title. Without any text, both are empty.
+{%- endcomment -%}
+{%- assign section = site.data.july-text | where: "id", include.id | first -%}
+{%- assign section_own = section[include.race] -%}
+{%- assign section_mark = section_own | slice: 0, 2 -%}
+{%- assign section_html = "" -%}
+{%- assign section_title = "" -%}
+{%- if section.both or section_own -%}
+  {%- assign section_title = section.title -%}
+  {%- if section_mark == "* " -%}
+    {%- comment -%} Bullets carry on the shared list {%- endcomment -%}
+    {%- capture section_text -%}
+{{ section.both }}
+{{ section_own }}
+    {%- endcapture -%}
+    {%- capture section_html -%}{% include race-text.html race=include.race text=section_text %}{%- endcapture -%}
+  {%- else -%}
+    {%- capture section_html -%}
+      {% if section.both %}{% include race-text.html race=include.race text=section.both %}{% endif %}
+      {% if section_own %}{% include race-text.html race=include.race text=section_own %}{% endif %}
+    {%- endcapture -%}
+  {%- endif -%}
+{%- endif -%}

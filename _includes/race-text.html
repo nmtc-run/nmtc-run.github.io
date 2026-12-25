@@ -1,0 +1,16 @@
+{%- comment -%}
+  Some of a race's page: `include.text`, after race-facts.html has worked out
+  what fills in its {words}. Links to other websites open in a new tab.
+{%- endcomment -%}
+{%- assign race_text = include.text
+  | replace: "{race}", race_short
+  | replace: "{race_name}", race_event.name
+  | replace: "{page}", include.race
+  | replace: "{start}", race_first.first_runner
+  | replace: "{front_runner}", race_last.first_runner
+  | replace: "{cutoff}", race_last.cutoff
+  | replace: "{hours}", race_hours
+  | replace: "{shirt_deadline}", race_shirts
+  | markdownify
+  | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' -%}
+{{- race_text -}}

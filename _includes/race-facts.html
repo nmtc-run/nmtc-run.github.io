@@ -1,0 +1,20 @@
+{%- comment -%}
+  What the website works out about the race in `include.race`, from its file
+  in _data: race_page (the file itself), race_day ("10 July 2027"), and what
+  fills in the {words} in its text.
+{%- endcomment -%}
+{%- assign race_file = "race-" | append: include.race -%}
+{%- assign race_page = site.data[race_file] -%}
+{%- assign race_event = site.data.event-data | where: "race", include.race | first -%}
+{%- assign race_day = race_page.date | date: "%-d %B %Y" -%}
+{%- assign race_short = include.race | capitalize -%}
+{%- assign race_first = race_page.aid_stations | first -%}
+{%- assign race_last = race_page.aid_stations | last -%}
+{%- assign race_minutes = race_last.cutoff | date: "%H" | times: 60 -%}
+{%- assign race_minutes = race_last.cutoff | date: "%M" | plus: race_minutes -%}
+{%- assign race_from = race_first.first_runner | date: "%H" | times: 60 -%}
+{%- assign race_from = race_first.first_runner | date: "%M" | plus: race_from -%}
+{%- assign race_limit = race_minutes | minus: race_from | divided_by: 60.0 -%}
+{%- capture race_hours -%}{% include km.html km=race_limit %}{%- endcapture -%}
+{%- comment -%} Shirts are ordered 21 days before. Noon, so that clocks changing can't matter {%- endcomment -%}
+{%- assign race_shirts = race_page.date | date: "%s" | minus: 1771200 | date: "%B %-d" -%}

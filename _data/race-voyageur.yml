@@ -1,0 +1,129 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# The Voyageur page's own details. Its longer text is in
+# july-text.yml, and its route is assets/races/voyageur.gpx. Without a
+# register_url, the page shows register_note. The website works out the miles
+# between aid stations, the time limit, and the T-shirt deadline.
+# map_color is one of the pin colors in Racertron, such as Purple or "#9c27b0".
+
+date: 2027-07-24
+distance: 50 mi
+start: Carlton, MN
+finish:
+turnaround: Duluth, MN
+ascent: 5,000 ft
+descent: 5,000 ft
+summary: Founded in 1982, this legendary race stands among the longest-running trail ultras in the nation. The out-and-back course invites runners on a journey through several rugged trail systems between Carlton and Duluth.
+overview: |-
+  Founded in 1982, the Minnesota Voyageur 50 Mile Trail Ultramarathon is one of the oldest trail ultras in the nation. The race follows a rugged, varied, out-and-back course that takes runners on a journey from Carlton, MN, through Jay Cooke State Park, and heads northeast over difficult, rough woodland trails to Duluth, MN—and back. Enjoy scenic overlooks of Lake Superior and cross the iconic Swinging Bridge over the dalles of the St. Louis River.
+
+  Weather for the Minnesota Voyageur can be extreme. There have been several years when it was hot and humid—including 2003 when it was brutally hot with 90 percent humidity. In other years it has been cool, in the mid-50’s, and wet. Plan for everything except snow—at least not so far!
+whats_new:
+register_url:
+register_note: Registration opens in March
+plotaroute_url: https://www.plotaroute.com/route/2059255
+schedule:
+  - time: 5:00 AM-5:45 AM
+    text: Check-in and bib pick-up for runners at Carlton Munger Trailhead.
+  - time: 5:45 AM
+    text: Pre-race briefing. Attendance is mandatory.
+  - time: '{start}'
+    text: Race starts promptly to ensure accurate splits.
+  - time: '{front_runner}'
+    text: Front runner approaching finish.
+  - time: Awards
+    text: Runners receive awards as they finish.
+  - time: '{cutoff}'
+    text: Final cutoff.
+aid_stations:
+  - name: 'Start: Carlton Munger Trailhead'
+    miles: 0.0
+    cutoff:
+    first_runner: 6:00 AM
+    crew: true
+    drop_bags: true
+    map_color: '#e65100'
+    gps: 46.66268, -92.42273
+    parking: 'Park at Magnum LTL: 406 South Ave, Carlton, MN 55718. Help us be a good neighbor by avoiding the public parking lot near the pavilion.'
+  - name: Peterson's
+    miles: 7.1
+    cutoff:
+    first_runner: 6:50 AM
+    crew: false
+    drop_bags: true
+    map_color: '#673ab7'
+    gps: 46.67616, -92.33634
+    parking: No crew, no spectators allowed due to limited parking.
+  - name: Hwy 210 (water only)
+    miles: 13.7
+    cutoff:
+    first_runner: 7:40 AM
+    crew: false
+    drop_bags: false
+    map_color: '#0288d1'
+    gps: 46.67367, -92.29232
+    parking: No crew, no spectators allowed due to limited parking.
+  - name: Becks Road
+    miles: 17.0
+    cutoff: 10:45 AM
+    first_runner: 8:10 AM
+    crew: true
+    drop_bags: true
+    map_color: '#c2185b'
+    gps: 46.69069, -92.27712
+    parking: For the safety of our runners, please help us prevent crowding. Park on the road and spectate from the designated area at aid station or further down the trail toward the bridge.
+  - name: 'Turnaround: Zoo'
+    miles: 24.1
+    cutoff: 12:30 PM
+    first_runner: 9:00 AM
+    crew: true
+    drop_bags: true
+    map_color: '#0f9d58'
+    gps: 46.726904, -92.19036
+    parking: Use the Fairmount Park gravel lot adjacent to the paved Lake Superior Zoo parking lot; help us be a good neighbor—do *not* park in the Zoo lot.
+  - name: Becks Road
+    miles: 31.2
+    cutoff: 2:40 PM
+    first_runner: 10:10 AM
+    crew: true
+    drop_bags: true
+    map_color: '#c2185b'
+    gps: 46.69069, -92.27712
+    parking: For the safety of our runners, please help us prevent crowding. Park on the road and spectate from the designated area at aid station or further down the trail toward the bridge.
+  - name: Hwy 210 (water only)
+    miles: 34.5
+    cutoff:
+    first_runner: 10:30 AM
+    crew: false
+    drop_bags: false
+    map_color: '#0288d1'
+    gps: 46.67367, -92.29232
+    parking: No crew, no spectators allowed due to limited parking.
+  - name: Peterson's
+    miles: 41.1
+    cutoff: 5:30 PM
+    first_runner: 11:30 AM
+    crew: false
+    drop_bags: true
+    map_color: '#673ab7'
+    gps: 46.67616, -92.33634
+    parking: No crew, no spectators allowed due to limited parking.
+  - name: Jay Cooke
+    miles: 46.5
+    cutoff: 7:00 PM
+    first_runner: 12:00 PM
+    crew: true
+    drop_bags: false
+    map_color: '#f9a825'
+    gps: 46.6538, -92.37318
+    parking:
+  - name: 'Finish: Carlton Munger Trailhead'
+    miles: 50.0
+    cutoff: 8:00 PM
+    first_runner: 12:45 PM
+    crew: true
+    drop_bags: true
+    map_color: '#e65100'
+    gps: 46.66268, -92.42273
+    parking: 'Park at Magnum LTL: 406 South Ave, Carlton, MN 55718. Help us be a good neighbor by avoiding the public parking lot near the pavilion.'
