@@ -1,0 +1,16 @@
+{%- comment -%}
+  The volunteer sign-up buttons, from _data/signup-genius.yml. Any without a
+  url are hidden.
+{%- endcomment -%}
+{%- assign sign_ups = site.data.signup-genius | where_exp: "button", "button.url" -%}
+{%- if sign_ups.size == 0 -%}
+<p><strong>Sign-ups aren’t open yet.</strong> Please check back, or <a href="/contact">contact us</a>.</p>
+{%- else -%}
+<div class="container" style="display:flex; flex-wrap: wrap; padding-bottom:1em;">
+  {%- for button in sign_ups %}
+  <a href="{{ button.url }}" style="margin: 0 auto;" target="_blank" rel="noopener">
+    <div class="button">{{ button.text }}</div>
+  </a>
+  {%- endfor %}
+</div>
+{%- endif -%}

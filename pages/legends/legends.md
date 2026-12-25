@@ -1,7 +1,10 @@
 ---
-layout: legends
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 title: Legends of NMTC
-description: The contributions of these extraordinary volunteers added up over decades to make our local trail running community what it is today.  
+description: The contributions of these extraordinary volunteers added up over decades to make our local trail running community what it is today.
+layout: legends
 permalink: /legends
 ---
 

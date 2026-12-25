@@ -1,14 +1,17 @@
 ---
-layout: article
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 title: Eugene "Gene" Curnow
+caption: Eugene Curnow climbs a steep section of the Minnesota Voyageur Trail Ultramarathon in 1991. It's one of the few known photos of Gene in which he is not chatting with a fellow runner.
+preview: Gene dubbed it the Half Voyageur, but the Eugene Curnow Trail Marathon now bears the name of its charismatic founder. He created it so more people—especially Voyageur volunteers—could enjoy the race course he loved.
+layout: article
 subtitle: <a href="/legends">NMTC Legend</a>
 permalink: /legends/gene
 img: /img/legends/gene-bio.jpeg
-caption: Eugene Curnow climbs a steep section of the Minnesota Voyageur Trail Ultramarathon in 1991. It's one of the few known photos of Gene in which he is not chatting with a fellow runner.
-preview: Gene dubbed it the Half Voyageur, but the Eugene Curnow Trail Marathon now bears the name of its charismatic founder. He created it so more people—especially Voyageur volunteers—could enjoy the race course he loved.  
 ---
 
-Each July, hundreds of runners, supporters, and volunteers come together to celebrate the latest edition of the [Eugene Curnow Trail Marathon](/curnow). Originally called the Half Voyageur, the race now bears the name of its charismatic founder. Gene was often first to identify new faces at trail races and always went out of his way to make everyone feel welcome. He died in 2013 at age 68, just 28 years into his running career. Gene’s wife and former Voyageur race director Barb Curnow, granddaughter Haley Bengston, and several friends shared some of the stories that made Gene a legendary figure in trail running.
+Each July, hundreds of runners, supporters, and volunteers come together to celebrate the latest edition of the [Eugene Curnow Trail Marathon](/curnow). Originally called the Half Voyageur, the race now bears the name of its charismatic founder. Gene was often first to identify new faces at trail races and always went out of his way to make everyone feel welcome. He died in 2013 at age 68, just 28 years into his running career. Gene’s wife and former Voyageur race director Barb Curnow, granddaughter Haley Bengtson, and several friends shared some of the stories that made Gene a legendary figure in trail running.
 
 **Q. In addition to organizing, directing, and volunteering at races, Gene finished more than 200 marathons and ultras. It’s astounding considering when he started running.**
 
@@ -23,7 +26,7 @@ Each July, hundreds of runners, supporters, and volunteers come together to cele
 
 **Q. What was it like to be around Gene on race day?**
 
-**Barb:** Gene was very, very social. He talked through every race he ever ran. At one race, Brian Poeppel [Superior 100 race co-director, 1998-2002 & 2004] ended up running with Gene and our son Billy. Brian was still nursing a rib he’d cracked at Voyageur. He couldn’t run faster than Gene, and he didn’t want to run slower! The three of them came through an aid station, and Brian goes: “Don’t they ever stop talking?” The answer was no. Barb [Bengston, Gene and Barb's daughter] used to get so mad at Gene. She managed one of the Voyageur aid stations. Back then, we not only took care of runners, we took splits of every runner at every aid station. That’s manageable when you’ve got runners trickling through. But by the time Gene would come through, he’d have collected a huge group of 20 people or so, and they would all swarm the aid station at once. Barb stood no chance against Gene's hordes.
+**Barb:** Gene was very, very social. He talked through every race he ever ran. At one race, Brian Poeppel [Superior 100 race co-director, 1998-2002 & 2004] ended up running with Gene and our son Billy. Brian was still nursing a rib he’d cracked at Voyageur. He couldn’t run faster than Gene, and he didn’t want to run slower! The three of them came through an aid station, and Brian goes: “Don’t they ever stop talking?” The answer was no. Barb [Bengtson, Gene and Barb's daughter] used to get so mad at Gene. She managed one of the Voyageur aid stations. Back then, we not only took care of runners, we took splits of every runner at every aid station. That’s manageable when you’ve got runners trickling through. But by the time Gene would come through, he’d have collected a huge group of 20 people or so, and they would all swarm the aid station at once. Barb stood no chance against Gene's hordes.
 
 **Q. I'm getting a picture of Gene as a gregarious, charismatic guy. Is that accurate?**
 
@@ -63,9 +66,10 @@ Each July, hundreds of runners, supporters, and volunteers come together to cele
 
 **Barb:** Eugene was either running or volunteering. If he was running, he dragged me along, and I was volunteering. I used to work the midnight shift at St. Luke’s, and he’d pick me up in the mornings on the weekends, and push me out, and walk whatever race he was running. Fortunately, by the time I woke up I was done.
 
-**Haley Bengston:** At the NMTC races, he was always picking up when someone looked at all confused. He’d strike up a conversation: “Hey, how are you doing? Have you done this before? How fast are you?” Always making people feel welcome. It's just who he was.
+**Haley Bengtson:** At the NMTC races, he was always picking up when someone looked at all confused. He’d strike up a conversation: “Hey, how are you doing? Have you done this before? How fast are you?” Always making people feel welcome. It's just who he was.
 
-<div style="text-align:center;font-style:italic;">* * *<br>
-  <p>Read more about the Curnow family: <a href="https://www.duluthnewstribune.com/obituaries/eugene-r-curnow" target="_blank">Gene's obituary</a></p>
-  <p>Read more: <a href="/legends">Legends of NMTC</a></p>
-</div>
+* * *
+
+*Read more about the Curnow family: [Gene's obituary](https://www.duluthnewstribune.com/obituaries/eugene-r-curnow)*
+
+*Read more: [Legends of NMTC](/legends)*

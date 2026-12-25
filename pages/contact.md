@@ -1,8 +1,11 @@
 ---
-layout: contact
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 title: Contact
-article-title: Contact NMTC
 description: Get in touch with NMTC.
+layout: contact
+article-title: Contact NMTC
 permalink: /contact
 redirect_from:
   - /contact-us/

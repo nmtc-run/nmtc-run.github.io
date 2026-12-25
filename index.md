@@ -1,8 +1,11 @@
 ---
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
+article-title: Duluth/Superior’s grassroots trail running events
+subtitle: Promoting trail running and managing races since 1981
 layout: home
 title: NMTC - Northern Minnesota Track Club
-article-title: Duluth/Superior’s grassroots<br> trail running events
-subtitle: Promoting trail running and managing races since 1981
 display-this-content: yes
 redirect_from:
   - /author/rhendrickson/

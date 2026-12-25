@@ -47,7 +47,7 @@ layout: default
     {% if page.subtitle %}
       <h1 class="page-subhead">{{ page.subtitle }}</h1>
     {% endif %}
-    {{ content }}
+    {% include page-text.html %}
   </div>
 
 {% endif %}

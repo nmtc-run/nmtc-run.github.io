@@ -94,6 +94,20 @@
   }
 }
 
+// A break before a closing note, such as "Read more"
+.event-content.article hr {
+  border: 0;
+  text-align: center;
+
+  &::before {
+    content: '* * *';
+  }
+
+  & ~ p {
+    text-align: center;
+  }
+}
+
 // .event-hero-caption {
 //   line-height: 0.9em;
 //   padding-top: 0.3em;

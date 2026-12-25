@@ -1,8 +1,12 @@
 ---
-layout: article
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 title: Registration Policies
+layout: article
 permalink: /registration
 ---
+
 ## Refund policy
 
 There are no refunds allowed for any reason including race cancellation.
@@ -14,8 +18,8 @@ Entry fees are non-transferable between individuals or to future races.
 
 ## Entrance policy for transgender runners
 
-We wish our events to be places where all runners are able to compete as who they are. We will accept each runner’s declared gender at face value and no additional supporting evidence is required. We have also introduced a third gender category, with place awards, for those who are a non-binary gender. 
+We wish our events to be places where all runners are able to compete as who they are. We will accept each runner’s declared gender at face value and no additional supporting evidence is required. We have also introduced a third gender category, with place awards, for those who are a non-binary gender.
 
 ## Finisher swag deadline
 
-When you register via Ultrasignup, you may see a t-shirt size option. Because we must order finisher swag three weeks in advance of race day, we cannot guarantee finisher shirts for runners who wait to register until after we place the order. This policy aligns with NMTC's nonprofit mission to keep our expenses as low as possible in order to keep your entry fees as low as possible. 
+When you register via Ultrasignup, you may see a t-shirt size option. Because we must order finisher swag three weeks in advance of race day, we cannot guarantee finisher shirts for runners who wait to register until after we place the order. This policy aligns with NMTC's nonprofit mission to keep our expenses as low as possible in order to keep your entry fees as low as possible.

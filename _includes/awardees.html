@@ -1,0 +1,15 @@
+{%- comment -%}
+  Who earned the Fennessey Award each year, from _data/fennessey.yml, in the
+  order of that file: the newest first.
+{%- endcomment -%}
+{%- for award in site.data.fennessey %}
+<p>
+  {%- if award.link -%}
+    <a href="{{ award.link | escape }}">{{ award.year }}</a>
+  {%- else -%}
+    <span style="text-decoration: underline;">{{ award.year }}</span>
+  {%- endif -%}
+  : {{ award.names | join: ", " | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+  {%- if award.names and award.note %}. {% endif -%}
+  {{ award.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+{%- endfor -%}

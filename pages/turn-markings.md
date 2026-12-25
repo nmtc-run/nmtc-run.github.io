@@ -1,13 +1,16 @@
 ---
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
+title: How we mark courses
 layout: article
-title: How we mark courses  
 permalink: /course-marking
 img: /img/marking-arrow-orange.jpg
 ---
 
 # Basic marking
 
-Our primary course markers are hot orange pin flags with "NMTC" printed on them:  
+Our primary course markers are hot orange pin flags with "NMTC" printed on them:
 
 * We plant a pin flag roughly every 0.1 mile (200 yards).
 * We use this same interval for all trail types—singletrack, XC ski trail, paved runs, straight stretches, twisty trails, etc.

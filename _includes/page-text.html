@@ -1,0 +1,31 @@
+{%- comment -%}
+  A page's text, with its {words} filled in. All but {series_races} are on a
+  line of their own, so what replaces them takes the place of a paragraph.
+  Links to other websites open in a new tab.
+{%- endcomment -%}
+{%- assign page_text = content | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' -%}
+{%- if page_text contains "{button}" -%}
+  {%- capture filled -%}{% include page-button.html %}{%- endcapture -%}
+  {%- assign page_text = page_text | replace: "<p>{button}</p>", filled -%}
+{%- endif -%}
+{%- if page_text contains "{sign_ups}" -%}
+  {%- capture filled -%}{% include sign-ups.html %}{%- endcapture -%}
+  {%- assign page_text = page_text | replace: "<p>{sign_ups}</p>", filled -%}
+{%- endif -%}
+{%- if page_text contains "{facebook}" -%}
+  {%- capture filled -%}{% include facebook-buttons.html %}{%- endcapture -%}
+  {%- assign page_text = page_text | replace: "<p>{facebook}</p>", filled -%}
+{%- endif -%}
+{%- if page_text contains "{awardees}" -%}
+  {%- capture filled -%}{% include awardees.html %}{%- endcapture -%}
+  {%- assign filled = filled | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' -%}
+  {%- assign page_text = page_text | replace: "<p>{awardees}</p>", filled -%}
+{%- endif -%}
+{%- if page_text contains "{series_races}" -%}
+  {%- include series-facts.html season="spring" -%}
+  {%- assign series_races = facts_number -%}
+  {%- include series-facts.html season="fall" -%}
+  {%- assign series_races = series_races | plus: facts_number -%}
+  {%- assign page_text = page_text | replace: "{series_races}", series_races -%}
+{%- endif -%}
+{{- page_text -}}

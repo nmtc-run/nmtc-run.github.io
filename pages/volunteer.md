@@ -1,12 +1,15 @@
 ---
-layout: article
-title: Volunteer
-description: Make magic happen for your fellow runners.
+# Edit this page here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes. The text can't have web page code, but the website
+# fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 article-title: Make magic happen
-permalink: /volunteer
-img: /img/aid-station.jpeg
 button-text: Volunteer Sign-Up
 button-url: /volunteer#curnow-marathon--voyageur-50
+description: Make magic happen for your fellow runners.
+layout: article
+title: Volunteer
+permalink: /volunteer
+img: /img/aid-station.jpeg
 button-external: false
 button-down-arrow: true
 redirect_from:
@@ -31,24 +34,11 @@ We rely on all our volunteers to provide a successful event:
 
 Time commitments vary and many important tasks are appropriate for all ages. That makes volunteering a great way to introduce friends and family to the world of trail running. We promise you will have an absolute blast supporting racers, meeting new people, and giving back to the trail running community. That's a guarantee—or your money back!
 
-# Curnow Marathon &amp; Voyageur 50
+# Curnow Marathon & Voyageur 50
 
-You can volunteer before, during, and after the race—including weeks before the race, through our Trail Maintence days. The earlier you sign up, the easier it is for us to plan—and you can always return to edit your registration at a later date, if need. So, sign up today! 
+You can volunteer before, during, and after the race—including weeks before the race, through our Trail Maintenance days. The earlier you sign up, the easier it is for us to plan—and you can always return to edit your registration at a later date, if need. So, sign up today!
 
-{% assign sign_ups = site.data.signup-genius | where_exp: "button", "button.url" %}
-{% if sign_ups.size == 0 %}
-**Sign-ups aren’t open yet.** Please check back, or [contact us](/contact).
-{% else %}
-<div class="container" style="display:flex; flex-wrap: wrap; padding-bottom:1em;">
-  {% for button in sign_ups %}
-    <a href="{{ button.url }}" style="margin: 0 auto;" target="_blank" rel="noopener">
-      <div class="button">
-        {{ button.text }}
-      </div>
-    </a>
-  {% endfor %}
-</div>
-{% endif %}
+{sign_ups}
 
 Opportunities include:
 
@@ -60,19 +50,19 @@ Opportunities include:
 
 * **Aid station captains:** Captains tend to be experienced volunteers who oversee setup/takedown, track food/drink inventories, communicate with race organizers and HAM radio operators, and generally empower the team to take great care of runners.
 
-* **Drop bag delivery and aid station resupply**: Volunteers drive their own vehicles. Some bring drop bags from the start to aid stations and the finish. Others deliver extra food, water, ice, and other supplies to keep aid stations running smoothly.
+* **Drop bag delivery and aid station resupply:** Volunteers drive their own vehicles. Some bring drop bags from the start to aid stations and the finish. Others deliver extra food, water, ice, and other supplies to keep aid stations running smoothly.
 
 * **Course marking, checking, and sweeping:** These volunteers have experience running and racing on the Curnow/Voyageur course. Before the race, markers plant flags and arrows. Race morning, checkers make sure the marking is easy to follow. After the race, sweepers clear the course of all marking.
 
-* **Friday race prep and Sunday cleanup:** These are absolutely essential and often overlooked parts of the race—and a fantastic option for everyone who wants to both support the race and race the race. On Friday, volunteers stage aid station equipment and supplies. On Sunday, we wash water jugs, food containers, and reorganize equipment for the next race. 
+* **Friday race prep and Sunday cleanup:** These are absolutely essential and often overlooked parts of the race—and a fantastic option for everyone who wants to both support the race and race the race. On Friday, volunteers stage aid station equipment and supplies. On Sunday, we wash water jugs, food containers, and reorganize equipment for the next race.
 
-* **Trail maintenance:** All are welcome. No experience required. Join our trail maintenance day: mowing, lopping, and clearing brush makes for a safer, more runnable course. A few weeks before the race, we cover a good portain of the central part of the course—including Mission Creek, Valley West, and Purgatory. 
+* **Trail maintenance:** All are welcome. No experience required. Join our trail maintenance day: mowing, lopping, and clearing brush makes for a safer, more runnable course. A few weeks before the race, we cover a good portion of the central part of the course—including Mission Creek, Valley West, and Purgatory.
 
 * **Other roles:** Click into the sign-up form above for a complete list of ways to help before, during, and after the race.
 
 # Spring & Fall Series
 
-When you volunteer for Spring and Fall Series races, you earn points toward the overall standings and stay eligible for the Ella Fennessey Award. Whenever you're not running, just [contact us](/contact) in advance or show up between 5:30 and 6:00 pm on race day. We’ll find a job for everyone!  
+When you volunteer for Spring and Fall Series races, you earn points toward the overall standings and stay eligible for the Ella Fennessey Award. Whenever you're not running, just [contact us](/contact) in advance or show up in the half hour before the start on race day. We’ll find a job for everyone!
 
 # Volunteering FAQ
 
