@@ -12,32 +12,32 @@ whats_new:
 potluck: the Lester Amity Chalet
 races:
   - course: lester-park
-    date: 2027-08-25
-    time: 6:00 PM
-  - course: zapps-loop
     date: 2027-09-01
     time: 6:00 PM
-  - course: hartley
+  - course: zapps-loop
     date: 2027-09-08
     time: 6:00 PM
   - course: browns-point
     date: 2027-09-15
     time: 6:00 PM
-  - course: rock-hill
-    date: 2027-09-22
+  - course: hartley
+    date: 2027-09-15
     time: 6:00 PM
-  - course: pine-valley
+  - course: rock-hill
     date: 2027-09-29
     time: 6:00 PM
+  - course: pine-valley
+    date: 2027-10-06
+    time: 6:00 PM
   - course: rolling-stone
-    date: 2027-10-03
-    time: 2:00 PM
-  - course: bull-run
     date: 2027-10-10
     time: 2:00 PM
   - course: rain-date
     date: 2027-10-17
     note: If a previous race is canceled, watch this space for updates.
-  - course: hawk-ridge
+  - course: bull-run
     date: 2027-10-24
+    time: 2:00 PM
+  - course: hawk-ridge
+    date: 2027-10-31
     time: 2:00 PM
