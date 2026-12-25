@@ -230,7 +230,8 @@
   position:relative; top:-67px;
 }
 
-#series-map {
+#series-map,
+#race-map {
   height: 480px;
   width: 100%;
   // Keeps the map under the menu
@@ -260,6 +261,53 @@
   cursor: pointer;
 }
 
+// The elevation chart, which race.js draws
+#race-elevation {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto 1em;
+  padding: 0 10px;
+  & svg {
+    display: block;
+    touch-action: pan-y;
+  }
+  & text {
+    font-size: 12px;
+    fill: $text-color;
+  }
+  & .grid {
+    stroke: darken($background-color, 12%);
+  }
+  & .cross {
+    stroke: $text-color;
+  }
+  & .stop {
+    cursor: pointer;
+    & line {
+      stroke: darken($background-color, 35%);
+    }
+    & circle {
+      stroke: $background-color;
+      stroke-width: 2;
+    }
+    &.active text {
+      font-weight: bold;
+    }
+  }
+}
+
+.elevation-tip {
+  position: absolute;
+  bottom: 44px;
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  background-color: $text-color;
+  color: $background-color;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .race-cancelled {
   // As wide as a race's time
   width: 4.7em;
@@ -278,7 +326,8 @@
 }
 
 @include media-query($on-palm) {
-  #series-map {
+  #series-map,
+  #race-map {
     height: 360px;
   }
   .race-cancelled {

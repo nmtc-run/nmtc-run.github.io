@@ -9,6 +9,12 @@
       {% assign event_distance = facts_distance %}
       {% assign event_description = event_description | replace: "{races}", facts_count %}
     {% endif %}
+    {% if event.race %}
+      {% include race-facts.html race=event.race %}
+      {% assign event_date = race_day %}
+      {% assign event_distance = race_page.distance %}
+      {% assign event_description = race_page.summary %}
+    {% endif %}
     <a href="{{ event.page }}">
       <div class="event">
         <div class="photo" style="background-image: url( {{ event.img }} )"></div>

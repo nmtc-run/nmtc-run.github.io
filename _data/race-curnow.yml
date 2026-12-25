@@ -1,0 +1,97 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# The Curnow page's own details. Its longer text is in
+# july-text.yml, and its route is assets/races/curnow.gpx. Without a
+# register_url, the page shows register_note. The website works out the miles
+# between aid stations, the time limit, and the T-shirt deadline.
+# map_color is one of the pin colors in Racertron, such as Purple or "#9c27b0".
+
+date: 2027-07-10
+distance: 26.2 mi
+start: Lake Superior Zoo, Duluth, MN
+finish: Munger Trailhead, Carlton, MN
+turnaround:
+ascent: 2,969 ft
+descent: 2,566 ft
+summary: Originally dubbed the Half Voyageur, this challenging point-to-point course over rough woodland trails offers scenic overlooks of Duluth, Lake Superior, and the St. Louis River.
+overview: |-
+  The Eugene Curnow Trail Marathon is run over rough woodland trails on a point-to-point course from the Lake Superior Zoo in Duluth, MN, to Carlton, MN.
+
+  The course encompasses one half of the Minnesota Voyageur Trail Ultramarathon, plus a bit extra to reach 26.2 miles. NMTC introduced the race in 1992 as a thank you to Voyageur volunteers and an introduction to the course for those exploring the 50 miler. The race has become wildly popular in its own right.
+
+  Originally called the Half Voyageur Trail Marathon, in 2013 the race took the name of its indefatigable founder, the local trail and ultramarathon running legend [Eugene Curnow](/legends). Gene’s energy, enthusiasm, and volunteer spirit played a significant role in the success of the Minnesota Voyageur, the growth of the northern Minnesota running community, and the development of the sport of trail running in general.
+whats_new:
+register_url:
+register_note: Registration opens in March
+plotaroute_url: https://www.plotaroute.com/route/1854033
+schedule:
+  - time: 4:45 AM
+    text: Buses depart to bring runners from the finish to the start.
+  - time: 5:00 AM
+    text: Runner check-in and bib pick-up in the start area.
+  - time: 5:45 AM
+    text: Pre-race briefing. Attendance is mandatory.
+  - time: '{start}'
+    text: Race starts promptly to ensure accurate splits.
+  - time: '{front_runner}'
+    text: Front runner approaching finish.
+  - time: Awards
+    text: Runners receive awards as they finish.
+  - time: '{cutoff}'
+    text: Final cutoff.
+aid_stations:
+  - name: 'Start: Zoo'
+    miles: 0.0
+    cutoff:
+    first_runner: 6:00 AM
+    crew: true
+    drop_bags: true
+    map_color: '#0f9d58'
+    gps: 46.72757, -92.19056
+    parking: We encourage runners to take advantage of the bus from the finish line; however, there are limited spaces available in the Fairmount Park gravel parking lot (adjacent to the Lake Superior Zoo). Runners are responsible for finding a way back to their vehicles.
+  - name: Becks Road
+    miles: 7.3
+    cutoff: 8:45 AM
+    first_runner: 7:00 AM
+    crew: true
+    drop_bags: false
+    map_color: '#c2185b'
+    gps: 46.69069, -92.27712
+    parking:
+  - name: Hwy 210 (water only)
+    miles: 10.6
+    cutoff:
+    first_runner: 7:30 AM
+    crew: false
+    drop_bags: false
+    map_color: '#0288d1'
+    gps: 46.67367, -92.29232
+    parking:
+  - name: Peterson's
+    miles: 17.2
+    cutoff: 12:30 PM
+    first_runner: 8:30 AM
+    crew: false
+    drop_bags: true
+    map_color: '#673ab7'
+    gps: 46.67616, -92.33634
+    parking:
+  - name: Jay Cooke
+    miles: 23.4
+    cutoff: 2:40 PM
+    first_runner: 9:00 AM
+    crew: true
+    drop_bags: false
+    map_color: '#f9a825'
+    gps: 46.6538, -92.37318
+    parking:
+  - name: 'Finish: Munger Trailhead'
+    miles: 26.9
+    cutoff: 4:00 PM
+    first_runner: 9:30 AM
+    crew: true
+    drop_bags: true
+    map_color: '#e65100'
+    gps: 46.66268, -92.42273
+    parking: Park near the Munger Trailhead at Magnum Trucking and Ponderosa Sales in Carlton, MN. Buses depart at 4:45 AM and arrive in plenty of time for check-in and bib pickup.

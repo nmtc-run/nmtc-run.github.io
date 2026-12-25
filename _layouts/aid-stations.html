@@ -1,0 +1,68 @@
+{%- include race-facts.html race=page.race -%}
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ race_event.name }}: aid stations</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <style>
+    @page { size: letter landscape; margin: 0.5in; }
+    body { margin: 24px auto; max-width: 960px; padding: 0 16px; font: 15px/1.4 system-ui, sans-serif; color: #111; }
+    h1 { margin: 0; font-size: 24px; }
+    p { margin: 4px 0 16px; }
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 7px 10px; border-bottom: 1px solid #999; text-align: left; white-space: nowrap; }
+    th { border-bottom: 2px solid #111; font-size: 13px; vertical-align: bottom; }
+    td:first-child { font-weight: 600; white-space: normal; }
+    .n { text-align: right; font-variant-numeric: tabular-nums; }
+    .c { text-align: center; }
+    .top { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    button { padding: 8px 16px; font: inherit; cursor: pointer; }
+    @media print {
+      body { margin: 0; max-width: none; padding: 0; }
+      .screen { display: none; }
+      .table { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <p class="screen"><a href="/{{ page.race }}#aid-stations">Back to {{ race_short }}</a></p>
+  <div class="top">
+    <div>
+      <h1>{{ race_event.name }}: aid stations</h1>
+      <p>{{ race_day }} • {{ race_page.distance }} • nmtc.run/{{ page.race }}</p>
+    </div>
+    <button type="button" class="screen" onclick="window.print()">Print</button>
+  </div>
+  <div class="table">
+  <table>
+    <thead>
+      <tr>
+        <th>Aid station</th><th class="n">Miles</th><th class="n">From last</th><th class="n">To next</th>
+        <th class="n">First runner</th><th class="n">Cutoff</th><th class="c">Crew</th><th class="c">Drop bags</th><th>GPS</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for station in race_page.aid_stations %}
+      {% assign following = race_page.aid_stations[forloop.index] %}
+      <tr>
+        <td>{{ station.name }}</td>
+        <td class="n">{{ station.miles }}</td>
+        <td class="n">{% unless forloop.first %}{{ station.miles | minus: before | round: 1 }}{% endunless %}</td>
+        <td class="n">{% if following %}{{ following.miles | minus: station.miles | round: 1 }}{% endif %}</td>
+        <td class="n">{{ station.first_runner }}</td>
+        <td class="n">{{ station.cutoff | default: "None" }}</td>
+        <td class="c">{% if station.crew %}Yes{% else %}No{% endif %}</td>
+        <td class="c">{% if station.drop_bags %}Yes{% else %}No{% endif %}</td>
+        <td>{{ station.gps }}</td>
+      </tr>
+      {% assign before = station.miles %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:16px">Courses can change with trail conditions. Listen for changes at the pre-race briefing.</p>
+</body>
+</html>
