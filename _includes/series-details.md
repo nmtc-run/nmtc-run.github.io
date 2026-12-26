@@ -22,11 +22,7 @@
 
 **Required: submit a waiver once per year.** Waiver forms are provided at the check-in table at all races—or you can download, print, and sign the waiver in advance:
 
-<div class="container" style="display:flex;padding-bottom:1em;">
-  <a href="https://drive.google.com/file/d/1Oi7ZZGoC_LKUgtKJ8Bj_u7ClPld5iRRD/view" style="margin: 0 auto;" target="blank">
-    <div class="button">Download waiver</div>
-  </a>
-</div>
+<div class="buttons"><a class="button" href="https://drive.google.com/file/d/1Oi7ZZGoC_LKUgtKJ8Bj_u7ClPld5iRRD/view" target="_blank" rel="noopener">Download waiver</a></div>
 
 # Details
 

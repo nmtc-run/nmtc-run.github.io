@@ -1,0 +1,6 @@
+{%- comment -%} Where a course starts, and its page {%- endcomment -%}
+{%- assign course_page = site.pages | where: "course", include.course.id | first -%}
+<div class="go-to">
+  {% if include.course.start_gps %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ include.course.start_gps | url_encode }}" target="_blank" rel="noopener" aria-label="Where {{ include.course.name }} starts, on Google Maps">Google Maps</a>{% endif %}
+  {% if course_page %}<a href="{{ course_page.url }}" aria-label="Details of {{ include.course.name }}">Details</a>{% endif %}
+</div>

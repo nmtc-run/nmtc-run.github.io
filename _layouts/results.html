@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- comment -%}
+  Every race's results, on a page for each: Curnow, Voyageur, and the two
+  series, whose standings and single races are separate pages. results.js
+  fills them in. A page without a race shows the newest results.
+{%- endcomment -%}
+<div class="page wide">
+  <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
+  <form class="filters" id="filters">
+    <div class="field">
+      <label for="year">Year</label>
+      <select id="year"></select>
+    </div>
+    <div class="field">
+      <span id="race-label">Race</span>
+      <nav class="seg" aria-labelledby="race-label" id="race-choice">
+        <a href="/standings/spring-series" data-race="spring-series">Spring</a>
+        <a href="/results/curnow" data-race="curnow" data-years="{% for year in site.data.results-curnow %}{{ year[0] }} {% endfor %}">Curnow</a>
+        <a href="/results/voyageur" data-race="voyageur" data-years="{% for year in site.data.results-voyageur %}{{ year[0] }} {% endfor %}">Voyageur</a>
+        <a href="/standings/fall-series" data-race="fall-series">Fall</a>
+      </nav>
+    </div>
+    <div class="field">
+      <span id="gender-label">Gender</span>
+      <div class="seg" role="group" aria-labelledby="gender-label" id="gender-choice">
+        <button type="button" data-gender="All">All</button>
+        <button type="button" data-gender="W">Women</button>
+        <button type="button" data-gender="M">Men</button>
+        <button type="button" data-gender="X">Nonbinary</button>
+      </div>
+    </div>
+  </form>
+
+  <nav class="this-season" aria-label="This season" id="season" hidden><ul class="season-races"></ul></nav>
+
+  <div class="tools">
+    <input type="search" id="search" placeholder="Search for a runner" aria-label="Search for a runner">
+    <p class="count" id="count" role="status"></p>
+    <button type="button" class="button plain" id="download">Download</button>
+    <button type="button" class="button plain" id="copy">Copy</button>
+    <button type="button" class="button plain" id="print">Print</button>
+  </div>
+  <div class="table"><table class="results" id="results"></table></div>
+  <div class="buttons"><button type="button" class="button plain" id="more" hidden></button></div>
+  <noscript><p>Results need JavaScript, which is turned off in your browser.</p></noscript>
+
+  {% if page.fiveHundredMiles %}
+  <section class="records">
+    <h2 id="course-records">Course records</h2>
+    <div class="table"><table class="results" data-table="records"></table></div>
+    {% if page.recordsSince %}<p>Course records begin in 1986. We exclude results from 1982 to 1985 because the course was 48 miles in those years, not 50.</p>{% endif %}
+    <h2 id="past-champions">Past champions</h2>
+    <div class="table"><table class="results" data-table="champions"></table></div>
+    {% if page.thousandMiles %}
+    <h2 id="top-finishers-1000">1,000 Mile Club</h2>
+    <div class="table"><table class="results" data-table="thousand"></table></div>
+    {% endif %}
+    <h2 id="top-finishers">500 Mile Club</h2>
+    <div class="table"><table class="results" data-table="fiveHundred"></table></div>
+  </section>
+  {% endif %}
+
+  <div class="prose">{% include page-text.html %}</div>
+</div>
+{% assign built = site.time | date: "%s" %}
+<script>
+  const RESULTS = {
+    race: {{ page.race | jsonify }}, view: {{ page.view | jsonify }}, built: '{{ built }}',
+    recordsSince: {{ page.recordsSince | default: 0 }},
+    clubs: [{{ page.fiveHundredMiles | default: 0 }}, {{ page.thousandMiles | default: "Infinity" }}]
+  };
+</script>
+<script src="/assets/js/results.js?v={{ built }}"></script>

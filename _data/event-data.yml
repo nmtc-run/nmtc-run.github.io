@@ -1,6 +1,7 @@
 # The Spring and Fall Series take their dates, distances, and number of races
 # from their schedules. {races} in a description becomes that number.
 # Curnow and Voyageur take theirs from race-curnow.yml and race-voyageur.yml.
+# tile is the course on the race's tile: a file in _data/shapes.
 
 - name: NMTC Spring Series
   series: spring
@@ -9,6 +10,8 @@
   page: /spring-series
   img: /img/bc-kids.jpeg
   slug: Spring Series
+  color: '#2f7d3b'
+  tile: bear-creek
   button-text: Schedule/Results
 
 - name: Eugene Curnow Trail Marathon
@@ -16,6 +19,8 @@
   page: /curnow
   img: /img/curnow.jpeg
   slug: Curnow Marathon
+  color: '#1d5b9e'
+  tile: curnow
   button-text: Register/Results
 
 - name: Minnesota Voyageur Trail Ultramarathon
@@ -23,6 +28,8 @@
   page: /voyageur
   img: /img/voyageur-runners.jpeg
   slug: Voyageur 50
+  color: '#c42f21'
+  tile: voyageur
   button-text: Register/Results
 
 - name: NMTC Fall Series
@@ -32,4 +39,6 @@
   page: /fall-series
   img: /img/lift-bridge.jpeg
   slug: Fall Series
+  color: '#a65f00'
+  tile: hartley
   button-text: Schedule/Results

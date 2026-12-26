@@ -1,0 +1,5 @@
+# When a course changes enough that its older times can't be compared, add it
+# here. Its fastest times then start with that year. Its past results all stay.
+
+- course: spirit-mountain
+  since: 2026

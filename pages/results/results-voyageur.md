@@ -1,10 +1,9 @@
 ---
-layout: results-event
+layout: results
+race: voyageur
 title: Voyageur Results
 description: Historical results and course records for the Minnesota Voyageur Trail Ultramarathon
 permalink: /results/voyageur
-useDataTables: true 
-results: /results/voyageur.json
 # How many finishes earn each club
 fiveHundredMiles: 10
 thousandMiles: 20

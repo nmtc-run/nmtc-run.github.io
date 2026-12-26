@@ -2,26 +2,22 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/600.css">
+  <link rel="stylesheet" href="/assets/site.css?v={{ site.time | date: '%s' }}">
   {%- if jekyll.environment == 'production' and site.google-analytics -%}
     {%- include google-analytics.html -%}
   {%- endif -%}
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
-  <link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#1abc9c">
-  <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
-  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon/favicon.ico?">
-  <meta name="msapplication-TileColor" content="#00aba9">
-  <meta name="msapplication-config" content="/assets/favicon/browserconfig.xml">
-  <meta name="theme-color" content="#fdfdfd">
+  <meta name="theme-color" content="#efefed">
   {% if page.title and page.url != '/' %}
     <title>{{ page.title }} - NMTC</title>
   {% else %}
     <title>NMTC - Northern Minnesota Track Club</title>
   {% endif %}
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  {% if page.layout == "contact" %}<script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
 
   <!-- Open Graph tags -->
   <meta property="og:url" content="{{ page.url | relative_url | prepend: site.url }}" />
@@ -35,7 +31,7 @@
   {% if page.img %}
     <meta property="og:image" content="{{ page.img }}" />
   {% else %}
-    <meta property="og:image" content="http://nmtc.run/img/home/voyageur-start-2.jpeg" />
+    <meta property="og:image" content="https://nmtc.run/img/home/voyageur-start-2.jpeg" />
   {% endif %}
   {% if page.description %}
     {% assign processed_string = page.description | replace: '<br>', '' | strip_newlines | escape %}
@@ -44,12 +40,4 @@
     <meta property="og:description" content="NMTC races offer fun and challenging courses for all. Come meet old friends and make new ones." />
   {% endif %}
   {% seo %}
-  {% if page.useDataTables %}
-    <!-- DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-    <!-- DataTables JS -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-  {% endif %}
 </head>

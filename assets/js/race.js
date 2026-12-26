@@ -4,10 +4,10 @@
 (function () {
   var FEET = 3.28084;
   var MILE = 1609.344;
-  var LINE = '#1a5fb4';
-  var rows = Array.from(document.querySelectorAll('.aid-station.click-map'));
+  var rows = Array.from(document.querySelectorAll('.stations .race'));
   var mapBox = document.getElementById('race-map');
   var chart = document.getElementById('race-elevation');
+  var LINE = mapBox ? mapBox.dataset.color : '';  // The race's own color
   var map = null;
   var pins = [];       // One for each place, with every row that's there
   var line = null;
@@ -26,7 +26,7 @@
   function open(chosen) {
     rows.forEach(function (row) {
       row.classList.toggle('active', row === chosen);
-      row.querySelector('.series-arrow-name').setAttribute(
+      row.querySelector('.open').setAttribute(
         'aria-expanded', row === chosen
       );
     });
@@ -40,17 +40,9 @@
   }
 
   rows.forEach(function (row) {
-    row.addEventListener('click', function (e) {
-      // Leave the details alone, so that their text can be selected
-      if (!e.target.closest('.as-details')) toggle(row);
+    row.querySelector('.summary').addEventListener('click', function () {
+      toggle(row);
     });
-    row.querySelector('.series-arrow-name').addEventListener(
-      'keydown', function (e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        e.preventDefault();
-        toggle(row);
-      }
-    );
   });
 
   /* ── The map ── */
@@ -189,7 +181,7 @@
   function drawChart() {
     if (!chart || profile.length < 2) return;
     chart.textContent = '';
-    var width = chart.clientWidth - 20, height = 280;
+    var width = chart.clientWidth, height = 280;
     var left = 48, right = 44, top = 84, bottom = 40;
     var length = profile[profile.length - 1][0];
     var feet = profile.map(function (point) { return point[1]; });

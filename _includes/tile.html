@@ -1,0 +1,2 @@
+{%- comment -%} A race's tile: the route in `include.id`, on `include.color` {%- endcomment -%}
+<svg class="tile" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="6" fill="{{ include.color | default: '#646464' }}"/>{% assign shape = site.data.shapes[include.id] %}{% if shape %}<path d="{{ shape.tile }}"/>{% endif %}</svg>

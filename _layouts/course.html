@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{%- comment -%}
+  One course's page. It's always here, whether or not the course has a race
+  this year. The page's file names the course, and everything else comes from
+  courses.yml, the schedules, and the results.
+{%- endcomment -%}
+{% assign course = site.data.courses | where: "id", page.course | first %}
+{% assign color = course.map_color | default: "#646464" %}
+{% assign shape = site.data.shapes[course.id] %}
+{% capture route_path %}/assets/routes/{{ course.id }}.gpx{% endcapture %}
+{% assign route = site.static_files | where: "path", route_path | first %}
+{% assign change = site.data.course-changes | where: "course", course.id | first %}
+{% assign race = nil %}
+{% assign event = nil %}
+{% for item in site.data.event-data %}
+  {% if item.series and race == nil %}
+    {% assign series_file = "series-" | append: item.series %}
+    {% assign race = site.data[series_file].races | where: "course", course.id | first %}
+    {% if race %}{% assign event = item %}{% endif %}
+  {% endif %}
+{% endfor %}
+
+<div class="cover course" style="--color: {{ site.data.cover-colors[color] | default: color }}">
+  <div class="in">
+    <div class="badge-tile">{% assign cover_color = site.data.cover-colors[color] | default: color %}{% include tile.html id=course.id color=cover_color %}</div>
+    <h1>{{ course.name }}</h1>
+    <dl class="facts">
+      <div><dt>Next race</dt><dd id="next-date"{% if race and race.cancelled != true %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">{{ race.date | date: "%a %-d %b %Y" }}{% if race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</dd></div>
+      {% if course.distance_km %}<div><dt>Distance</dt><dd>{% include km.html km=course.distance_km %} km</dd></div>{% endif %}
+      {% if shape %}<div><dt>Elevation</dt><dd>{{ shape.low }} to {{ shape.high }} ft</dd></div>{% endif %}
+      <div id="typical" hidden><dt>Middle finisher</dt><dd></dd></div>
+    </dl>
+  </div>
+  {% include ridge.html id=course.id %}
+</div>
+
+<div class="page">
+  <div class="buttons first">
+    {% if course.start_gps %}<a class="button" href="https://www.google.com/maps/search/?api=1&amp;query={{ course.start_gps | url_encode }}" target="_blank" rel="noopener">Google Maps</a>{% endif %}
+    <a class="button plain" href="#fastest-times">Fastest times</a>
+    {% if event %}<a class="button plain" href="{{ event.page }}">{{ event.slug }}</a>{% else %}<a class="button plain" href="/courses">All courses</a>{% endif %}
+  </div>
+
+  <h2 id="course" class="first">The course</h2>
+  <div class="about-course">
+    <div class="prose">
+      {% if race.note %}{{ race.note | markdownify }}{% endif %}
+      {% if course.description %}<p>{{ course.description }}</p>{% endif %}
+      {% if course.parking %}<p><strong>Parking:</strong> {{ course.parking }}</p>{% endif %}
+      {% if course.start_gps %}<p><strong>Start/finish:</strong> {% if course.start_address %}{{ course.start_address }}, {% endif %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ course.start_gps | url_encode }}" target="_blank" rel="noopener">{{ course.start_gps }}</a></p>{% endif %}
+      <dl class="figures" id="daylight" hidden>
+        <div data-show="sunset"><dt>Sunset on race day</dt><dd></dd></div>
+        <div data-show="timeToDark"><dt>Time to dark</dt><dd></dd></div>
+        <div data-show="minPace"><dt>Min pace</dt><dd></dd></div>
+      </dl>
+      {% if shape %}
+      <figure class="climb">
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Elevation along the course"><path fill="{{ color }}" d="{{ shape.ridge }}"/></svg>
+        <figcaption>Elevation from {{ shape.low }} to {{ shape.high }} ft, to the same scale on every course’s page</figcaption>
+      </figure>
+      {% endif %}
+      <p><span class="nb">¡ NOTE !</span> Routes and distances reflect typical courses, which change based on trail conditions and the whims of the race directors.</p>
+    </div>
+    <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+    <div class="map" id="course-map" role="region" aria-label="Map of the course" data-gps="{{ course.start_gps }}" data-color="{{ color }}" data-route="{{ route.path }}"></div>
+  </div>
+
+  <h2 id="fastest-times">Fastest times</h2>
+  <p class="muted" id="fastest-note">Each runner’s best, {% if change %}since the course changed in {{ change.since }}{% else %}in the results we have{% endif %}.</p>
+  <div id="fastest" class="fastest"></div>
+
+  <h2 id="past-races">Past races</h2>
+  <div class="table"><table class="results" id="past" hidden></table></div>
+  <p id="no-results">See the <a href="/results/spring-series">Spring Series results</a> and <a href="/results/fall-series">Fall Series results</a>.</p>
+</div>
+
+{% assign built = site.time | date: "%s" %}
+<script>
+  var COURSE = {name: {{ course.name | jsonify }}, km: {{ course.distance_km | jsonify }}, since: {{ change.since | default: 0 }}, built: {{ built }}};
+</script>
+<script src="/assets/leaflet/leaflet.js"></script>
+<script src="/assets/js/route-map.js?v={{ built }}"></script>
+<script src="/assets/js/course.js?v={{ built }}"></script>

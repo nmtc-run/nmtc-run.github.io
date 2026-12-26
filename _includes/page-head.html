@@ -1,0 +1,9 @@
+{%- comment -%} A text page's title, photo, and caption {%- endcomment -%}
+<h1>{{ page.article-title | default: page.title }}</h1>
+{% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+{% if page.img %}
+{% assign first = page.img | slice: 0 %}
+<img class="photo" src="{% unless first == "/" %}/{% endunless %}{{ page.img }}" alt="">
+{% if page.caption %}<p class="caption">{{ page.caption }}</p>{% endif %}
+{% endif %}
+{% if page.button-text %}{% unless content contains "{button}" %}{% include page-button.html %}{% endunless %}{% endif %}

@@ -1,9 +1,10 @@
 ---
-layout: series-standings
+layout: results
+race: fall-series
+view: standings
 title: Fall Series Standings
 description: NMTC Fall Series standings
 permalink: /standings/fall-series
-useDataTables: true 
 
 # Content added below will appear in the *footer* of the results page. 
 ---

@@ -1,24 +1,16 @@
-/* The series pages: which race is next, its daylight, and the map.
+/* The series pages, and the list of courses: which race is next, and the map.
  *
  * All of it is worked out in the visitor's browser, because GitHub rebuilds
  * the site only when a file changes, and "next" can't wait for that.
  */
 (function () {
-  var LAST_AFTERNOON_START = 16 * 60;  // Daylight matters to evening races
-  var rows = Array.from(document.querySelectorAll('.aid-station.click-map'));
+  var rows = Array.from(document.querySelectorAll('.schedule .race'));
   var today = new Intl.DateTimeFormat('en-CA', {
     timeZone: RACE_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
   }).format(new Date());
   var map = null;
   var routes = {};
   var everything = null;
-
-  function show(row, name, text) {
-    var item = row.querySelector('[data-show="' + name + '"]');
-    if (!item || !text) return;
-    item.querySelector('span').textContent = text;
-    item.hidden = false;
-  }
 
   /* ── The list ── */
 
@@ -31,38 +23,14 @@
       });
     }
     if (data.kind === 'race' && !data.cancelled && data.date < today) {
-      row.querySelectorAll('.results-icon, .series-time').forEach(
-        function (item) { item.classList.add('display-results'); }
-      );
-    }
-    if (data.gps && !data.cancelled && start >= LAST_AFTERNOON_START) {
-      var place = data.gps.split(',').map(Number);
-      var light = daylight(
-        data.date, start, place[0], place[1], Number(data.km)
-      );
-      if (light) {
-        show(row, 'sunset', light.sunset);
-        show(row, 'time-to-dark', light.timeToDark);
-        show(row, 'min-pace', light.minPace);
-      }
+      row.querySelector('.race-time').hidden = true;
+      row.querySelector('.past').hidden = false;
     }
   });
-
-  /* The next race. A rain date counts once a race has been cancelled. */
-  function nextRow() {
-    var anyCancelled = rows.some(function (r) { return r.dataset.cancelled; });
-    return rows.find(function (row) {
-      return row.dataset.date >= today && !row.dataset.cancelled
-        && (row.dataset.kind !== 'rain-date' || anyCancelled);
-    });
-  }
 
   function open(chosen) {
     rows.forEach(function (row) {
       row.classList.toggle('active', row === chosen);
-      row.querySelector('.series-arrow-name').setAttribute(
-        'aria-expanded', row === chosen
-      );
     });
   }
 
@@ -73,17 +41,9 @@
   }
 
   rows.forEach(function (row) {
-    row.addEventListener('click', function (e) {
-      // Leave the details alone, so that their text can be selected
-      if (!e.target.closest('.as-details')) toggle(row);
+    row.querySelector('.summary').addEventListener('click', function (e) {
+      if (!e.target.closest('a')) toggle(row);
     });
-    row.querySelector('.series-arrow-name').addEventListener(
-      'keydown', function (e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        e.preventDefault();
-        toggle(row);
-      }
-    );
   });
 
   /* ── The map ── */
@@ -105,6 +65,7 @@
         permanent: true, direction: ['right', 'left', 'bottom', 'top'][i % 4]
       });
     }));
+    everything.extend(shown.line.getBounds());
     shown.casing.addTo(map);
     shown.line.addTo(map);
   }
@@ -148,7 +109,7 @@
     control.onAdd = function () {
       var button = L.DomUtil.create('button', 'map-all');
       button.type = 'button';
-      button.textContent = 'Show all races';
+      button.textContent = rows[0].dataset.date ? 'Show all races' : 'Show all courses';
       L.DomEvent.disableClickPropagation(button);
       button.addEventListener('click', showAll);
       return button;
@@ -164,7 +125,7 @@
     everything = L.latLngBounds([]);
     placed.forEach(function (row) {
       var at = row.dataset.gps.split(',').map(Number);
-      var name = row.querySelector('.as-name').textContent.trim();
+      var name = row.querySelector('.open').textContent.trim();
       var pin = L.marker(at, {
         icon: pinIcon(row.dataset.color), alt: name, title: name
       });
@@ -185,19 +146,31 @@
       }).catch(function (error) {  // Its pin still shows
         console.error('No route for ' + row.id, error);
       });
-    }));
+    })).then(function () {
+      // With the routes to see, too
+      if (!document.querySelector('.race.active')) showAll();
+    });
   }
 
   /* ── Opening the page ── */
 
-  // An address such as /fall-series#hartley opens that race
-  var linked = rows.find(function (row) {
-    return row.id === decodeURIComponent(window.location.hash.slice(1));
-  });
-  open(linked || nextRow());
-  var drawn = drawMap();
-  if (linked) {
+  /* An address such as /fall-series#hartley opens that race. */
+  function openLinked() {
+    var linked = rows.find(function (row) {
+      return row.id === decodeURIComponent(window.location.hash.slice(1));
+    });
+    if (!linked) return;
+    open(linked);
     linked.scrollIntoView();
     if (drawn) drawn.then(function () { showOnMap(linked.id); });
   }
+
+  // calendar.js knows the next race of all, which may not be in this series
+  var next = window.NEXT_RACE;
+  rows.forEach(function (row) {
+    row.classList.toggle('is-next', Boolean(next) && next.date === row.dataset.date);
+  });
+  var drawn = drawMap();
+  openLinked();
+  window.addEventListener('hashchange', openLinked);
 })();

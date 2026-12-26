@@ -43,11 +43,35 @@ function routeMap(box) {
     // One finger, or the wheel, scrolls the page past the map
     dragging: !phone, scrollWheelZoom: false, zoomSnap: 0.5
   });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  // Aerial photos have no names on them, so a button shows the streets
+  var satellite = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/'
+    + 'services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19, maxNativeZoom: 16,  // Closer in, it enlarges the photos
+    attribution: 'Photos: <a href="https://www.usgs.gov/programs/'
+      + 'national-geospatial-program/national-map" target="_blank"'
+      + ' rel="noopener">USGS, USDA</a>'
+  });
+  var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright"'
-      + ' target="_blank">OpenStreetMap</a> contributors'
-  }).addTo(map);
+      + ' target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  });
+  satellite.addTo(map);
+  var control = L.control({position: 'bottomleft'});
+  control.onAdd = function () {
+    var button = L.DomUtil.create('button', 'map-all');
+    button.type = 'button';
+    button.textContent = 'Show streets';
+    L.DomEvent.disableClickPropagation(button);
+    button.addEventListener('click', function () {
+      var photos = map.hasLayer(satellite);
+      map.removeLayer(photos ? satellite : streets);
+      map.addLayer(photos ? streets : satellite);
+      button.textContent = photos ? 'Show satellite' : 'Show streets';
+    });
+    return button;
+  };
+  control.addTo(map);
   map.attributionControl.setPrefix(false);
   return map;
 }

@@ -1,20 +1,35 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
-
-  {%- include head.html -%}
-
-  <body>
-
-    {%- include header.html -%}
-
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
+{% include head.html %}
+<body>
+  <a class="skip" href="#content">Skip to the page</a>
+  <div class="shell">
+    <header class="bar">
+      <a class="menu" href="#menu" role="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></a>
+      <a class="mark" href="/"><img src="/assets/logos/nmtc-new-horizontal-dark.svg" alt="NMTC home page" width="612" height="204"></a>
+      <a class="next-link" href="/race">Our races</a>
+    </header>
+    {% include sidebar.html %}
+    <div class="shade"></div>
+    {% assign built = site.time | date: "%s" %}
+    <script src="/assets/js/daylight.js?v={{ built }}"></script>
+    <script src="/assets/js/calendar.js?v={{ built }}"></script>
+    <div class="content">
+      <main id="content">
         {{ content }}
-      </div>
-    </main>
-
-    {%- include footer.html -%}
-
-  </body>
-
+      </main>
+      <footer class="foot">
+        {% assign ridge_of = page.race | default: page.course %}{% include ridge.html id=ridge_of %}
+        <div>
+          <span>Northern Minnesota Track Club</span>
+          <a href="/about">About</a>
+          <a href="/volunteer">Volunteer</a>
+          <a href="/donate">Donate</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="/assets/js/menu.js?v={{ built }}"></script>
+</body>
 </html>

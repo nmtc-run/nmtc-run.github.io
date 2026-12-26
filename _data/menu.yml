@@ -1,0 +1,46 @@
+# The sidebar, and the menu on phones. The races come first, from
+# event-data.yml, followed by these groups.
+
+- heading: Results
+  items:
+    - name: Race results
+      page: /results
+      also: /results/
+    - name: Series standings
+      page: /standings
+      also: /standings/
+- heading: Take part
+  items:
+    - name: Volunteer
+      page: /volunteer
+    - name: Donate
+      page: /donate
+    - name: Registration policies
+      page: /registration
+    - name: Race rules
+      page: /rules
+    - name: Course marking
+      page: /course-marking
+    - name: Waiver form
+      page: /waiver
+- heading: Club
+  items:
+    - name: About
+      page: /about
+    - name: Fennessey Award
+      page: /fennessey-award
+    - name: NMTC Legends
+      page: /legends
+      also: /legends/
+    - name: Photos
+      page: /photos
+    - name: Sponsors
+      page: /sponsors
+    - name: Contact
+      page: /contact
+- heading: Facebook
+  items:
+    - name: Spring and Fall Series
+      page: https://www.facebook.com/runnmtc/
+    - name: Curnow and Voyageur
+      page: https://www.facebook.com/minnesotavoyageur

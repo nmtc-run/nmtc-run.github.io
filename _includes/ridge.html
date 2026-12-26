@@ -1,0 +1,3 @@
+{%- comment -%} The elevation of the whole course in `include.id`, or Voyageur's {%- endcomment -%}
+{%- assign ridge_shape = site.data.shapes[include.id] | default: site.data.shapes.voyageur -%}
+<svg class="ridge" viewBox="0 0 1200 100" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><path d="{{ ridge_shape.cover | default: ridge_shape.ridge }}"/></svg>

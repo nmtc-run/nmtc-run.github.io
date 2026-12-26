@@ -1,0 +1,16 @@
+# The pin colors that are too light to put white words on, and the darker one
+# used behind a course's name.
+
+'#e65100': '#ca4700'  # Dark orange
+'#f9a825': '#9a6817'  # Gold
+'#817717': '#7e7517'  # Olive
+'#558b2f': '#4e802b'  # Moss green
+'#ff5252': '#cc4242'  # Red
+'#f57c00': '#b35b00'  # Orange
+'#ffea00': '#7f7500'  # Yellow
+'#afb42b': '#73771c'  # Lime
+'#7cb342': '#577d2e'  # Light green
+'#0f9d58': '#0d844a'  # Green
+'#0097a7': '#007f8c'  # Teal
+'#0288d1': '#0279ba'  # Blue
+'#bdbdbd': '#737373'  # Light gray

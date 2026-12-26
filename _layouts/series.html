@@ -1,186 +1,103 @@
 ---
 layout: default
 ---
-
 {% assign event = site.data.event-data | where: "series", page.season | first %}
 {% assign series_file = "series-" | append: page.season %}
 {% assign series = site.data[series_file] %}
 {% assign races = series.races | sort: "date" %}
 {% include series-facts.html season=page.season %}
 
-<div class="article-title"> {{ page.title }}</div>
-<div class="article-subtitle"> {{ facts_dates }}</div>
-
-<div class="event-hero" style="background-image:url({% if event.img %}{{ event.img }}{% else %}/img/vintage-team.jpeg{% endif %})">
-  <div class="spacer"></div>
-  <div class="spacer"></div>
-  <div class="spacer"></div>
-  <div class="spacer"></div>
-  <div class="buttons">
-    {% if page.button-text %}
-        <a href="{{ page.button-url }}" style="margin: 0 auto;" {% if page.button-external-link %}target="_blank"{% endif %}>
-          <div class="button" style="margin: 0;">{{ page.button-text }}
-            {% if page.button-external-link %}
-              <img class="arrow-blank" src="/assets/icons/arrow-up-right-from-square-light.svg" alt="" style="padding-left: 0.25em;">
-            {% else %}
-              {% if page.button-down-arrow %}
-              <div class="down-arrow"></div>
-              {% endif %}
-            {% endif %}
-          </div>
-        </a>
-    {% endif %}
+<div class="cover season" style="--color: {{ event.color }}">
+  <div class="in">
+    <h1>{{ page.title }}</h1>
+    <dl class="facts">
+      <div><dt>Date</dt><dd>{{ facts_dates }}</dd></div>
+      <div><dt>Distance</dt><dd>{{ facts_distance }}</dd></div>
+      <div><dt>Races</dt><dd>{{ facts_count }}</dd></div>
+      <div><dt>Entry</dt><dd>Free</dd></div>
+    </dl>
   </div>
+  {% include ridge.html %}
 </div>
 
-<div class="home-content">
-  <div class="key-details">
-    <h1>{{ event.name }}</h1>
-    <ul>
-      <li><strong>Date:</strong> {{ facts_dates }}</li>
-      <li><strong>Distance:</strong> {{ facts_distance }}</li>
-    </ul>
+<div class="page">
+  <h2 id="schedule-and-race-results" class="first">Map and schedule</h2>
+  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+  <div class="plan">
+    <div class="map" id="series-map" role="region" aria-label="Map of the race courses"></div>
+    <table class="schedule">
+      <thead>
+        <tr><th></th><th scope="col">Race</th><th scope="col">Date</th><th scope="col">Dist<span class="long">ance</span></th><th></th></tr>
+      </thead>
+      {% for race in races %}
+        {% assign course = nil %}
+        {% assign fill = "#646464" %}
+        {% if race.course == "tbd" %}
+          {% assign kind = "tbd" %}
+          {% assign name = "TBD" %}
+        {% elsif race.course == "rain-date" %}
+          {% assign kind = "rain-date" %}
+          {% assign name = "Rain date" %}
+        {% else %}
+          {% assign kind = "race" %}
+          {% assign course = site.data.courses | where: "id", race.course | first %}
+          {% assign name = course.name | default: race.course %}
+          {% assign fill = course.map_color | default: fill %}
+        {% endif %}
+        {% assign route = nil %}
+        {% if course %}
+          {% capture route_path %}/assets/routes/{{ course.id }}.gpx{% endcapture %}
+          {% assign route = site.static_files | where: "path", route_path | first %}
+        {% endif %}
+        {% assign course_page = nil %}
+        {% if course %}{% assign course_page = site.pages | where: "course", course.id | first %}{% endif %}
+        {% capture results %}/results{{ page.url }}?course={{ course.name | url_encode }}{% endcapture %}
+      <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ fill }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
+        <tr class="summary">
+          <td>{% if course %}{% include tile.html id=course.id color=fill %}{% endif %}</td>
+          <th scope="row">{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}<span class="badge">Next race</span></th>
+          <td class="when">{{ race.date | date: "%a %-d %b" }}
+            {% if race.cancelled %}<span class="off">Cancelled</span>
+            {% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>
+          <td class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</td>
+          <td class="go">{% if course %}{% include course-buttons.html course=course %}{% endif %}</td>
+        </tr>
+        {% if race.note or course == nil %}
+        <tr class="note"><td></td><td colspan="4">{% if race.note %}{{ race.note | markdownify }}{% else %}Details to come.{% endif %}</td></tr>
+        {% endif %}
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="prose">
+    <p><span class="nb">¡ NOTE !</span> Routes and distances displayed above reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
+  </div>
+
+  <img class="photo" src="{{ event.img | default: '/img/vintage-team.jpeg' }}" alt="" loading="lazy">
+
+  <div class="prose">
+    <h2>{{ event.name }}</h2>
     {{ series.intro | markdownify }}
     {% if series.whats_new %}
       <p><strong><span class="nb">(!)</span></strong> New in {{ series.year }}:</p>
       {{ series.whats_new | markdownify }}
     {% endif %}
     {{ content }}
-  </div>
-</div>
 
-<div class="event-content">
-  <h1 id="schedule-and-race-results">Schedule</h1>
-</div>
-
-<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-<div id="series-map" role="region" aria-label="Map of the race courses"></div>
-
-<div class="aid-station-wrapper">
-  {% for race in races %}
-    {% assign course = nil %}
-    {% assign fill = "#646464" %}
-    {% if race.course == "tbd" %}
-      {% assign kind = "tbd" %}
-      {% assign name = "TBD" %}
-    {% elsif race.course == "rain-date" %}
-      {% assign kind = "rain-date" %}
-      {% assign name = "Rain date" %}
-    {% else %}
-      {% assign kind = "race" %}
-      {% assign course = site.data.courses | where: "id", race.course | first %}
-      {% assign name = course.name | default: race.course %}
-      {% assign fill = course.map_color | default: fill %}
-    {% endif %}
-    {% assign route = nil %}
-    {% if course %}
-      {% capture route_path %}/assets/routes/{{ course.id }}.gpx{% endcapture %}
-      {% assign route = site.static_files | where: "path", route_path | first %}
-    {% endif %}
-    {% assign day = race.date | date: "%a %-d %b" %}
-    <div class="aid-station click-map" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ fill }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
-      <div class="series-arrow-name" role="button" tabindex="0" aria-expanded="false">
-        <div class="series-pin right">
-          {% include icon-map-right.html fill=fill %}
-        </div>
-        <div class="series-pin down">
-          {% include icon-map-down.html fill=fill %}
-        </div>
-        <div class="as-dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</div>
-        <div class="as-name">{{ name }}</div>
-        <div class="as-spacer"></div>
-        <div class="series-date">{{ day }}</div>
-        {% if race.cancelled %}
-          <div class="race-cancelled">Cancelled</div>
-        {% else %}
-          <div class="results-icon">Results</div>
-          <div class="series-time race-time">{{ race.time }}</div>
-        {% endif %}
-      </div>
-      <div class="as-details">
-        <div class="series-location series-date-time-details">
-          <div><strong>Date/time: </strong>{{ day }} <span class="race-time">{{ race.time }}</span></div>
-        </div>
-        {% if race.note %}
-          <div class="race-note">{{ race.note | markdownify }}</div>
-        {% endif %}
-        {% if course %}
-          <div class="series-location">
-            <div data-show="sunset" hidden><strong>Sunset: </strong><span></span></div>
-            <div data-show="time-to-dark" hidden><strong>Time-to-dark: </strong><span></span></div>
-            <div data-show="min-pace" hidden><strong>Min pace: </strong><span></span></div>
-          </div>
-          {% if course.start_gps %}
-            <div class="series-location">
-              <div><strong>Start/finish: </strong>
-                <a href="https://www.google.com/maps/search/?api=1&query={{ course.start_gps | url_encode }}" target="_blank">{{ course.start_gps }}<img class="arrow-blank" src="/assets/icons/arrow-up-right-from-square.svg" alt="" style="padding-left:0.4em"></a>
-              </div>
-            </div>
-          {% endif %}
-          {% capture results %}/results{{ page.url }}?course={{ course.name | url_encode }}{% endcapture %}
-          <div class="series-results">
-            <div><strong>Latest results: </strong>
-              <a href="{{ results }}" target="_blank" style="padding-right: 0.25em">All</a>
-              <a href="{{ results }}&gender=X" target="_blank" style="padding-right: 0.25em">Nonbinary</a>
-              <a href="{{ results }}&gender=W" target="_blank" style="padding-right: 0.25em">Women</a>
-              <a href="{{ results }}&gender=M" target="_blank" style="padding-right: 0.25em">Men</a>
-            </div>
-          </div>
-          {% if course.parking %}
-            <div class="series-location">
-              <div><strong>Parking: </strong>
-                {{ course.parking }}
-              </div>
-            </div>
-          {% endif %}
-          {% if course.description %}
-            <div class="series-location">
-              <div><strong>Course description: </strong>
-                {{ course.description }}
-              </div>
-            </div>
-          {% endif %}
-        {% endif %}
-      </div>
+    <h2 id="overall-standings">Race results and series standings</h2>
+    <p>We often post results the same day as the race and alert runners via the <a href="https://www.facebook.com/295987053807192" target="_blank">NMTC Facebook page</a>. We provide all results, and you can filter them by gender category (X=nonbinary, W=women, M=men). Historical data is also accessible here.</p>
+    <div class="buttons">
+      <a class="button" href="/results{{ page.url }}?gender=All">Results</a>
+      <a class="button" href="/standings{{ page.url }}?gender=All">Standings</a>
     </div>
-  {% endfor %}
-</div>
 
-<div class="event-content">
-  <p><span class="nb" style="font-weight:bold;">¡ NOTE !</span> Routes and distances displayed above reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
-  <h1 id="overall-standings">Race results and series standings</h1>
-  <p>We often post results the same day as the race and alert runners via the <a href="https://www.facebook.com/295987053807192" target="_blank">NMTC Facebook page</a>. We provide all results, and you can filter them by gender category (X=nonbinary, W=women, M=men). Historical data is also accessible here.</p>
-</div>
-
-<div class="container" style="display:flex;padding-bottom:1em;">
-  <div style="margin: 0 auto;">
-    <a href="/results{{ page.url }}?gender=All">
-      <div class="button">Results</div><br>
-    </a>
-    <!-- <a href="/results{{ page.url }}?gender=X">X</a> • 
-    <a href="/results{{ page.url }}?gender=W">W</a> •
-    <a href="/results{{ page.url }}?gender=M">M</a> -->
-  </div>
-  <div style="margin: 0 auto;">
-    <a href="/standings{{ page.url }}?gender=All">
-      <div class="button">Standings</div><br>
-    </a>
-    <!-- <a href="/standings{{ page.url }}?gender=X">X</a> • 
-    <a href="/standings{{ page.url }}?gender=W">W</a> •
-    <a href="/standings{{ page.url }}?gender=M">M</a> -->
+    {% capture seriesDetails %}{% include series-details.md %}{% endcapture %}
+    {{ seriesDetails | markdownify | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" }}
   </div>
 </div>
 
 {% assign built = site.time | date: "%s" %}
 <script src="/assets/leaflet/leaflet.js"></script>
-<script src="/assets/js/daylight.js?v={{ built }}"></script>
 <script src="/assets/js/route-map.js?v={{ built }}"></script>
 <script src="/assets/js/series.js?v={{ built }}"></script>
-
-
-<div class="event-content">
-    {% capture seriesDetails %}
-      {% include series-details.md %}
-    {% endcapture %}
-    {{ seriesDetails | markdownify }}
-</div>

@@ -6,11 +6,9 @@
 {%- if sign_ups.size == 0 -%}
 <p><strong>Sign-ups aren’t open yet.</strong> Please check back, or <a href="/contact">contact us</a>.</p>
 {%- else -%}
-<div class="container" style="display:flex; flex-wrap: wrap; padding-bottom:1em;">
+<div class="buttons">
   {%- for button in sign_ups %}
-  <a href="{{ button.url }}" style="margin: 0 auto;" target="_blank" rel="noopener">
-    <div class="button">{{ button.text }}</div>
-  </a>
+  <a class="button" href="{{ button.url }}" target="_blank" rel="noopener">{{ button.text }}</a>
   {%- endfor %}
 </div>
 {%- endif -%}

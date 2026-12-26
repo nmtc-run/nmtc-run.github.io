@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- comment -%} Every course, with this year's races marked {%- endcomment -%}
+{% assign courses = site.data.courses | sort: "name" %}
+<div class="page">
+  <h1>{{ page.title }}</h1>
+  <div class="prose">{{ content }}</div>
+  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+  <div class="plan">
+    <div class="map" id="series-map" role="region" aria-label="Map of the courses"></div>
+    <table class="schedule courses">
+      <thead>
+        <tr><th></th><th scope="col">Course</th><th scope="col">Dist<span class="long">ance</span></th><th></th></tr>
+      </thead>
+      {% for course in courses %}
+        {% capture route_path %}/assets/routes/{{ course.id }}.gpx{% endcapture %}
+        {% assign route = site.static_files | where: "path", route_path | first %}
+        {% assign course_page = site.pages | where: "course", course.id | first %}
+        {% assign spring = site.data.series-spring.races | where: "course", course.id | first %}
+        {% assign fall = site.data.series-fall.races | where: "course", course.id | first %}
+      <tbody class="race" id="{{ course.id }}" data-gps="{{ course.start_gps }}" data-color="{{ course.map_color | default: "#646464" }}" data-route="{{ route.path }}">
+        <tr class="summary">
+          <td>{% include tile.html id=course.id color=course.map_color %}</td>
+          <th scope="row"><a class="open" href="{{ course_page.url }}">{{ course.name }}</a>
+            <small>{% if spring %}Spring {{ site.data.series-spring.year }}{% elsif fall %}Fall {{ site.data.series-fall.year }}{% else %}Not scheduled{% endif %}</small></th>
+          <td class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</td>
+          <td class="go">{% include course-buttons.html course=course %}</td>
+        </tr>
+      </tbody>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% assign built = site.time | date: "%s" %}
+<script src="/assets/leaflet/leaflet.js"></script>
+<script src="/assets/js/route-map.js?v={{ built }}"></script>
+<script src="/assets/js/series.js?v={{ built }}"></script>

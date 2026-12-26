@@ -1,18 +1,12 @@
 ---
-layout: article
+# Without a race, this shows the newest standings
+layout: results
+view: standings
 title: Series Standings
 description: NMTC Spring and Fall Series standings
 permalink: /standings
-
 ---
 
-## Select series:
+Results are maintained by NMTC volunteers. [Contact us](/contact) with comments or questions.
 
-<div class="container" style="display:flex;padding-bottom:1em;">
-  <a href="/standings/spring-series" style="margin: 0 auto;">
-    <div class="button">Spring Series</div>
-  </a>
-  <a href="/standings/fall-series" style="margin: 0 auto;">
-    <div class="button">Fall Series</div>
-  </a>
-</div>
+We offer results for 2025 and later.

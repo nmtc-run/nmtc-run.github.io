@@ -1,9 +1,11 @@
 {%- comment -%}
   A page's text, with its {words} filled in. All but {series_races} are on a
   line of their own, so what replaces them takes the place of a paragraph.
-  Links to other websites open in a new tab.
+  Links to other websites open in a new tab. The page's title is its only
+  h1, so the text's headings each go down a level.
 {%- endcomment -%}
 {%- assign page_text = content | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' -%}
+{%- assign page_text = page_text | replace: "<h2", "<h3" | replace: "</h2>", "</h3>" | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" -%}
 {%- if page_text contains "{button}" -%}
   {%- capture filled -%}{% include page-button.html %}{%- endcapture -%}
   {%- assign page_text = page_text | replace: "<p>{button}</p>", filled -%}

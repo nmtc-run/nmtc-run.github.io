@@ -1,0 +1,53 @@
+{%- comment -%}
+  The sidebar. On a phone, it's a panel behind the bar's menu button. Without
+  JavaScript, the menu button is a link to it, and "Next race" goes to the
+  list of races.
+{%- endcomment -%}
+<nav class="side" id="menu" aria-label="Site">
+  <a class="mark" href="/"><img src="/assets/logos/nmtc-new-horizontal-dark.svg" alt="NMTC home page" width="612" height="204"></a>
+  <a class="next-button" href="/race"><b>See our races</b></a>
+  <h2>Races</h2>
+  <ul>
+    {%- for event in site.data.event-data -%}
+      {%- assign here = false -%}
+      {%- if page.permalink == event.page -%}{%- assign here = true -%}{%- endif -%}
+      {%- assign key = event.series | default: event.race -%}
+      <li>
+        <a href="{{ event.page }}"{% if here %} aria-current="page"{% endif %}>{% include tile.html id=event.tile color=event.color %}{{ event.slug }}<small data-when="{{ key }}"></small></a>
+        {%- if here -%}
+        <ul class="sections">
+          {%- if event.series -%}
+          <li><a href="#schedule-and-race-results">Map and schedule</a></li>
+          <li><a href="#overall-standings">Results and standings</a></li>
+          <li><a href="#registration">Registration</a></li>
+          <li><a href="#details">Details</a></li>
+          <li><a href="#volunteer-opportunities">Volunteer</a></li>
+          <li><a href="#potluck--prizes">Potluck and prizes</a></li>
+          {%- else -%}
+          <li><a href="#elevation-profile">Course map</a></li>
+          <li><a href="#aid-stations">Aid stations</a></li>
+          <li><a href="#getting-to-the-start">Getting to the start</a></li>
+          <li><a href="#runner-support-during-the-race">Runner support</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#registration">Registration</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          {%- endif -%}
+        </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+      <li><a class="plain-link" href="/courses"{% if page.layout == "course" or page.layout == "courses" %} aria-current="page"{% endif %}>All courses</a></li>
+  </ul>
+  {%- for group in site.data.menu -%}
+  <h2>{{ group.heading }}</h2>
+  <ul>
+    {%- for item in group.items -%}
+      {%- assign here = false -%}
+      {%- if page.url == item.page -%}{%- assign here = true -%}{%- endif -%}
+      {%- if item.also and page.url contains item.also -%}{%- assign here = true -%}{%- endif -%}
+      <li><a href="{{ item.page }}"{% if here %} aria-current="page"{% endif %}{% if item.page contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a></li>
+    {%- endfor -%}
+  </ul>
+  {%- endfor -%}
+</nav>

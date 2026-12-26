@@ -4,7 +4,7 @@
 # fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 article-title: Race Results
 description: Historical results for the Voyageur 50 and Curnow Marathon.
-layout: article
+layout: results
 title: Results
 permalink: /results/
 ---

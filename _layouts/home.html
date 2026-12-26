@@ -1,121 +1,35 @@
 ---
 layout: default
 ---
+{% include alert.html %}
+<div class="page">
+  <h1>{{ page.article-title | default: page.title }}</h1>
 
-{% if page.article-title %}
-  <div class="page-heading">{{ page.article-title }}</div>
-{% elsif page.title %}
-  <div class="page-heading">{{ page.title }}</div>
-{% endif %}
+  {% assign first = site.data.home-photos | first %}
+  <img class="photo" id="home-photo" src="{{ first.image }}" alt="{{ first.description | escape }}">
+  <script>
+    // A different photo on each visit
+    (() => {
+      const photos = [{% for photo in site.data.home-photos %}{src: {{ photo.image | jsonify }}, alt: {{ photo.description | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}];
+      Object.assign(document.getElementById('home-photo'), photos[Math.floor(Math.random() * photos.length)]);
+    })();
+  </script>
 
-{% comment %}
-  {% if page.url == "/" %}
-    {% include prev-next-links.html %}
-  {% endif %}
-{% endcomment %}
+  <section class="next" id="next-race" hidden>
+    <div><span class="muted">Next race</span><h2></h2><p></p></div>
+    <a class="button" href="/race"></a>
+  </section>
+  <script>if (window.showNextRace) showNextRace(document.getElementById('next-race'));</script>
 
-<div class="hero-carousel">
-  {% assign dot_counter = 0 %}
-  {% for hero in site.data.home-photos %}
-    {% assign dot_counter = dot_counter | plus: 1 %}
-    <div class="carousel-slide{% if dot_counter == 1 %} active{% endif %}" style="background-image: url('{{ hero.image }}');">
-      <!-- <h1 class="carousel-caption">{{ hero.headline }}</h1> -->
-    </div>
-  {% endfor %}
+  <h2 id="events">Our races</h2>
+  {% include races.html %}
 
-  <div class="carousel-dots">
-    {% assign range = (1..dot_counter) %}
-    {% for i in range %}
-      <span class="dot{% if i == 1 %} active{% endif %}"></span>
-    {% endfor %}
-  </div>
-
-  <div class="spacer"></div>
-  <div class="buttons">
-    <a href="#events">
-      <div class="button">Our races
-        <div class="down-arrow">
-
-        </div>
-      </div>
-    </a>
-  </div>
-</div>
-
-{% if page.display-this-content %}
-  <div class="home-content">
-    {% if page.subtitle %}
-      <h1 class="page-subhead">{{ page.subtitle }}</h1>
-    {% endif %}
+  {% if page.display-this-content %}
+  <div class="prose">
+    {% if page.subtitle %}<h2>{{ page.subtitle }}</h2>{% endif %}
     {% include page-text.html %}
   </div>
+  {% endif %}
 
-{% endif %}
-
-<a href="#" id="events"></a>
-<div class="news-heading">Our races</div>
-
-{% include races.html %}
-
-{% comment %}
-  {% include news-feed.html %}
-{% endcomment %}
-
-{% include news-feed-2.html %}
-
-<script type="text/javascript">
-  let slideIndex = 0;
-let autoScrollTimeout; // Variable to store the timeout for auto-scrolling
-let autoScroll = true; // Variable to track automatic scrolling
-
-showSlides(slideIndex);
-
-function showSlides(index) {
-  const slides = document.getElementsByClassName("carousel-slide");
-  const dots = document.getElementsByClassName("dot");
-
-  if (index >= slides.length) {
-    slideIndex = 0;
-  }
-  if (index < 0) {
-    slideIndex = slides.length - 1;
-  }
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].classList.remove("active");
-    dots[i].classList.remove("active");
-  }
-  slides[slideIndex].classList.add("active");
-  dots[slideIndex].classList.add("active");
-
-  // If autoScroll is true and it's not a manual navigation
-  if (autoScroll) {
-    // Clear the previous timeout if exists
-    clearTimeout(autoScrollTimeout);
-    // Set a new timeout for auto-scrolling after 5 seconds
-    autoScrollTimeout = setTimeout(() => {
-      plusSlides(1);
-    }, 5000); // Change the time here (5000 milliseconds = 5 seconds)
-  }
-}
-
-function plusSlides(n) {
-  autoScroll = true; // Enable auto scrolling after manual navigation
-  showSlides(slideIndex += n);
-}
-
-function currentSlide(n) {
-  autoScroll = false; // Pause auto scrolling when a dot is clicked
-  clearTimeout(autoScrollTimeout); // Clear the auto-scroll timeout
-  showSlides(slideIndex = n);
-}
-
-const dots = document.getElementsByClassName("dot");
-for (let i = 0; i < dots.length; i++) {
-  dots[i].addEventListener("click", function() {
-    autoScroll = false; // Pause auto scrolling when a dot is clicked
-    clearTimeout(autoScrollTimeout); // Clear the auto-scroll timeout
-    currentSlide(i);
-  });
-}
-
-</script>
+  <div class="prose">{% include news-feed-2.html %}</div>
+</div>
