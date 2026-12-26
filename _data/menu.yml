@@ -42,13 +42,7 @@
       page: /about
     - name: Contact
       page: /contact
-    - name: "Policies: Registration"
+    - name: Registration policy
       page: /registration
-    - name: "Policies: Rules"
+    - name: Race rules
       page: /rules
-- heading: Social
-  items:
-    - name: "Facebook: Spring/Fall Series"
-      page: https://www.facebook.com/runnmtc/
-    - name: "Facebook: Curnow/Voyageur"
-      page: https://www.facebook.com/minnesotavoyageur

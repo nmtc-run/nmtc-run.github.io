@@ -26,7 +26,7 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 - Every map opens on the topo view, which this site draws itself. A connected toggle changes it: "Topo view | Sat. | St.". The satellite photos and streets load only when chosen.
 - Drawn race icons were tried and rejected. Don't bring them up again unless the owner does.
 - Series pages have a table where each row ends with two buttons: Google Maps and Details. Details opens the course page. Every course has a page, even with no race scheduled.
-- The owner chose the menus: Races (the four races, with dates), Results (race results, series standings, Fennessey Awards, and photos), and Crew (volunteer, donate, sponsors, and legends). The footer has the same, plus All courses, an NMTC group (about, contact, registration policies, and race rules), and the two Facebook pages. The owner dislikes "club" and "take part" as menu names.
+- The owner chose the menus: Races (the four races, with dates), Results (race results, series standings, Fennessey Awards, and photos), and Crew (volunteer, donate, sponsors, and legends). The footer has the same, plus All courses, an NMTC group (about, contact, registration policy, and race rules), and a small button for each of the two Facebook pages. The owner dislikes "club" and "take part" as menu names.
 - All courses is like the home page: every course on one map, with a table below it that includes each one's last race.
 - Results are one page: year, then race, then gender. `/results` opens on the latest race.
 - On a phone, the menus are three tabs at the bottom, and the home page goes map, races, and then headline.

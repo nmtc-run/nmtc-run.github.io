@@ -12,10 +12,13 @@
     <h2>{{ group.heading }}</h2>
     <ul>
       {%- for item in group.items %}
-      <li><a href="{{ item.page }}"{% if item.page contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a></li>
+      <li><a href="{{ item.page }}">{{ item.name }}</a></li>
       {%- endfor %}
     </ul>
   </div>
   {%- endfor %}
-  <p>Northern Minnesota Track Club</p>
+  <div class="foot-end">
+    <p>Northern Minnesota Track Club</p>
+    {% include facebook-buttons.html %}
+  </div>
 </footer>
