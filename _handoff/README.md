@@ -4,10 +4,9 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 
 ## Where things stand
 
-- The redesign is on the branch `redesign`, which started from `main` at `b49ede4`. The live site is built from `main` only, so nothing on this branch is live.
-- All pages are built: home, Spring, Fall, Curnow, Voyageur, 17 course pages and their list, results, standings, and every text page.
-- The last finished request was black-and-white streets as the default on every map, with a connected toggle to satellite view: "Sat. | St. view" and "Sat. view | St.".
-- Nothing is half done. The next step is whatever the owner asks for, or the "Before going live" list.
+- There are two designs. The first, with a gray sidebar, is on the branch `redesign`. The owner then asked for a fresh start, and chose this one: a map at the top of every race page, a bar of four menus, and the "Birch" colors. It's on `redesign-map`, which started from `redesign`.
+- The live site is built from `main` only, so nothing on either branch is live.
+- All pages are built: home, Spring, Fall, Curnow, Voyageur, 17 course pages and their list, results, standings, every text page, and two new menu pages for phones, `/take-part` and `/club`.
 
 ## Rules from the owner
 
@@ -21,15 +20,14 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 
 ## Design decisions already made
 
-- Inspired by the new logo: a bit modern, a bit organic. Flat color, no gradients, no runner silhouettes, no western themes, and no state outlines.
-- The "Calmer" version: Rubik 600 headings, Inter for the rest, straight edges, and no tree frame.
-- Light gray sidebar on desktop, and a menu button on phones. Black was rejected as too black.
-- Race pages open with color and the route, then a photo.
-- Drawn race icons (bear, waves, skis, lighthouse, leaf, and ski jump) were tried and rejected. Tiles show course routes. The owner is not sold on routes as the race icon either, but has not chosen a replacement. Don't bring it up again unless they do.
-- Series pages lead with a map and a table. Each row ends with two buttons: Google Maps and Details. Details opens the course page.
-- Every course has a page, even with no race scheduled.
+- Flat color, no gradients, no runner silhouettes, no western themes, and no state outlines. Rubik for the headings, always in capitals, and Libre Franklin for the rest. (Bowlby One was too cute, and National Park had rounded ends.)
+- Birch: pale land and pale water, so that the routes, the dark headings, and the next race stand out. The colors are at the top of `site.css`.
+- Each season has one color, for its cards and its routes: green for Spring, blue for Curnow, red for Voyageur, and amber for Fall. Courses without a race are gray.
+- Every map opens on the topo view, which this site draws itself. A connected toggle changes it: "Topo view | Sat. | St.". The satellite photos and streets load only when chosen.
+- Drawn race icons were tried and rejected. Don't bring them up again unless the owner does.
+- Series pages have a table where each row ends with two buttons: Google Maps and Details. Details opens the course page. Every course has a page, even with no race scheduled.
 - Results are one page: year, then race, then gender.
-- The next race shows on the home page and at the top of the sidebar.
+- On a phone, the menus are four tabs at the bottom, and the home page goes map, races, and then headline.
 - It all goes live at once.
 
 ## Run the preview
@@ -37,23 +35,27 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 Needs Git, Ruby 3.2 (3.2.0 was used here), and Bundler 2.5.6. From the repository folder:
 
     bundle install
-    LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 bundle exec jekyll serve --port 4003 -d /tmp/nmtc-redesign
+    LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 bundle exec jekyll serve --port 4004 -d /tmp/nmtc-map
 
-Then open http://localhost:4003. It rebuilds in a few seconds after each change, and wipes anything else put in the output folder.
+Then open http://localhost:4004. It rebuilds in a few seconds after each change, and wipes anything else put in the output folder.
 
 ## Where things are
 
 | What | Files |
 |---|---|
 | All styles | `assets/site.css` |
-| Page frame | `_layouts/default.html`, `_includes/head.html`, `sidebar.html`, `page-head.html`, `_data/menu.yml` |
-| Tiles and elevation | `_includes/tile.html`, `ridge.html`, `_data/shapes/*.yml`, `_data/cover-colors.yml` |
+| Page frame | `_layouts/default.html`, `_includes/head.html`, `nav.html`, `strip.html`, `page-head.html`, `foot.html`, `_data/menu.yml` |
+| Search | `pages/find.json` (the list), `assets/js/find.js` |
+| Home | `_layouts/home.html`, `assets/js/home.js` |
+| Menu pages for phones | `pages/take-part.md`, `pages/club.md`, `_layouts/group.html` |
+| Topo maps | `assets/topo/*.json`, and `band.svg` behind the plain titles |
+| Elevation and routes | `_data/shapes/*.yml` (`line` is the route on the home and list maps) |
 | Next race and dates | `assets/js/calendar.js` (sets `window.NEXT_RACE`) |
 | Series pages | `_layouts/series.html`, `assets/js/series.js` |
 | Curnow and Voyageur | `_layouts/event.html`, `assets/js/race.js` |
 | Course pages | `pages/courses/`, `pages/courses.md`, `_layouts/course.html`, `courses.html`, `assets/js/course.js`, `_includes/course-buttons.html` |
 | Changed courses | `_data/course-changes.yml` (Spirit Mountain's times start in 2026) |
-| Every map | `assets/js/route-map.js` (USGS photos, enlarged past zoom 16) |
+| Every map | `assets/js/route-map.js` (the views, fitting a route, and placing names) |
 | Results and standings | `_layouts/results.html`, `assets/js/results.js` |
 | Original large photos | `img/_originals/` (not published) |
 
@@ -64,17 +66,17 @@ An `exclude:` list in `_config.yml` replaces the defaults and publishes `node_mo
 ## Helper scripts in this folder
 
 - `shapes.py` writes `_data/shapes/*.yml`. `elevations/` saves it from looking elevations up again.
-- `compare.py` compares an old and a new build: missing words, links, section addresses, and broken links. Build `main` into `<folder>/old` and `redesign` into `<folder>/new`, then run it on `<folder>`.
+- `elevations.py <folder>` gets the elevations for the topo maps from the USGS, and `topo.py <folder>` draws them into `assets/topo`. Run both after a course's route changes. The USGS service often fails, so run the first one again until it has every map.
+- `compare.py` compares an old and a new build: missing words, links, section addresses, and broken links. Build `main` into `<folder>/old` and this branch into `<folder>/new`, then run it on `<folder>`.
 - `expect.py` works out fastest times and past races independently, to check course pages.
 - `favicon-source.svg` and `touch-icon-source.svg` are the drawings behind the browser and phone icons.
 
 ## Already checked
 
-- All 73 old pages, old files, and 39 redirects are present, with no broken links.
-- All 77 years of results (11,009 finishes) match the old site in row count and winner.
-- Fastest times and past races on all 17 course pages match `expect.py`.
-- No sideways scrolling at 320, 390, 768, 1024, 1360, and 1920 pixels wide.
-- Not tested: sending the Contact form, because it sends a real message.
+- Compared with the `redesign` branch, no page, section link, or paragraph is missing, and there are no broken links. Only labels such as "Distance" went, where the fact now stands alone.
+- Fastest times and past races on all 17 course pages match `expect.py`. Results row counts match for the years sampled: 2026, 2025, and 2019.
+- No sideways scrolling at 320, 375, 390, 768, 861, 1024, 1360, and 1920 pixels wide.
+- Not tested: sending the Contact form, because it sends a real message. Real phones, and Safari.
 
 ## Known and already told to the owner
 
@@ -84,8 +86,8 @@ An `exclude:` list in `_config.yml` replaces the defaults and publishes `node_mo
 
 ## Before going live
 
-1. Ask permission to download the Rubik 600 font (19 KB, open license) into `assets/fonts/`. Until then `_includes/head.html` loads it from jsDelivr.
-2. Update Racertron, the owner's private app that publishes this site, so that it writes `_data/shapes/{id}.yml` for new or changed routes, and creates `pages/courses/{id}.md` for new courses. That work belongs in the Racertron repository.
+1. Ask permission to download Rubik and Libre Franklin (both open license) into `assets/fonts/`. Until then `_includes/head.html` loads them from jsDelivr. The Inter files in that folder are no longer used.
+2. Update Racertron, the owner's private app that publishes this site, so that it writes `_data/shapes/{id}.yml`, including `line`, for new or changed routes, and creates `pages/courses/{id}.md` for new courses. A course with no file in `assets/topo` still gets the area's topo map, just less detailed. That work belongs in the Racertron repository.
 3. Merge the latest `main`, since Racertron may have published to it, and check again.
 4. With the owner told, remove the old files nothing uses: `_sass/`, `assets/main.scss`, `_includes/header.html`, `footer.html`, `results-menu.html`, `results-seriesSchedule.html`, `_layouts/sandbox-logos.html`, `results-event.html`, `series-results.html`, `series-standings.html`, `default-wide.html`, `_data/menu-items.yml`, `footer-items.yml`, and `sandbox-logos.yml`. Confirm each is unused first.
 5. Delete this folder.

@@ -27,10 +27,7 @@
   /* ── The next race ── */
 
   var next = document.getElementById('next-date');
-  var today = new Intl.DateTimeFormat('en-CA', {
-    timeZone: RACE_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date());
-  if (next.dataset.date && next.dataset.date < today) {
+  if (next.dataset.date && next.dataset.date < TODAY) {
     next.textContent = 'Not scheduled';
   } else if (next.dataset.date && mapBox.dataset.gps) {
     var start = minutesOf(next.dataset.time);
@@ -54,33 +51,30 @@
     var map = routeMap(mapBox);
     var at = mapBox.dataset.gps.split(',').map(Number);
     var color = mapBox.dataset.color;
-    L.marker(at, {
-      icon: pinIcon(color), title: 'Start', alt: 'Start'
-    }).addTo(map);
     map.setView(at, 14);
+    map.topo.load(COURSE.id, 12);
+    var names = mapNames(map);
+    names.add({at: at, name: 'Start', color: color, big: true});
+    names.place();
     if (mapBox.dataset.route) {
       fetch(mapBox.dataset.route).then(function (reply) {
         if (!reply.ok) throw new Error(reply.status);
         return reply.text();
       }).then(function (text) {
         var route = readRoute(text);
-        // White underneath, so that it stands out from the trails on the map
-        L.polyline(route.lines, {
-          color: '#fff', weight: 7, opacity: 0.8, interactive: false
-        }).addTo(map);
-        var line = L.polyline(route.lines, {
-          color: color, weight: 4, interactive: false
-        }).addTo(map);
-        route.places.forEach(function (place, i) {
-          L.circleMarker(place.at, {
-            radius: 5, color: color, weight: 3, fillColor: '#fff',
-            fillOpacity: 1
-          }).bindTooltip(place.name, {
-            permanent: true, direction: ['right', 'left', 'bottom', 'top'][i % 4]
-          }).addTo(map);
+        drawRoute(map, route.lines, color, 4.5);
+        // A route that names its places may start away from the parking lot
+        if (route.places.some(function (place) { return place.name === 'Start'; })) {
+          names.clear();
+        }
+        names.lines = route.lines;
+        route.places.forEach(function (place) {
+          names.add({at: place.at, name: place.name, color: color,
+                     hollow: true, big: place.name === 'Start'});
         });
-        map.fitBounds(line.getBounds().extend(at), {padding: [36, 36]});
-      }).catch(function (error) {  // Its pin still shows
+        map.showLines(route.lines.concat([[at]]));
+        names.place();
+      }).catch(function (error) {  // Its start still shows
         console.error('No route for this course', error);
       });
     }
@@ -149,10 +143,11 @@
       if (best.length) {
         var table = make('table', undefined, 'results');
         var head = table.createTHead().insertRow();
-        [['Place', 'n'], ['Name'], ['Time', 'n'], ['Year', 'n']].forEach(
+        [['', 'n'], ['Name'], ['Time', 'n'], ['Year', 'n']].forEach(
           function (column) {
             var cell = make('th', column[0], column[1]);
             cell.scope = 'col';
+            if (!column[0]) cell.setAttribute('aria-label', 'Place');
             head.append(cell);
           }
         );
@@ -182,7 +177,7 @@
   function showPast(races) {
     var table = document.getElementById('past');
     var head = table.createTHead().insertRow();
-    [['Race'], ['Finishers', 'n'], ['Fastest', 'n'], ['Middle finisher', 'n'],
+    [['Date'], ['Runners', 'n'], ['Fastest', 'n'], ['Middle', 'n'],
      ['']].forEach(function (column) {
       var cell = make('th', column[0], column[1]);
       cell.scope = 'col';
@@ -191,9 +186,7 @@
     var body = table.createTBody();
     races.forEach(function (race) {
       var line = body.insertRow();
-      var day = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric'
-      }).format(new Date(race.date + 'T12:00:00Z'));
+      var day = dayOf(race.date, {month: 'short', day: 'numeric', year: 'numeric'});
       var link = make('a', 'Results');
       link.href = resultsOf(race);
       link.setAttribute('aria-label', 'Results from ' + day);
@@ -220,9 +213,8 @@
     showPast(races);
     document.getElementById('no-results').hidden = true;
     var typical = document.getElementById('typical');
-    typical.querySelector('dt').textContent = 'Middle finisher, '
-      + races[0].year;
-    typical.querySelector('dd').textContent = clock(middle(races[0].finishes));
+    typical.textContent = 'Middle finisher in ' + races[0].year + ': '
+      + clock(middle(races[0].finishes));
     typical.hidden = false;
   }).catch(function (error) {  // The links to the results still show
     console.error('No results for this course', error);

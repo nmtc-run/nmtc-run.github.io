@@ -1,0 +1,29 @@
+{%- comment -%}
+  The strip under a page's title: a race page's sections, or the other pages
+  in the same group.
+{%- endcomment -%}
+{%- if include.sections -%}
+<nav class="strip" aria-label="On this page"><div>
+  {%- assign sections = include.sections | split: ";" -%}
+  {%- for section in sections -%}
+    {%- assign part = section | split: "=" -%}
+    <a href="#{{ part[0] }}">{{ part[1] }}</a>
+  {%- endfor -%}
+</div></nav>
+{%- else -%}
+  {%- for group in site.data.menu -%}
+    {%- if group.heading == "Results" -%}{%- continue -%}{%- endif -%}
+    {%- assign found = false -%}
+    {%- for item in group.items -%}
+      {%- if page.url == item.page -%}{%- assign found = true -%}{%- endif -%}
+      {%- if item.also and page.url contains item.also -%}{%- assign found = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if found -%}
+<nav class="strip" aria-label="{{ group.heading }}"><div>
+      {%- for item in group.items -%}
+        <a href="{{ item.page }}"{% if page.url == item.page %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {%- endfor -%}
+</div></nav>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

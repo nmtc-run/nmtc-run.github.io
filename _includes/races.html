@@ -1,4 +1,4 @@
-{%- comment -%} The four races, on the home page and Our Races {%- endcomment -%}
+{%- comment -%} The four races, on Our Races {%- endcomment -%}
 <div class="races">
   {% for event in site.data.event-data %}
     {% if event.series %}
@@ -12,12 +12,9 @@
       {% assign event_distance = race_page.distance %}
       {% assign event_description = race_page.summary %}
     {% endif %}
-    <a href="{{ event.page }}">
-      {% include tile.html id=event.tile color=event.color %}
-      <div>
-        <span class="muted">{{ event_date }} • {{ event_distance }}</span>
-        <h3>{{ event.name }}</h3>
-      </div>
+    <a href="{{ event.page }}" style="--color: {{ event.color }}">
+      <span>{{ event_date }}, {{ event_distance }}</span>
+      <h3>{{ event.name }}</h3>
       <p>{{ event_description }}</p>
     </a>
   {% endfor %}

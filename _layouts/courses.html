@@ -3,15 +3,22 @@ layout: default
 ---
 {%- comment -%} Every course, with this year's races marked {%- endcomment -%}
 {% assign courses = site.data.courses | sort: "name" %}
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<section class="hero">
+  <div class="map" id="series-map" role="region" aria-label="Map of the courses"></div>
+  <div class="words" data-covers-map>
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+    <ul class="key">
+      {% for event in site.data.event-data %}{% if event.series %}<li><i style="background: {{ event.color }}"></i>{{ event.slug }}</li>{% endif %}{% endfor %}
+      <li><i style="background: #5c6463"></i>Not scheduled</li>
+    </ul>
+  </div>
+</section>
 <div class="page">
-  <h1>{{ page.title }}</h1>
-  <div class="prose">{{ content }}</div>
-  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-  <div class="plan">
-    <div class="map" id="series-map" role="region" aria-label="Map of the courses"></div>
-    <table class="schedule courses">
+  <table class="schedule courses">
       <thead>
-        <tr><th></th><th scope="col">Course</th><th scope="col">Dist<span class="long">ance</span></th><th></th></tr>
+        <tr><th scope="col">Course</th><th scope="col">Season</th><th scope="col">Distance</th><th></th></tr>
       </thead>
       {% for course in courses %}
         {% capture route_path %}/assets/routes/{{ course.id }}.gpx{% endcapture %}
@@ -19,18 +26,20 @@ layout: default
         {% assign course_page = site.pages | where: "course", course.id | first %}
         {% assign spring = site.data.series-spring.races | where: "course", course.id | first %}
         {% assign fall = site.data.series-fall.races | where: "course", course.id | first %}
-      <tbody class="race" id="{{ course.id }}" data-gps="{{ course.start_gps }}" data-color="{{ course.map_color | default: "#646464" }}" data-route="{{ route.path }}">
+        {% assign season = nil %}
+        {% if spring %}{% assign season = "spring" %}{% assign year = site.data.series-spring.year %}{% elsif fall %}{% assign season = "fall" %}{% assign year = site.data.series-fall.year %}{% endif %}
+        {% assign event = site.data.event-data | where: "series", season | first %}
+      <tbody class="race" id="{{ course.id }}" data-gps="{{ course.start_gps }}" data-color="{% if season %}{{ event.color }}{% else %}#5c6463{% endif %}" data-route="{{ route.path }}">
         <tr class="summary">
-          <td>{% include tile.html id=course.id color=course.map_color %}</td>
           <th scope="row"><a class="open" href="{{ course_page.url }}">{{ course.name }}</a>
-            <small>{% if spring %}Spring {{ site.data.series-spring.year }}{% elsif fall %}Fall {{ site.data.series-fall.year }}{% else %}Not scheduled{% endif %}</small></th>
+            <small class="short">{% if season %}{{ season | capitalize }} {{ year }}{% else %}Not scheduled{% endif %}</small></th>
+          <td class="start">{% if season %}{{ season | capitalize }} {{ year }}{% else %}Not scheduled{% endif %}</td>
           <td class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</td>
           <td class="go">{% include course-buttons.html course=course %}</td>
         </tr>
       </tbody>
       {% endfor %}
-    </table>
-  </div>
+  </table>
 </div>
 
 {% assign built = site.time | date: "%s" %}

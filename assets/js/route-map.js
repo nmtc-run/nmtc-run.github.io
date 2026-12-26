@@ -1,16 +1,8 @@
-/* The map on the series pages, and on Curnow's and Voyageur's. */
+/* Every map: the topo, satellite, and street views, and how routes and their
+ * names are drawn on them.
+ */
 
-function pinIcon(color) {
-  return L.divIcon({
-    className: 'map-pin', iconSize: [24, 32], iconAnchor: [12, 32],
-    tooltipAnchor: [0, -30],
-    html: '<svg viewBox="0 0 384 512" aria-hidden="true"><path fill="'
-      + color + '" stroke="#fff" stroke-width="24" d="M384 192c0 87.4-117 '
-      + '243-168.3 307.2c-12.3 15.3-35.1 15.3-47.4 0C117 435 0 279.4 0 '
-      + '192C0 86 86 0 192 0S384 86 384 192z"/>'
-      + '<circle cx="192" cy="192" r="64" fill="#fff"/></svg>'
-  });
-}
+/* ── Reading a route ── */
 
 /* A route's lines and named places, from its GPX file. */
 function readRoute(text) {
@@ -36,14 +28,130 @@ function readRoute(text) {
   };
 }
 
-/* A map without anything on it yet. */
+/* ── The topo view ── */
+
+/* It's drawn here, from the files in /assets/topo: hills every 20 meters, or
+   every 5 or 10 in the closer look at a course. */
+var TopoLayer = L.GridLayer.extend({
+  initialize: function (options) {
+    L.GridLayer.prototype.initialize.call(this, options);
+    this.sheets = [];
+    var style = getComputedStyle(document.documentElement);
+    this.colors = {};
+    ['land', 'line', 'lake'].forEach(function (name) {
+      this.colors[name] = style.getPropertyValue('--' + name).trim();
+    }, this);
+    this.load('region', 0);
+  },
+
+  /* from is the zoom at which a sheet starts to show. */
+  load: function (name, from) {
+    if (this.sheets[name]) return;
+    this.sheets[name] = true;
+    var layer = this;
+    fetch('/assets/topo/' + name + '.json').then(function (reply) {
+      if (!reply.ok) throw new Error(reply.status);
+      return reply.json();
+    }).then(function (sheet) {
+      sheet.from = from;
+      sheet.water = sheet.water.map(unpack);
+      sheet.lines = sheet.lines.map(unpack);
+      layer.sheets.push(sheet);
+      layer.sheets.sort(function (a, b) { return a.from - b.from; });
+      if (layer._map) layer.redraw();
+    }).catch(function (error) {  // The routes still show
+      console.error('No topo map for ' + name, error);
+    });
+
+    function unpack(steps) {
+      var x = 0, y = 0, line = {points: [], box: [1e9, 1e9, -1e9, -1e9]};
+      for (var i = 0; i < steps.length; i += 2) {
+        x += steps[i];
+        y += steps[i + 1];
+        line.points.push(x, y);
+        line.box = [Math.min(line.box[0], x), Math.min(line.box[1], y),
+                    Math.max(line.box[2], x), Math.max(line.box[3], y)];
+      }
+      return line;
+    }
+  },
+
+  createTile: function (at) {
+    var tile = document.createElement('canvas');
+    var size = this.getTileSize().x;
+    var sharp = Math.min(window.devicePixelRatio || 1, 2);
+    tile.width = tile.height = size * sharp;
+    var draw = tile.getContext('2d');
+    draw.scale(sharp, sharp);
+    draw.fillStyle = this.colors.land;
+    draw.fillRect(0, 0, size, size);
+    this.sheets.forEach(function (sheet) {
+      if (at.z < sheet.from) return;
+      var world = size * Math.pow(2, at.z);
+      var k = sheet.s * world;
+      var left = sheet.x * world - at.x * size;
+      var top = sheet.y * world - at.y * size;
+      // What this tile covers, in the sheet's own steps
+      var x0 = -left / k, y0 = -top / k, x1 = x0 + size / k, y1 = y0 + size / k;
+      if (x1 < 0 || y1 < 0 || x0 > sheet.w || y0 > sheet.h) return;
+
+      function trace(lines, close) {
+        draw.beginPath();
+        lines.forEach(function (line) {
+          var box = line.box;
+          if (box[2] < x0 || box[3] < y0 || box[0] > x1 || box[1] > y1) return;
+          for (var i = 0; i < line.points.length; i += 2) {
+            var x = left + line.points[i] * k, y = top + line.points[i + 1] * k;
+            if (i) draw.lineTo(x, y); else draw.moveTo(x, y);
+          }
+          if (close) draw.closePath();
+        });
+      }
+
+      draw.save();
+      draw.beginPath();
+      draw.rect(left, top, sheet.w * k, sheet.h * k);
+      draw.clip();
+      draw.fillStyle = this.colors.land;
+      draw.fillRect(0, 0, size, size);
+      trace(sheet.water, true);
+      draw.fillStyle = this.colors.lake;
+      draw.fill('evenodd');
+      trace(sheet.lines);
+      draw.strokeStyle = this.colors.line;
+      draw.lineWidth = 1.2;
+      draw.lineJoin = 'round';
+      draw.stroke();
+      draw.restore();
+    }, this);
+    return tile;
+  }
+});
+
+/* The streets and photos name their own towns. */
+var TOWNS = [
+  ['Duluth', 46.7752, -92.1466], ['Superior', 46.7051, -92.105],
+  ['Carlton', 46.6612, -92.4313], ['Cloquet', 46.7216, -92.4594],
+  ['Lake Superior', 46.7714, -91.953, 'lake']
+];
+
+/* ── The map ── */
+
+/* A map without a route on it yet. The page's title may lie on top of it. */
 function routeMap(box) {
   var phone = window.matchMedia('(pointer: coarse)').matches;
+  var hero = box.closest('.hero');
+  var corner = box.dataset.controls || 'bottomright';
   var map = L.map(box, {
     // One finger, or the wheel, scrolls the page past the map
-    dragging: !phone, scrollWheelZoom: false, zoomSnap: 0.5
+    dragging: !phone, scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 1,
+    minZoom: 9, zoomControl: false, fadeAnimation: false
   });
-  // The streets are gray, so that the routes' colors stand out
+  map.createPane('names').style.zIndex = 620;  // Above the routes and dots
+  var topo = map.topo = new TopoLayer({
+    maxZoom: 19, attribution: 'Elevation: <a href="https://www.usgs.gov/'
+      + '3d-elevation-program" target="_blank" rel="noopener">USGS</a>'
+  });
   var satellite = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/'
     + 'services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, maxNativeZoom: 16,  // Closer in, it enlarges the photos
@@ -51,12 +159,23 @@ function routeMap(box) {
       + 'national-geospatial-program/national-map" target="_blank"'
       + ' rel="noopener">USGS, USDA</a>'
   });
+  // The streets are gray, so that the routes' colors stand out
   var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, className: 'gray-map',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright"'
       + ' target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   });
+  map.towns = L.layerGroup(TOWNS.map(function (town) {
+    return L.marker([town[1], town[2]], {
+      interactive: false, keyboard: false, pane: 'names',
+      icon: L.divIcon({
+        className: 'town ' + (town[3] || ''), iconSize: null,
+        html: '<span>' + town[0] + '</span>'
+      })
+    });
+  }));
   var views = [
+    {layer: topo, short: 'Topo', name: 'Topo view'},
     {layer: satellite, short: 'Sat.', name: 'Satellite view'},
     {layer: streets, short: 'St.', name: 'Street view'}
   ];
@@ -75,9 +194,12 @@ function routeMap(box) {
       view.button.classList.toggle('on', on);
       view.button.setAttribute('aria-pressed', on);
     });
+    map[chosen.layer === topo ? 'addLayer' : 'removeLayer'](map.towns);
     box.classList.toggle('photos', chosen.layer === satellite);
+    // The title is easy to read on the topo view, but needs a card on others
+    if (hero) hero.classList.toggle('busy', chosen.layer !== topo);
   }
-  var control = L.control({position: 'bottomleft'});
+  var control = L.control({position: corner});
   control.onAdd = function () {
     var group = L.DomUtil.create('div', 'seg map-view');
     group.setAttribute('role', 'group');
@@ -93,7 +215,289 @@ function routeMap(box) {
     return group;
   };
   control.addTo(map);
-  show(views[1]);
+  L.control.zoom({position: corner}).addTo(map);
+  show(views[0]);
   map.attributionControl.setPrefix(false);
+
+  /* What lies on top of the map, in the map's own pixels. */
+  map.covered = function () {
+    var frame = box.getBoundingClientRect();
+    return Array.from(document.querySelectorAll('.top, [data-covers-map]'))
+      .concat(Array.from(box.querySelectorAll('.leaflet-control')))
+      .map(function (item) {
+        var r = item.getBoundingClientRect();
+        return [r.left - frame.left, r.top - frame.top,
+                r.right - frame.left, r.bottom - frame.top];
+      }).filter(function (r) {
+        return r[2] > 0 && r[3] > 0 && r[0] < frame.width && r[1] < frame.height
+          && r[2] > r[0];
+      });
+  };
+
+  /* Fits the map to some lines, clear of the title. If they'd run under it,
+     they go beside it instead. */
+  map.showLines = function (lines, options) {
+    options = options || {};
+    var frame = box.getBoundingClientRect();
+    var points = [].concat.apply([], lines);
+    if (!points.length) return;
+    function edge(selector, side) {
+      var item = document.querySelector(selector);
+      return item ? item.getBoundingClientRect()[side] : null;
+    }
+    var bar = edge('.top', 'bottom'), low = edge('[data-map-floor]', 'top');
+    var pad = Math.min(56, frame.width / 9);
+    var top = Math.max(bar === null ? 0 : bar - frame.top, 0) + pad * 0.7;
+    var bottom = Math.max(low === null ? 0 : frame.bottom - low, 0) + pad * 0.7;
+    var title = document.querySelector('.hero [data-covers-map]');
+    var words = title && title.getBoundingClientRect();
+    var beside = words && words.top < frame.bottom - 20
+      ? words.right - frame.left + 28 : 0;
+    var bounds = L.latLngBounds(points);
+    var right = pad * 1.6;
+    function fit(left) {
+      map.fitBounds(bounds, {
+        paddingTopLeft: [left, top], paddingBottomRight: [right, bottom],
+        maxZoom: options.maxZoom || 16, animate: false
+      });
+    }
+    function meets(r) {
+      return points.some(function (point) {
+        var at = map.latLngToContainerPoint(point);
+        return at.x > r[0] - 14 && at.x < r[2] && at.y > r[1] - 14 && at.y < r[3];
+      });
+    }
+    function fitAll() {
+      fit(pad);
+      if (beside && beside < frame.width * 0.7
+          && meets([0, 0, beside, words.bottom - frame.top + 10])) fit(beside);
+    }
+    fitAll();
+
+    // Clear of the buttons in the corner, too, by whichever way keeps the
+    // course bigger: moving it left, or moving it up or down
+    var atTop = corner === 'topright';
+    var buttons = box.querySelector('.leaflet-right.leaflet-' + (atTop ? 'top' : 'bottom'));
+    var spot = buttons && buttons.getBoundingClientRect();
+    if (spot && spot.height && meets(atTop
+      ? [spot.left - frame.left, 0, frame.width, spot.bottom - frame.top + 14]
+      : [spot.left - frame.left, spot.top - frame.top, frame.width, frame.height])) {
+      var ways = [
+        [frame.right - spot.left + 18, top, bottom],
+        atTop ? [right, spot.bottom - frame.top + 24, bottom]
+          : [right, top, frame.bottom - spot.top + 14]
+      ];
+      var zooms = ways.map(function (way) {
+        right = way[0]; top = way[1]; bottom = way[2];
+        fitAll();
+        return map.getZoom();
+      });
+      if (ways[0][0] < frame.width / 2 && zooms[0] > zooms[1]) {
+        right = ways[0][0]; top = ways[0][1]; bottom = ways[0][2];
+        fitAll();
+      }
+    }
+  };
+  // A scrollbar can narrow the map after it's drawn
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      map.invalidateSize({pan: false});
+    }).observe(box);
+  }
   return map;
+}
+
+/* ── Routes and their names ── */
+
+/* A route in its color, with white underneath to lift it off the map. */
+function drawRoute(map, lines, color, weight) {
+  var width = weight || 4;
+  var route = {
+    under: L.polyline(lines, {
+      color: '#fff', weight: width + 4, interactive: false
+    }).addTo(map),
+    line: L.polyline(lines, {color: color, weight: width}).addTo(map)
+  };
+  route.toFront = function () {
+    route.under.bringToFront();
+    route.line.bringToFront();
+  };
+  route.remove = function () {
+    route.under.remove();
+    route.line.remove();
+  };
+  return route;
+}
+
+/* The names on a map, each beside its dot, wherever it covers the least.
+ * They're placed again whenever the map's zoom or size changes.
+ *
+ *   names.add({at, name, color, open, hollow}), names.lines = [...], names.place()
+ */
+function mapNames(map) {
+  var names = {all: [], lines: []};
+  var SPOTS = [[1, 0], [-1, 0], [1, -1], [1, 1], [-1, -1], [-1, 1], [0, -1], [0, 1]];
+
+  names.add = function (item) {
+    item.dot = L.circleMarker(item.at, {
+      radius: item.big ? 8 : 6, weight: 2.5, pane: 'markerPane',
+      renderer: names.dots, color: item.hollow ? item.color : '#fff',
+      fillColor: item.hollow ? '#fff' : item.color, fillOpacity: 1
+    }).addTo(map);
+    // The name, rather than the dot, is what the keyboard and mouse reach
+    var label = document.createElement(item.open ? 'button' : 'span');
+    if (item.open) label.type = 'button';
+    label.textContent = item.name;
+    item.label = label;
+    item.marker = L.marker(item.at, {
+      pane: 'names', interactive: false, keyboard: false,
+      icon: L.divIcon({className: 'map-name', iconSize: null, html: label})
+    }).addTo(map);
+    if (item.open) {
+      L.DomEvent.disableClickPropagation(label);
+      label.addEventListener('click', item.open);
+      item.dot.on('click', item.open);
+    }
+    names.all.push(item);
+    return item;
+  };
+  names.dots = L.svg({pane: 'markerPane'});
+
+  names.clear = function () {
+    names.all.forEach(function (item) {
+      item.dot.remove();
+      item.marker.remove();
+    });
+    names.all = [];
+    names.lines = [];
+  };
+
+  names.place = function () {
+    var size = map.getSize();
+    if (!size.x || !names.all.length) return;
+    var covered = map.covered();
+    var towns = [];
+    map.towns.eachLayer(function (town) {
+      var item = town.getElement();
+      if (!item) return;
+      var at = map.latLngToContainerPoint(town.getLatLng());
+      var span = item.firstChild;
+      var half = span.offsetWidth / 2;
+      // Near the edge, it moves over to stay whole
+      var over = Math.max(-half - 10, Math.min(half + 10,
+        Math.min(0, size.x - 10 - at.x - half) + Math.max(0, 10 + half - at.x)));
+      span.style.marginLeft = over + 'px';
+      at.x += over;
+      towns.push({item: item, box: [
+        at.x - half, at.y - span.offsetHeight / 2,
+        at.x + half, at.y + span.offsetHeight / 2
+      ]});
+    });
+    // The routes, as dots every few pixels
+    var trail = [];
+    names.lines.forEach(function (line) {
+      var last = null;
+      line.forEach(function (point) {
+        var at = map.latLngToContainerPoint(point);
+        if (last) {
+          var n = Math.min(Math.ceil(last.distanceTo(at) / 5), 80);
+          for (var i = 0; i < n; i++) {
+            trail.push([last.x + (at.x - last.x) * i / n,
+                        last.y + (at.y - last.y) * i / n]);
+          }
+        }
+        last = at;
+      });
+    });
+    var items = names.all.map(function (item) {
+      var at = map.latLngToContainerPoint(item.at);
+      return {item: item, at: at, hidden: false, w: item.label.offsetWidth,
+              h: item.label.offsetHeight, box: null};
+    });
+
+    function overlap(a, b) {
+      return Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]))
+        * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    }
+
+    /* How far a point is from a box. */
+    function away(box, at) {
+      return Math.hypot(Math.max(box[0] - at.x, 0, at.x - box[2]),
+                        Math.max(box[1] - at.y, 0, at.y - box[3]));
+    }
+
+    function cost(me, box) {
+      var sum = 0;
+      items.forEach(function (other) {
+        if (other !== me && other.box) sum += overlap(box, other.box) * 6;
+        var dot = [other.at.x - 8, other.at.y - 8, other.at.x + 8, other.at.y + 8];
+        sum += overlap(box, dot) * (other === me ? 1 : 5);
+        // A name nearer to another dot would seem to belong to it
+        if (other !== me && away(box, other.at) < away(box, me.at) + 4
+            && other.at.distanceTo(me.at) > 3) sum += 1500;
+      });
+      covered.forEach(function (r) { sum += overlap(box, r) * 8; });
+      towns.forEach(function (town) { sum += overlap(box, town.box); });
+      sum += ((box[2] - box[0]) * (box[3] - box[1])
+        - overlap(box, [6, 6, size.x - 6, size.y - 6])) * 40;
+      trail.forEach(function (p) {
+        if (p[0] > box[0] - 4 && p[0] < box[2] + 4 && p[1] > box[1] && p[1] < box[3]) sum += 45;
+      });
+      return sum;
+    }
+
+    for (var round = 0; round < 3; round++) {
+      items.forEach(function (me) {
+        var least = Infinity, chosen = null;
+        [12, 24, 40].forEach(function (gap, far) {
+          SPOTS.forEach(function (spot, i) {
+            var cx = me.at.x + spot[0] * (gap * (spot[1] ? 0.75 : 1) + me.w / 2);
+            var cy = me.at.y + spot[1] * (gap * (spot[0] ? 0.75 : 1) + me.h / 2);
+            var box = [cx - me.w / 2, cy - me.h / 2, cx + me.w / 2, cy + me.h / 2];
+            var sum = cost(me, box) + i * 4 + far * 60;
+            if (sum < least) { least = sum; chosen = box; }
+          });
+        });
+        me.box = chosen;
+      });
+    }
+    // On a small, crowded map, a name with no room waits until it's zoomed in.
+    // Its dot still opens it
+    items.forEach(function (me) {
+      var room = (me.box[2] - me.box[0]) * (me.box[3] - me.box[1]);
+      var hidden = !me.item.big && items.some(function (other) {
+        if (other === me || other.hidden) return false;
+        return overlap(me.box, other.box) > room * 0.08
+          || overlap(me.box, [other.at.x - 5, other.at.y - 5,
+                              other.at.x + 5, other.at.y + 5]) > 40;
+      });
+      // Nor should it seem to belong to another dot
+      var off = away(me.box, me.at);
+      hidden = hidden || !me.item.big && items.some(function (other) {
+        return other !== me && off > 10 && away(me.box, other.at) < off;
+      });
+      me.hidden = hidden || overlap(me.box, [0, 0, size.x, size.y]) < room * 0.98;
+      me.item.label.style.visibility = me.hidden ? 'hidden' : '';
+    });
+    items.forEach(function (me) {
+      me.item.label.style.transform = 'translate('
+        + Math.round(me.box[0] - me.at.x) + 'px,'
+        + Math.round(me.box[1] - me.at.y) + 'px)';
+    });
+    // A town's name gives way to a race's
+    towns.forEach(function (town) {
+      town.item.classList.toggle('under', items.some(function (me) {
+        return (!me.hidden && overlap(me.box, town.box) > 0) || overlap(
+          [me.at.x - 9, me.at.y - 9, me.at.x + 9, me.at.y + 9], town.box
+        ) > 0;
+      }) || covered.some(function (r) { return overlap(r, town.box) > 0; }));
+    });
+  };
+
+  map.on('zoomend resize layeradd', function (event) {
+    if (event.type === 'layeradd' && event.layer !== map.towns) return;
+    window.requestAnimationFrame(names.place);
+  });
+  if (document.fonts) document.fonts.ready.then(names.place);
+  return names;
 }

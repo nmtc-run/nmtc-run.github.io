@@ -1,0 +1,3 @@
+{%- comment -%} A height with a comma: 1,176 {%- endcomment -%}
+{%- assign feet_rest = include.feet | modulo: 1000 -%}
+{%- if include.feet < 1000 -%}{{ include.feet }}{%- else -%}{{ include.feet | divided_by: 1000 }},{{ feet_rest | prepend: "000" | slice: -3, 3 }}{%- endif -%}

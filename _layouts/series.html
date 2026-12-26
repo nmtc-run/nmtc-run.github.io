@@ -7,31 +7,25 @@ layout: default
 {% assign races = series.races | sort: "date" %}
 {% include series-facts.html season=page.season %}
 
-<div class="cover season" style="--color: {{ event.color }}">
-  <div class="in">
-    <h1>{{ page.title }}</h1>
-    <dl class="facts">
-      <div><dt>Date</dt><dd>{{ facts_dates }}</dd></div>
-      <div><dt>Distance</dt><dd>{{ facts_distance }}</dd></div>
-      <div><dt>Races</dt><dd>{{ facts_count }}</dd></div>
-      <div><dt>Entry</dt><dd>Free</dd></div>
-    </dl>
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<section class="hero" style="--color: {{ event.color }}">
+  <div class="map" id="series-map" role="region" aria-label="Map of the race courses"></div>
+  <div class="words" data-covers-map>
+    <h1>{{ event.slug }}</h1>
+    {% assign event_description = event.description | replace: "{races}", facts_count %}<p>{{ event_description }}</p>
+    <ul class="chips"><li>{{ facts_dates }}</li><li>{{ facts_count }} races</li><li>{{ facts_distance }}</li><li>Free</li></ul>
   </div>
-  {% include ridge.html %}
-</div>
+</section>
+{% include strip.html sections="schedule-and-race-results=Schedule;overall-standings=Results and standings;registration=Registration;details=Details;volunteer-opportunities=Volunteer;potluck--prizes=Potluck and prizes" %}
 
 <div class="page">
-  <h2 id="schedule-and-race-results" class="first">Map and schedule</h2>
-  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-  <div class="plan">
-    <div class="map" id="series-map" role="region" aria-label="Map of the race courses"></div>
-    <table class="schedule">
+  <h2 id="schedule-and-race-results" class="first">Schedule</h2>
+  <table class="schedule series">
       <thead>
-        <tr><th></th><th scope="col">Race</th><th scope="col">Date</th><th scope="col">Dist<span class="long">ance</span></th><th></th></tr>
+        <tr><th scope="col">Date</th><th scope="col">Start</th><th scope="col">Course</th><th scope="col">Distance</th><th></th></tr>
       </thead>
       {% for race in races %}
         {% assign course = nil %}
-        {% assign fill = "#646464" %}
         {% if race.course == "tbd" %}
           {% assign kind = "tbd" %}
           {% assign name = "TBD" %}
@@ -42,7 +36,6 @@ layout: default
           {% assign kind = "race" %}
           {% assign course = site.data.courses | where: "id", race.course | first %}
           {% assign name = course.name | default: race.course %}
-          {% assign fill = course.map_color | default: fill %}
         {% endif %}
         {% assign route = nil %}
         {% if course %}
@@ -52,30 +45,26 @@ layout: default
         {% assign course_page = nil %}
         {% if course %}{% assign course_page = site.pages | where: "course", course.id | first %}{% endif %}
         {% capture results %}/results{{ page.url }}?course={{ course.name | url_encode }}{% endcapture %}
-      <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ fill }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
+      <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ event.color }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
         <tr class="summary">
-          <td>{% if course %}{% include tile.html id=course.id color=fill %}{% endif %}</td>
-          <th scope="row">{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}<span class="badge">Next race</span></th>
-          <td class="when">{{ race.date | date: "%a %-d %b" }}
-            {% if race.cancelled %}<span class="off">Cancelled</span>
-            {% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>
+          <td class="when"><b>{% include day.html date=race.date %}</b><span class="badge">Next race</span></td>
+          <td class="start">{% if race.cancelled %}<span class="off">Cancelled</span>{% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>
+          <th scope="row">{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}</th>
           <td class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</td>
           <td class="go">{% if course %}{% include course-buttons.html course=course %}{% endif %}</td>
         </tr>
         {% if race.note or course == nil %}
-        <tr class="note"><td></td><td colspan="4">{% if race.note %}{{ race.note | markdownify }}{% else %}Details to come.{% endif %}</td></tr>
+        <tr class="note"><td colspan="5">{% if race.note %}{{ race.note | markdownify }}{% else %}Details to come.{% endif %}</td></tr>
         {% endif %}
       </tbody>
       {% endfor %}
-    </table>
-  </div>
+  </table>
 
   <div class="prose">
-    <p><span class="nb">¡ NOTE !</span> Routes and distances displayed above reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
+    <p class="after-table"><span class="nb">¡ NOTE !</span> Routes and distances displayed above reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
   </div>
 
-  <img class="photo" src="{{ event.img | default: '/img/vintage-team.jpeg' }}" alt="" loading="lazy">
-
+  <div class="text with-photo">
   <div class="prose">
     <h2>{{ event.name }}</h2>
     {{ series.intro | markdownify }}
@@ -94,6 +83,8 @@ layout: default
 
     {% capture seriesDetails %}{% include series-details.md %}{% endcapture %}
     {{ seriesDetails | markdownify | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" }}
+  </div>
+  <figure class="photo"><img src="{{ event.img | default: '/img/vintage-team.jpeg' }}" alt="" loading="lazy"></figure>
   </div>
 </div>
 

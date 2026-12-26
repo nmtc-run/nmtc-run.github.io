@@ -1,0 +1,6 @@
+{%- comment -%} A text page's photo and caption {%- endcomment -%}
+{% if page.img %}
+{% assign first = page.img | slice: 0 %}
+<figure class="photo"><img src="{% unless first == "/" %}/{% endunless %}{{ page.img }}" alt="">
+{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>
+{% endif %}

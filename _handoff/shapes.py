@@ -25,6 +25,12 @@ def tile(ls):
     X=[x for l in Q for x,_ in l]; Y=[y for l in Q for _,y in l]
     s=72/max(max(X)-min(X),max(Y)-min(Y)); cx,cy=(max(X)+min(X))/2,(max(Y)+min(Y))/2
     return ''.join('M'+' '.join(f'{x:.0f},{y:.0f}' for x,y in rdp([(50+(x-cx)*s,50+(y-cy)*s) for x,y in l],1.3)) for l in Q)
+def short(ls):
+    # Within about 12 meters of the route, as lat,lon pairs
+    k=math.cos(math.radians(ls[0][0][0])); out=[]
+    for l in ls:
+        Q=rdp([(p[1]*k,p[0]) for p in l],.00011); out.append(' '.join(f'{y:.5f},{x/k:.5f}' for x,y in Q))
+    return ' / '.join(out)
 def even(ls,n):
     P=[];d=0
     for l in ls:
@@ -62,7 +68,7 @@ km=dict((i,float(k)) for i,k in re.findall(r'- id: (\S+)\n(?:  .*\n)*?  distance
 res={}
 with ThreadPoolExecutor(3) as x:
     for id,ls,d,e in x.map(do,jobs):
-        res[id]={'lines':len(ls),'km':d/1000,'ele':e,'tile':tile(ls)}
+        res[id]={'line':short(ls),'lines':len(ls),'km':d/1000,'ele':e,'tile':tile(ls)}
         print(f"{id:24} lines {len(ls)} route {d/1000:6.2f} km listed {km.get(id)} low {min(e)*3.28084:5.0f} high {max(e)*3.28084:5.0f} ft")
 
 F=3.28084; out=SITE/'_data/shapes'; out.mkdir(exist_ok=True)
@@ -76,8 +82,10 @@ for id,r in res.items():
 # cover is the same, 1200 by 100, to its own scale. low and high are in feet.""" if course else f"# ridge is its elevation, {w} by {h}. low and high are in feet."
     cover='cover: '+draw(lambda v:92-(v-lo)/max(hi-lo,60)*84,1200,100)+'\n' if course else ''
     (out/f'{id}.yml').write_text(f"""# Drawn from the course's route. tile is the route on its 100 by 100 tile.
+# line is the route for the home page's map: its latitudes and longitudes.
 {note}
 tile: {r['tile']}
+line: {r['line']}
 ridge: {draw(y,w,h)}
 {cover}low: {round(lo*F)}
 high: {round(hi*F)}

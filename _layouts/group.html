@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- comment -%} The pages in one group of the menu, for the tabs on a phone {%- endcomment -%}
+{% assign group = site.data.menu | where: "heading", page.group | first %}
+<div class="band"><div><h1>{{ page.title }}</h1></div></div>
+<img class="group-photo" src="{{ page.photo }}" alt="{{ page.photo-shows }}"{% if page.photo-from %} style="object-position: 50% {{ page.photo-from }}"{% endif %}>
+<div class="page">
+  <ul class="pages">
+    {% for item in group.items %}
+    <li><a href="{{ item.page }}"><span><b>{{ item.name }}</b>{{ item.about }}</span></a></li>
+    {% endfor %}
+  </ul>
+</div>

@@ -10,13 +10,14 @@
   var LINE = mapBox ? mapBox.dataset.color : '';  // The race's own color
   var map = null;
   var pins = [];       // One for each place, with every row that's there
+  var names = null;
   var line = null;
   var here = null;     // Follows the pointer on the chart
   var profile = [];    // [miles, feet, latitude, longitude], along the route
   var stations = rows.map(function (row) {
     return {
       row: row, name: row.querySelector('.as-name').textContent.trim(),
-      miles: Number(row.dataset.miles), color: row.dataset.color,
+      miles: Number(row.dataset.miles),
       at: row.dataset.gps ? row.dataset.gps.split(',').map(Number) : null
     };
   });
@@ -34,31 +35,36 @@
   }
 
   function toggle(row) {
-    var opening = !row.classList.contains('active');
-    open(opening ? row : null);
-    if (opening) showOnMap(row); else showAll();
+    open(row.classList.contains('active') ? null : row);
   }
 
   rows.forEach(function (row) {
     row.querySelector('.summary').addEventListener('click', function () {
       toggle(row);
     });
+    var show = row.querySelector('.show-on-map');
+    if (show) {
+      show.addEventListener('click', function () {
+        showOnMap(row);
+        mapBox.scrollIntoView();
+      });
+    }
   });
 
   /* ── The map ── */
 
   function showOnMap(row) {
     var pin = pins.find(function (p) { return p.rows.includes(row); });
-    if (map && pin) map.setView(pin.marker.getLatLng(), 14);
+    if (!map || !pin) return;
+    map.setView(pin.at, 14);
+    all.hidden = false;
   }
 
   function showAll() {
     if (!map) return;
-    var all = L.latLngBounds(pins.map(function (pin) {
-      return pin.marker.getLatLng();
-    }));
-    if (line) all.extend(line.getBounds());
-    if (all.isValid()) map.fitBounds(all, {padding: [36, 36]});
+    map.showLines(line || pins.map(function (pin) { return [pin.at]; }));
+    all.hidden = true;
+    names.place();
   }
 
   /* An out-and-back race passes some places twice. Choosing the pin again
@@ -75,45 +81,56 @@
   function addPins() {
     stations.forEach(function (station) {
       if (!station.at) return;
+      var name = mapName(station.name);
       var same = pins.find(function (pin) {
-        return pin.marker.getLatLng().distanceTo(station.at) < 100;
+        return map.distance(pin.at, station.at) < 100;
       });
       if (same) {
         same.rows.push(station.row);
-        if (!same.names.includes(station.name)) same.names.push(station.name);
+        same.miles.push(station.miles);
+        if (!same.names.includes(name)) same.names.push(name);
         return;
       }
-      var pin = {rows: [station.row], names: [station.name]};
-      pin.marker = L.marker(station.at, {icon: pinIcon(station.color)});
-      pin.marker.on('click', function () { choose(pin); });
-      pins.push(pin);
+      pins.push({at: station.at, rows: [station.row], names: [name],
+                 miles: [station.miles]});
     });
+    var room = map.getSize().x > 700;
     pins.forEach(function (pin) {
-      var name = pin.names.join(', ');
-      pin.marker.options.title = pin.marker.options.alt = name;
-      pin.marker.addTo(map);
+      var name = pin.names.join(' and ').replace(
+        'Start and Finish', room ? 'Start and finish' : 'Start'
+      );
+      if (room && !/^(Start|Finish)/.test(name)) {
+        name += pin.miles.length > 1 ? ', miles ' + pin.miles.join(' and ')
+          : ', mile ' + pin.miles[0];
+      }
+      names.add({
+        at: pin.at, name: name, color: '#23292a', hollow: true,
+        open: function () { choose(pin); }
+      });
     });
+  }
+
+  /* "Start", "Zoo (turnaround)", or "Becks Road", on the map */
+  function mapName(name) {
+    return name.replace(/\s*\(.*\)/, '').replace(/^(Start|Finish):.*/, '$1');
   }
 
   function addRoute(route) {
-    // White underneath, so that it stands out from the trails on the map
-    L.polyline(route.lines, {
-      color: '#fff', weight: 7, opacity: 0.8, interactive: false
-    }).addTo(map);
-    line = L.polyline(route.lines, {
-      color: LINE, weight: 4, interactive: false
-    }).addTo(map);
+    drawRoute(map, route.lines, LINE, 4.5);
+    line = names.lines = route.lines;
   }
 
+  var all = null;
   function addAllButton() {
-    var control = L.control({position: 'topright'});
+    var control = L.control({position: 'bottomright'});
     control.onAdd = function () {
-      var button = L.DomUtil.create('button', 'map-all');
-      button.type = 'button';
-      button.textContent = 'Show the whole course';
-      L.DomEvent.disableClickPropagation(button);
-      button.addEventListener('click', showAll);
-      return button;
+      all = L.DomUtil.create('button', 'map-all');
+      all.type = 'button';
+      all.hidden = true;
+      all.textContent = 'Show the whole course';
+      L.DomEvent.disableClickPropagation(all);
+      all.addEventListener('click', showAll);
+      return all;
     };
     control.addTo(map);
   }
@@ -228,7 +245,7 @@
     }).join('');
     draw(svg, 'path', {
       d: path + 'L' + x(length) + ' ' + y(low) + 'L' + left + ' ' + y(low)
-        + 'Z', fill: LINE, opacity: 0.12
+        + 'Z', fill: LINE
     });
     draw(svg, 'path', {
       d: path, fill: 'none', stroke: LINE, 'stroke-width': 2,
@@ -238,9 +255,22 @@
     var cross = draw(svg, 'line', {
       y1: top, y2: height - bottom, 'class': 'cross', visibility: 'hidden'
     });
-    stations.forEach(function (station) {
+    // Names need some room between them. The start, the finish, the turnaround,
+    // and the open one come first, and each dot still opens its station
+    var named = [];
+    function first(station) {
+      return station.row.classList.contains('active') ? 0
+        : /^(Start|Finish|Turnaround)/.test(station.name) ? 1 : 2;
+    }
+    stations.slice().sort(function (a, b) {
+      return first(a) - first(b);
+    }).forEach(function (station) {
       var spot = spotOf(station);
       if (!spot) return;
+      var clear = named.every(function (at) {
+        return Math.abs(at - x(spot[0])) >= 19;
+      });
+      if (clear) named.push(x(spot[0]));
       var active = station.row.classList.contains('active');
       var group = draw(svg, 'g', {
         'class': 'stop' + (active ? ' active' : '')
@@ -248,9 +278,9 @@
       var sx = x(spot[0]), sy = y(spot[1]);
       draw(group, 'line', {x1: sx, x2: sx, y1: top - 4, y2: sy});
       draw(group, 'circle', {
-        cx: sx, cy: sy, r: active ? 7 : 5, fill: station.color
+        cx: sx, cy: sy, r: active ? 7 : 5
       });
-      draw(group, 'text', {
+      if (clear) draw(group, 'text', {
         x: 0, y: 0,
         transform: 'translate(' + (sx + 4) + ' ' + (top - 8) + ') rotate(-45)'
       }, shortName(station.name));
@@ -287,7 +317,7 @@
       if (map) {
         if (!here) {
           here = L.circleMarker([point[2], point[3]], {
-            radius: 7, color: '#fff', weight: 2, fillColor: LINE,
+            radius: 8, color: '#fff', weight: 3, fillColor: LINE,
             fillOpacity: 1, interactive: false
           });
         }
@@ -308,9 +338,11 @@
   if (!mapBox) return;
   if (window.L) {
     map = routeMap(mapBox);
+    map.setView([46.72, -92.3], 11);
+    names = mapNames(map);
+    addAllButton();
     addPins();
     showAll();
-    addAllButton();
   }
   fetch(mapBox.dataset.route).then(function (reply) {
     if (!reply.ok) throw new Error(reply.status);

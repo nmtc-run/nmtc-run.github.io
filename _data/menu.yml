@@ -1,7 +1,10 @@
-# The sidebar, and the menu on phones. The races come first, from
-# event-data.yml, followed by these groups.
+# The site's menu: across the top, along the bottom of a phone, and in full at
+# the foot of every page. The races come first, from event-data.yml, followed
+# by these groups. page is where a group's own name leads.
 
 - heading: Results
+  page: /results
+  icon: M5 21V10h4v11M10 21V4h4v17M15 21v-8h4v8
   items:
     - name: Race results
       page: /results
@@ -10,34 +13,50 @@
       page: /standings
       also: /standings/
 - heading: Take part
+  page: /take-part
+  icon: M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z
   items:
     - name: Volunteer
       page: /volunteer
+      about: Help at Curnow or Voyageur
     - name: Donate
       page: /donate
+      about: The Spring and Fall Series are free
     - name: Registration policies
       page: /registration
+      about: Before you sign up
     - name: Race rules
       page: /rules
+      about: What we ask of runners
     - name: Course marking
       page: /course-marking
+      about: How to follow the course
     - name: Waiver form
       page: /waiver
+      about: To sign before you run
 - heading: Club
+  page: /club
+  icon: M4 21c0-5 3-7 8-7s8 2 8 7M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8z
   items:
     - name: About
       page: /about
+      about: Our mission and committee
     - name: Fennessey Award
       page: /fennessey-award
+      about: For showing up to every event in a year
     - name: NMTC Legends
       page: /legends
       also: /legends/
+      about: Local trail running legends
     - name: Photos
       page: /photos
+      about: Where to find race photos
     - name: Sponsors
       page: /sponsors
+      about: A big thank you to our sponsors
     - name: Contact
       page: /contact
+      about: Send us a message
 - heading: Facebook
   items:
     - name: Spring and Fall Series

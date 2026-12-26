@@ -315,7 +315,7 @@
   }
 
   function drawChoices() {
-    document.querySelector('.page h1').textContent = title();
+    get('all-finishers').textContent = title();
     choices.forEach((link) => {
       const id = link.dataset.race;
       const has = year === 'All' ? !isSeries(id) : years[id].includes(Number(year));
@@ -364,9 +364,7 @@
     };
     add('Standings', 'Whole series', {page: '/standings/'}, view === 'standings');
     schedule.forEach((day) => {
-      const date = new Date(day.date.slice(0, 10) + 'T12:00:00Z');
-      const when = date.getUTCDate() + ' '
-        + date.toLocaleDateString('en-US', {month: 'short', timeZone: 'UTC'});
+      const when = dayOf(day.date.slice(0, 10), {month: 'short', day: 'numeric'});
       if (day.cancelled) add(day.course, when + ', cancelled');
       else if (!day.published) add(day.course, when);
       else {

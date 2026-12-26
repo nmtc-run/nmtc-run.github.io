@@ -1,0 +1,2 @@
+{%- comment -%} A date in a table or card: "Wed, Sept 8" {%- endcomment -%}
+{{- include.date | date: "%a, %b %-d" | replace: "Sep ", "Sept " -}}

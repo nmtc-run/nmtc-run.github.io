@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
+{% include page-head.html %}
 <div class="page">
-  {% include page-head.html %}
   <div class="prose">{% include page-text.html %}</div>
+  {% include page-photo.html %}
   <div class="cards logos">
     {% assign sponsors = site.data.sponsors | sort_natural: "name" %}
     {% for sponsor in sponsors %}

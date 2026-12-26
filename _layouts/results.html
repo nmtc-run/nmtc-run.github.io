@@ -6,7 +6,7 @@ layout: default
   series, whose standings and single races are separate pages. results.js
   fills them in. A page without a race shows the newest results.
 {%- endcomment -%}
-<div class="page wide">
+<div class="band"><div>
   <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
   <form class="filters" id="filters">
     <div class="field">
@@ -32,6 +32,9 @@ layout: default
       </div>
     </div>
   </form>
+</div></div>
+
+<div class="page">
 
   <nav class="this-season" aria-label="This season" id="season" hidden><ul class="season-races"></ul></nav>
 

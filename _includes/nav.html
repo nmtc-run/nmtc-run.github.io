@@ -1,0 +1,59 @@
+{%- comment -%}
+  The bar at the top of every page, and the tabs along the bottom of a phone.
+  A group's list opens under its name with the mouse or keyboard, and its name
+  is a link, so all of it works without JavaScript.
+{%- endcomment -%}
+{%- assign races_here = false -%}
+{%- if page.url == '/' or page.layout == 'series' or page.layout == 'event' or page.layout == 'course' or page.layout == 'courses' or page.url == '/race' -%}{%- assign races_here = true -%}{%- endif -%}
+{%- capture tabs -%}
+  <a class="tab{% if races_here %} on{% endif %}" href="/"{% if page.url == '/' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5l5-2 6 2 5-2v15l-5 2-6-2zM9 3v15M15 5v15"/></svg>Races</a>
+{%- endcapture -%}
+<header class="top">
+  <a class="mark" href="/"><img src="/assets/logos/nmtc-new-horizontal-dark.svg" alt="NMTC home page" width="612" height="204"></a>
+  <nav class="main" aria-label="Main">
+    <ul>
+      <li>
+        {{ tabs }}
+        <ul>
+          <li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Map of our races</a></li>
+          {%- for event in site.data.event-data %}
+          <li><a href="{{ event.page }}"{% if page.permalink == event.page %} aria-current="page"{% endif %}>{{ event.slug }}<small data-when="{{ event.series | default: event.race }}"></small></a></li>
+          {%- endfor %}
+          <li><a href="/courses"{% if page.layout == 'course' or page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>
+        </ul>
+      </li>
+      {%- for group in site.data.menu -%}
+        {%- unless group.page -%}{%- continue -%}{%- endunless -%}
+        {%- assign group_here = false -%}
+        {%- if page.url == group.page -%}{%- assign group_here = true -%}{%- endif -%}
+        {%- capture list -%}
+          {%- for item in group.items -%}
+            {%- assign here = false -%}
+            {%- if page.url == item.page -%}{%- assign here = true -%}{%- endif -%}
+            {%- if item.also and page.url contains item.also -%}{%- assign here = true -%}{%- endif -%}
+            {%- if here -%}{%- assign group_here = true -%}{%- endif -%}
+            <li><a href="{{ item.page }}"{% if here %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- capture tab -%}
+        <a class="tab{% if group_here %} on{% endif %}" href="{{ group.page }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ group.icon }}"/></svg>{{ group.heading }}</a>
+        {%- endcapture -%}
+        {%- assign tabs = tabs | append: tab %}
+      <li>
+        {{ tab }}
+        <ul>{{ list }}</ul>
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  <div class="find" id="find" hidden>
+    <button type="button" class="find-open" aria-label="Search" aria-expanded="false" aria-controls="find-box"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M12 12l5 5"/></svg></button>
+    <div class="find-box" id="find-box">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M12 12l5 5"/></svg>
+      <input type="text" id="find-words" role="combobox" aria-label="Find a race, result, or page" aria-autocomplete="list" aria-expanded="false" aria-controls="find-list" placeholder="Find a race, result, or page" autocomplete="off" spellcheck="false">
+      <ul id="find-list" role="listbox" aria-label="What we found" hidden></ul>
+      <p class="find-none" role="status" hidden></p>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Main">{{ tabs }}</nav>

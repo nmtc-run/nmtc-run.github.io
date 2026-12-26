@@ -1,0 +1,47 @@
+---
+# What the search box at the top of every page looks through
+permalink: /find.json
+sitemap: false
+---
+[
+{%- for event in site.data.event-data %}
+{"t": {{ event.slug | jsonify }}, "k": "Race", "u": {{ event.page | jsonify }}, "w": {{ event.name | jsonify }}},
+{%- if event.race %}
+{"t": {{ event.slug | append: " aid stations" | jsonify }}, "k": "Race", "u": "{{ event.page }}#aid-stations", "w": "map cutoff crew drop bags"},
+{"t": {{ event.slug | append: " registration" | jsonify }}, "k": "Race", "u": "{{ event.page }}#registration", "w": "register sign up entry ultrasignup"},
+{%- endif -%}
+{%- endfor -%}
+{%- for course in site.data.courses -%}
+{%- assign course_page = site.pages | where: "course", course.id | first -%}
+{%- if course_page %}
+{"t": {{ course.name | jsonify }}, "k": "Course", "u": {{ course_page.url | jsonify }}, "w": {{ course.start_address | append: " fastest times map" | jsonify }}},
+{%- endif -%}
+{%- endfor %}
+{"t": "All courses", "k": "Page", "u": "/courses", "w": "map"},
+{"t": "Our races", "k": "Page", "u": "/race", "w": "about"},
+{%- for group in site.data.menu -%}
+{%- if group.page -%}
+{%- for item in group.items %}
+{"t": {{ item.name | jsonify }}, "k": "Page", "u": {{ item.page | jsonify }}, "w": {{ item.about | append: "" | jsonify }}},
+{%- endfor -%}
+{%- endif -%}
+{%- endfor %}
+{"t": "Voyageur course records", "k": "Results", "u": "/results/voyageur#course-records", "w": "fastest champions 500 1,000 mile club"},
+{"t": "Curnow course records", "k": "Results", "u": "/results/curnow#course-records", "w": "fastest champions 500 mile club"},
+{%- for file in site.static_files -%}
+{%- if file.path contains "/results/spring-series/2" or file.path contains "/results/fall-series/2" -%}
+{%- assign series = file.path | split: "/" -%}
+{%- assign season = series[2] | split: "-" | first | capitalize %}
+{"t": "{{ season }} Series results, {{ file.basename }}", "k": "Results", "u": "/results/{{ series[2] }}?year={{ file.basename }}", "w": "times"},
+{"t": "{{ season }} Series standings, {{ file.basename }}", "k": "Results", "u": "/standings/{{ series[2] }}?year={{ file.basename }}", "w": "points"},
+{%- endif -%}
+{%- endfor -%}
+{%- assign july = "voyageur,curnow" | split: "," -%}
+{%- for race in july -%}
+{%- assign race_years = "results-" | append: race -%}
+{%- for year in site.data[race_years] %}
+{"t": "{{ race | capitalize }} results, {{ year[0] }}", "k": "Results", "u": "/results/{{ race }}?year={{ year[0] }}", "w": "finishers times"},
+{%- endfor -%}
+{%- endfor %}
+{"t": "Take part", "k": "Page", "u": "/take-part", "w": "help"}
+]
