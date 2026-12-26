@@ -86,9 +86,8 @@ An `exclude:` list in `_config.yml` replaces the defaults and publishes `node_mo
 
 ## Before going live
 
-1. Ask permission to download Rubik and Libre Franklin (both open license) into `assets/fonts/`. Until then `_includes/head.html` loads them from jsDelivr. The Inter files in that folder are no longer used.
-2. Update Racertron, the owner's private app that publishes this site, so that it writes `_data/shapes/{id}.yml`, including `line`, for new or changed routes, and creates `pages/courses/{id}.md` for new courses. A course with no file in `assets/topo` still gets the area's topo map, just less detailed. That work belongs in the Racertron repository.
-3. Merge the latest `main`, since Racertron may have published to it, and check again.
-4. With the owner told, remove the old files nothing uses: `_sass/`, `assets/main.scss`, `_includes/header.html`, `footer.html`, `results-menu.html`, `results-seriesSchedule.html`, `_layouts/sandbox-logos.html`, `results-event.html`, `series-results.html`, `series-standings.html`, `default-wide.html`, `_data/menu-items.yml`, `footer-items.yml`, and `sandbox-logos.yml`. Confirm each is unused first.
-5. Delete this folder.
-6. Go live only when the owner says so.
+1. Update Racertron, the owner's private app that publishes this site, so that it writes `_data/shapes/{id}.yml`, including `line`, for new or changed routes, and creates `pages/courses/{id}.md` for new courses. A course with no file in `assets/topo` still gets the area's topo map, just less detailed. That work belongs in the Racertron repository.
+2. Merge the latest `main`, since Racertron may have published to it, and check again.
+3. With the owner told, remove the old files nothing uses: `_sass/`, `assets/main.scss`, the three Inter files in `assets/fonts/`, `_includes/header.html`, `footer.html`, `results-menu.html`, `results-seriesSchedule.html`, `_layouts/sandbox-logos.html`, `results-event.html`, `series-results.html`, `series-standings.html`, `default-wide.html`, `_data/menu-items.yml`, `footer-items.yml`, and `sandbox-logos.yml`. Confirm each is unused first.
+4. Delete this folder.
+5. Go live only when the owner says so.
