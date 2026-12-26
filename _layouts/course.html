@@ -30,7 +30,7 @@ layout: default
     <ul class="chips">
       <li id="next-date"{% if race and race.cancelled != true %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">Next race: {% include day.html date=race.date %}, {{ race.date | date: "%Y" }}{% if race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</li>
       {% if course.distance_km %}<li>{% include km.html km=course.distance_km %} km</li>{% endif %}
-      {% if shape %}<li>{% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} ft</li>{% endif %}
+      {% if shape.low %}<li>{% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} ft</li>{% endif %}
       <li id="typical" hidden></li>
     </ul>
     <div class="buttons">

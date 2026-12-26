@@ -1,13 +1,10 @@
-{%- comment -%} The whole menu, at the foot of every page {%- endcomment -%}
+{%- comment -%} The menu again, at the foot of every page, with a few more links {%- endcomment -%}
 <footer class="foot">
   <div>
     <h2>Races</h2>
     <ul>
-      {%- for event in site.data.event-data %}
-      <li><a href="{{ event.page }}">{{ event.slug }}</a></li>
-      {%- endfor %}
-      <li><a href="/courses">All courses</a></li>
-      <li><a href="/race">About our races</a></li>
+      {% include race-links.html %}
+      <li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>
     </ul>
   </div>
   {%- for group in site.data.menu %}

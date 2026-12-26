@@ -1,7 +1,7 @@
 ---
 ---
 {%- comment -%} Every race this year, in order, from the schedules in _data {%- endcomment -%}
-/* The next race, and each race's next date.
+/* The next race.
  *
  * It's worked out in the visitor's browser, because GitHub rebuilds the site
  * only when a file changes, and "next" can't wait for that.
@@ -45,25 +45,13 @@ function dayOf(date, options) {
 }
 
 (function () {
-  /* A race's next date. A rain date counts once a race in its series has been
-     cancelled. Without a race, the next of them all. */
-  function next(race) {
-    return CALENDAR.find(function (day) {
-      return (!race || day.race === race) && day.date >= TODAY
-        && !day.cancelled && (!day.rain || CALENDAR.some(function (other) {
-          return other.race === day.race && other.cancelled;
-        }));
-    });
-  }
-
-  document.querySelectorAll('[data-when]').forEach(function (item) {
-    var race = next(item.dataset.when);
-    if (race) {
-      item.textContent = dayOf(race.date, {month: 'short', day: 'numeric'});
-    }
+  // A rain date counts once a race in its series has been cancelled
+  var race = CALENDAR.find(function (day) {
+    return day.date >= TODAY && !day.cancelled
+      && (!day.rain || CALENDAR.some(function (other) {
+        return other.race === day.race && other.cancelled;
+      }));
   });
-
-  var race = next();
   if (!race) return;  // The year is over, and the next isn't scheduled
   var start = minutesOf(race.time);
   race.clock = start === null ? '' : asClock(start);

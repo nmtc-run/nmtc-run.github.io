@@ -4,9 +4,9 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 
 ## Where things stand
 
-- There are two designs. The first, with a gray sidebar, is on the branch `redesign`. The owner then asked for a fresh start, and chose this one: a map at the top of every race page, a bar of four menus, and the "Birch" colors. It's on `redesign-map`, which started from `redesign`.
+- There are two designs. The first, with a gray sidebar, is on the branch `redesign`. The owner then asked for a fresh start, and chose this one: a map at the top of every race page, a bar of three menus, and the "Birch" colors. It's on `redesign-map`, which started from `redesign`.
 - The live site is built from `main` only, so nothing on either branch is live.
-- All pages are built: home, Spring, Fall, Curnow, Voyageur, 17 course pages and their list, results, standings, every text page, and two new menu pages for phones, `/take-part` and `/club`.
+- All pages are built: home, Spring, Fall, Curnow, Voyageur, 17 course pages and their list, results, standings, every text page, and a new menu page for phones, `/crew`.
 
 ## Rules from the owner
 
@@ -26,8 +26,10 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 - Every map opens on the topo view, which this site draws itself. A connected toggle changes it: "Topo view | Sat. | St.". The satellite photos and streets load only when chosen.
 - Drawn race icons were tried and rejected. Don't bring them up again unless the owner does.
 - Series pages have a table where each row ends with two buttons: Google Maps and Details. Details opens the course page. Every course has a page, even with no race scheduled.
-- Results are one page: year, then race, then gender.
-- On a phone, the menus are four tabs at the bottom, and the home page goes map, races, and then headline.
+- The owner chose the menus: Races (the four races, with dates), Results (race results, series standings, Fennessey Awards, and photos), and Crew (volunteer, donate, sponsors, and legends). The footer has the same, plus All courses, an NMTC group (about, contact, registration policies, and race rules), and the two Facebook pages. The owner dislikes "club" and "take part" as menu names.
+- All courses is like the home page: every course on one map, with a table below it that includes each one's last race.
+- Results are one page: year, then race, then gender. `/results` opens on the latest race.
+- On a phone, the menus are three tabs at the bottom, and the home page goes map, races, and then headline.
 - It all goes live at once.
 
 ## Run the preview
@@ -44,16 +46,16 @@ Then open http://localhost:4004. It rebuilds in a few seconds after each change,
 | What | Files |
 |---|---|
 | All styles | `assets/site.css` |
-| Page frame | `_layouts/default.html`, `_includes/head.html`, `nav.html`, `strip.html`, `page-head.html`, `foot.html`, `_data/menu.yml` |
+| Page frame | `_layouts/default.html`, `_includes/head.html`, `nav.html`, `strip.html`, `page-head.html`, `foot.html`, `race-links.html`, `_data/menu.yml` |
 | Search | `pages/find.json` (the list), `assets/js/find.js` |
 | Home | `_layouts/home.html`, `assets/js/home.js` |
-| Menu pages for phones | `pages/take-part.md`, `pages/club.md`, `_layouts/group.html` |
+| Menu page for phones | `pages/crew.md`, `_layouts/group.html` |
 | Topo maps | `assets/topo/*.json`, and `band.svg` behind the plain titles |
 | Elevation and routes | `_data/shapes/*.yml` (`line` is the route on the home and list maps) |
 | Next race and dates | `assets/js/calendar.js` (sets `window.NEXT_RACE`) |
 | Series pages | `_layouts/series.html`, `assets/js/series.js` |
 | Curnow and Voyageur | `_layouts/event.html`, `assets/js/race.js` |
-| Course pages | `pages/courses/`, `pages/courses.md`, `_layouts/course.html`, `courses.html`, `assets/js/course.js`, `_includes/course-buttons.html` |
+| Course pages | `pages/courses/`, `pages/courses.md`, `_layouts/course.html`, `courses.html`, `assets/js/course.js`, `assets/js/courses.js` (each course's last race, from the results), `_includes/course-buttons.html` |
 | Changed courses | `_data/course-changes.yml` (Spirit Mountain's times start in 2026) |
 | Every map | `assets/js/route-map.js` (the views, fitting a route, and placing names) |
 | Results and standings | `_layouts/results.html`, `assets/js/results.js` |
@@ -86,7 +88,7 @@ An `exclude:` list in `_config.yml` replaces the defaults and publishes `node_mo
 
 ## Before going live
 
-1. Update Racertron, the owner's private app that publishes this site, so that it writes `_data/shapes/{id}.yml`, including `line`, for new or changed routes, and creates `pages/courses/{id}.md` for new courses. A course with no file in `assets/topo` still gets the area's topo map, just less detailed. That work belongs in the Racertron repository.
+1. Release the Racertron version that writes `_data/shapes/{id}.yml` for new or changed routes and `pages/courses/{id}.md` for new or renamed courses. It does so only once `_layouts/course.html` is on `main`, so keep that file's name. The first publish after going live catches up on earlier changes. A course with no file in `assets/topo` still gets the area's topo map, just less detailed.
 2. Merge the latest `main`, since Racertron may have published to it, and check again.
 3. With the owner told, remove the old files nothing uses: `_sass/`, `assets/main.scss`, the three Inter files in `assets/fonts/`, `_includes/header.html`, `footer.html`, `results-menu.html`, `results-seriesSchedule.html`, `_layouts/sandbox-logos.html`, `results-event.html`, `series-results.html`, `series-standings.html`, `default-wide.html`, `_data/menu-items.yml`, `footer-items.yml`, and `sandbox-logos.yml`. Confirm each is unused first.
 4. Delete this folder.

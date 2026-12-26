@@ -43,5 +43,11 @@ sitemap: false
 {"t": "{{ race | capitalize }} results, {{ year[0] }}", "k": "Results", "u": "/results/{{ race }}?year={{ year[0] }}", "w": "finishers times"},
 {%- endfor -%}
 {%- endfor %}
-{"t": "Take part", "k": "Page", "u": "/take-part", "w": "help"}
+{"t": "Crew", "k": "Page", "u": "/crew", "w": "help"},
+{"t": "About NMTC", "k": "Page", "u": "/about", "w": "our mission and committee"},
+{"t": "Contact", "k": "Page", "u": "/contact", "w": "send us a message email"},
+{"t": "Registration policies", "k": "Page", "u": "/registration", "w": "refund transgender swag"},
+{"t": "Race rules", "k": "Page", "u": "/rules", "w": "trail etiquette"},
+{"t": "Course marking", "k": "Page", "u": "/course-marking", "w": "flags arrows"},
+{"t": "Waiver form", "k": "Page", "u": "/waiver", "w": "download"}
 ]

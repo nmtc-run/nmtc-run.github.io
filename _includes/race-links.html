@@ -1,0 +1,16 @@
+{%- comment -%}
+  The four races, for the menu and the foot of the page, each with its months
+  or its day, from the schedules in _data.
+{%- endcomment -%}
+{%- for event in site.data.event-data -%}
+  {%- if event.series -%}
+    {%- include series-facts.html season=event.series -%}
+    {%- assign from = facts_first | date: "%b" -%}
+    {%- assign to = facts_last | date: "%b" -%}
+    {%- capture when -%}{{ from }}{% if from != to %}–{{ to }}{% endif %}{%- endcapture -%}
+  {%- else -%}
+    {%- include race-facts.html race=event.race -%}
+    {%- assign when = race_page.date | date: "%b %-d" -%}
+  {%- endif %}
+  <li><a href="{{ event.page }}"{% if page.permalink == event.page %} aria-current="page"{% endif %}>{{ event.slug }}<small>{{ when }}</small></a></li>
+{%- endfor -%}

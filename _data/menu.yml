@@ -1,6 +1,7 @@
-# The site's menu: across the top, along the bottom of a phone, and in full at
-# the foot of every page. The races come first, from event-data.yml, followed
-# by these groups. page is where a group's own name leads.
+# The site's menu: across the top, along the bottom of a phone, and at the
+# foot of every page. The races come first, from event-data.yml, followed by
+# these groups. page is where a group's own name leads. A group without one is
+# only at the foot of the page.
 
 - heading: Results
   page: /results
@@ -12,9 +13,15 @@
     - name: Series standings
       page: /standings
       also: /standings/
-- heading: Take part
-  page: /take-part
-  icon: M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z
+    - name: Fennessey Awards
+      page: /fennessey-award
+      about: For showing up to every event in a year
+    - name: Photos
+      page: /photos
+      about: Where to find race photos
+- heading: Crew
+  page: /crew
+  icon: M3 20c0-4 2.5-6 6-6s6 2 6 6M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7zM15.5 4.3a3.5 3.5 0 0 1 0 6.4M17.5 14.3c2.3.7 3.5 2.6 3.5 5.7
   items:
     - name: Volunteer
       page: /volunteer
@@ -22,44 +29,26 @@
     - name: Donate
       page: /donate
       about: The Spring and Fall Series are free
-    - name: Registration policies
-      page: /registration
-      about: Before you sign up
-    - name: Race rules
-      page: /rules
-      about: What we ask of runners
-    - name: Course marking
-      page: /course-marking
-      about: How to follow the course
-    - name: Waiver form
-      page: /waiver
-      about: To sign before you run
-- heading: Club
-  page: /club
-  icon: M4 21c0-5 3-7 8-7s8 2 8 7M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8z
-  items:
-    - name: About
-      page: /about
-      about: Our mission and committee
-    - name: Fennessey Award
-      page: /fennessey-award
-      about: For showing up to every event in a year
-    - name: NMTC Legends
-      page: /legends
-      also: /legends/
-      about: Local trail running legends
-    - name: Photos
-      page: /photos
-      about: Where to find race photos
     - name: Sponsors
       page: /sponsors
       about: A big thank you to our sponsors
+    - name: Legends
+      page: /legends
+      also: /legends/
+      about: Local trail running legends
+- heading: NMTC
+  items:
+    - name: About
+      page: /about
     - name: Contact
       page: /contact
-      about: Send us a message
-- heading: Facebook
+    - name: "Policies: Registration"
+      page: /registration
+    - name: "Policies: Rules"
+      page: /rules
+- heading: Social
   items:
-    - name: Spring and Fall Series
+    - name: "Facebook: Spring/Fall Series"
       page: https://www.facebook.com/runnmtc/
-    - name: Curnow and Voyageur
+    - name: "Facebook: Curnow/Voyageur"
       page: https://www.facebook.com/minnesotavoyageur

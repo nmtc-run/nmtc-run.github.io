@@ -12,7 +12,6 @@
 </div></nav>
 {%- else -%}
   {%- for group in site.data.menu -%}
-    {%- if group.heading == "Results" -%}{%- continue -%}{%- endif -%}
     {%- assign found = false -%}
     {%- for item in group.items -%}
       {%- if page.url == item.page -%}{%- assign found = true -%}{%- endif -%}
@@ -21,7 +20,10 @@
     {%- if found -%}
 <nav class="strip" aria-label="{{ group.heading }}"><div>
       {%- for item in group.items -%}
-        <a href="{{ item.page }}"{% if page.url == item.page %} aria-current="page"{% endif %}>{{ item.name }}</a>
+        {%- assign here = false -%}
+        {%- if page.url == item.page -%}{%- assign here = true -%}{%- endif -%}
+        {%- if item.also and page.url contains item.also -%}{%- assign here = true -%}{%- endif -%}
+        <a href="{{ item.page }}"{% if here %} aria-current="page"{% endif %}>{{ item.name }}</a>
       {%- endfor -%}
 </div></nav>
     {%- endif -%}

@@ -29,11 +29,7 @@
     names.clear();
     var cards = cardsOf(season).filter(function (card) { return card.dataset.id; });
     routes = cards.map(function (card, i) {
-      var lines = (ROUTES[card.dataset.id] || '').split(' / ').map(function (line) {
-        return line.split(' ').filter(Boolean).map(function (pair) {
-          return pair.split(',').map(Number);
-        });
-      }).filter(function (line) { return line.length; });
+      var lines = routeLines(ROUTES[card.dataset.id]);
       var start = lines.length ? lines[0][0]
         : (card.dataset.gps || '').split(',').map(Number);
       if (start.length !== 2) return null;

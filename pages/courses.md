@@ -1,8 +1,8 @@
 ---
 layout: courses
-title: Race Courses
-description: Every course on NMTC's Spring and Fall Series, with maps, details, and fastest times
+title: All courses
+description: Every NMTC race course on one map, with its distance, its last race, and a page of details
 permalink: /courses
 ---
 
-Every course in the Spring and Fall Series, whether or not it has a race this year.
+Every course we race on, whether or not it has a race this year.

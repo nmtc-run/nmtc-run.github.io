@@ -54,24 +54,34 @@
       });
     });
     map.showLines(names.lines);
+    // The two long courses go first, so that the others lie on top of them.
+    // Curnow runs along half of Voyageur, so it's a wider line underneath
+    var long = {curnow: 11, voyageur: 5};
+    placed.sort(function (a, b) {
+      return (long[b.id] || 0) - (long[a.id] || 0);
+    });
     Promise.all(placed.map(function (row) {
-      if (!row.dataset.route) return null;
-      return fetch(row.dataset.route).then(function (reply) {
-        if (!reply.ok) throw new Error(reply.status);
-        return reply.text();
-      }).then(function (text) {
-        var lines = readRoute(text).lines;
-        var route = drawRoute(map, lines, row.dataset.color);
+      var width = long[row.id] || 4;
+      if (!row.dataset.route && !row.dataset.line) return null;
+      // The list of courses has a simpler line for each, to be quicker
+      return (row.dataset.line ? Promise.resolve(routeLines(row.dataset.line))
+        : fetch(row.dataset.route).then(function (reply) {
+          if (!reply.ok) throw new Error(reply.status);
+          return reply.text();
+        }).then(function (text) { return readRoute(text).lines; })
+      ).then(function (lines) {
+        var route = drawRoute(map, lines, row.dataset.color, width);
+        if (row.dataset.line) route.under.bringToBack();  // Or it'd hide Curnow
         names.lines = names.lines.concat(lines);
         route.line.on('click', function () {
           window.location.href = row.querySelector('.open').href;
         });
         row.addEventListener('mouseenter', function () {
           route.toFront();
-          route.line.setStyle({weight: 7});
+          route.line.setStyle({weight: width + 3});
         });
         row.addEventListener('mouseleave', function () {
-          route.line.setStyle({weight: 4});
+          route.line.setStyle({weight: width});
         });
       }).catch(function (error) {  // Its dot and name still show
         console.error('No route for ' + row.id, error);

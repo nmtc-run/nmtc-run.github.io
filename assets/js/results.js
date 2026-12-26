@@ -80,7 +80,7 @@
     race = wanted.map((link) => link.dataset.race)
       .filter((id) => years[id].includes(newest)).pop();
   }
-  const view = isSeries(race) ? RESULTS.view || (RESULTS.race ? 'races' : 'standings') : 'finishers';
+  const view = isSeries(race) ? RESULTS.view || 'races' : 'finishers';
 
   async function season(of) {
     files[of] = files[of] || await read('/results/' + race + '/' + of + '.json');
@@ -99,6 +99,11 @@
   const known = [...new Set(Object.values(years).flat())].sort((a, b) => b - a);
   if (year !== 'All' && !known.includes(Number(year))) year = await newestYear();
   year = String(year);
+  // Without a race of its own, the page opens on the series' latest one
+  if (!RESULTS.race && view === 'races' && year !== 'All' && !address.searchParams.has('course')) {
+    const run = ((await season(year)).schedule || []).filter((day) => day.published && !day.cancelled);
+    if (run.length) course = run.pop().course;
+  }
 
   const select = get('year');
   select.append(new Option('All years', 'All'), ...known.map((y) => new Option(y, y)));

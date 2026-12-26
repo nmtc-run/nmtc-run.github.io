@@ -28,6 +28,15 @@ function readRoute(text) {
   };
 }
 
+/* A route's lines from _data/shapes, such as "46.7,-92.1 46.8,-92.1 / ...". */
+function routeLines(text) {
+  return (text || '').split(' / ').map(function (line) {
+    return line.split(' ').filter(Boolean).map(function (pair) {
+      return pair.split(',').map(Number);
+    });
+  }).filter(function (line) { return line.length; });
+}
+
 /* ── The topo view ── */
 
 /* It's drawn here, from the files in /assets/topo: hills every 20 meters, or

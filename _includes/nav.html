@@ -15,11 +15,7 @@
       <li>
         {{ tabs }}
         <ul>
-          <li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Map of our races</a></li>
-          {%- for event in site.data.event-data %}
-          <li><a href="{{ event.page }}"{% if page.permalink == event.page %} aria-current="page"{% endif %}>{{ event.slug }}<small data-when="{{ event.series | default: event.race }}"></small></a></li>
-          {%- endfor %}
-          <li><a href="/courses"{% if page.layout == 'course' or page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>
+          {% include race-links.html %}
         </ul>
       </li>
       {%- for group in site.data.menu -%}

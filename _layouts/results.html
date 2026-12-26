@@ -16,10 +16,10 @@ layout: default
     <div class="field">
       <span id="race-label">Race</span>
       <nav class="seg" aria-labelledby="race-label" id="race-choice">
-        <a href="/standings/spring-series" data-race="spring-series">Spring</a>
+        <a href="/{% if page.view == "standings" %}standings{% else %}results{% endif %}/spring-series" data-race="spring-series">Spring</a>
         <a href="/results/curnow" data-race="curnow" data-years="{% for year in site.data.results-curnow %}{{ year[0] }} {% endfor %}">Curnow</a>
         <a href="/results/voyageur" data-race="voyageur" data-years="{% for year in site.data.results-voyageur %}{{ year[0] }} {% endfor %}">Voyageur</a>
-        <a href="/standings/fall-series" data-race="fall-series">Fall</a>
+        <a href="/{% if page.view == "standings" %}standings{% else %}results{% endif %}/fall-series" data-race="fall-series">Fall</a>
       </nav>
     </div>
     <div class="field">
@@ -33,6 +33,7 @@ layout: default
     </div>
   </form>
 </div></div>
+{% include strip.html %}
 
 <div class="page">
 

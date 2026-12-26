@@ -80,7 +80,7 @@ li { margin-bottom: 7px; }
 .main li li a { display: flex; justify-content: space-between; gap: 24px; padding: 9px 12px; border-radius: 6px; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap; }
 .main li li a:hover { background: var(--land); }
 .main li li a[aria-current] { background: var(--tab); font-weight: 700; }
-.main small { color: var(--muted); font-size: 15px; font-weight: 400; }
+:is(.main, .foot) small { color: var(--muted); font-size: 15px; font-weight: 400; }
 .tabs { display: none; }
 
 .find { margin-left: auto; }
@@ -118,6 +118,9 @@ li { margin-bottom: 7px; }
 .busy .chips li:not(:first-child) { background: var(--land); }
 .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 600; }
 .key li { margin: 0; }
+/* Every course: short enough that the table shows under the map */
+.hero.every-course { min-height: min(760px, max(600px, 100vh - 90px)); }
+.every-course .key { width: fit-content; margin: 0; padding: 12px 16px; border-radius: 8px; background: #fff; }
 .key i { display: inline-block; width: 13px; height: 13px; margin-right: 8px; border-radius: 50%; }
 .ridge { display: block; width: 100%; height: 110px; margin-bottom: -1px; }
 .ridge path { fill: var(--lake); }
@@ -134,12 +137,13 @@ li { margin-bottom: 7px; }
 
 .page { padding: 40px var(--edge) 0; }
 
-.foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 28px 24px; margin-top: 60px; padding: 40px var(--edge) 48px; background: var(--foot); }
+.foot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; margin-top: 60px; padding: 40px var(--edge) 48px; background: var(--foot); }
 .foot h2 { margin: 0 0 8px; font: 700 19px/1.3 var(--sans); text-transform: none; }
 .foot ul { margin: 0; padding: 0; list-style: none; }
 .foot li { margin: 0; }
-.foot a { display: block; padding: 5px 0; text-decoration: none; }
+.foot a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 0; text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
+.foot small { white-space: nowrap; }
 .foot p { grid-column: 1 / -1; margin: 0; color: var(--muted); }
 
 /* ── Buttons and choices ── */
@@ -253,7 +257,7 @@ li { margin-bottom: 7px; }
 .schedule .open { padding: 0; border: 0; background: none; color: inherit; font: 700 19px/1.3 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
 .schedule a.open:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .schedule span.open { cursor: default; }
-.schedule .when, .schedule .start, .schedule .dist, .schedule .go { white-space: nowrap; }
+.schedule .when, .schedule .start, .schedule .dist, .schedule .last, .schedule .go { white-space: nowrap; }
 .schedule .off { color: var(--red); font-weight: 600; }
 .schedule small { display: none; color: var(--muted); font-size: 15px; font-weight: 400; }
 .badge { display: none; margin-left: 10px; padding: 3px 9px; border-radius: 5px; background: var(--next); color: var(--next-text); font-size: 15px; font-weight: 700; }
@@ -427,7 +431,7 @@ textarea { min-height: 180px; }
   .top { top: 12px; right: 12px; left: 12px; min-height: 54px; padding: 5px 6px 5px 13px; }
   .top .mark img { width: 126px; }
   .main { display: none; }
-  .tabs { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: #fff; }
+  .tabs { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: #fff; }
   .tabs .tab { flex-direction: column; gap: 2px; min-height: 54px; padding: 3px 0; background: none; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.3; }
   .tabs .tab svg { display: block; width: 58px; height: 30px; padding: 3px 0; border-radius: 15px; }
   .tabs .tab.on { color: var(--ink); font-weight: 800; }
@@ -453,6 +457,8 @@ textarea { min-height: 180px; }
   .hero .leaflet-right, .hero .leaflet-bottom.leaflet-right { right: 0; }
   .hero .leaflet-bottom.leaflet-right .leaflet-control:not(.leaflet-control-attribution) { margin-right: 12px; }
   .home .leaflet-top { top: 66px; }
+  .hero.every-course { min-height: 0; }
+  .every-course .key { padding: 0; }
   .leaflet-control-zoom { display: none; }  /* Two fingers do it */
   .with-ridge .leaflet-bottom { bottom: 0; }
   .with-ridge .floor { padding-top: 6px; background: #fff; }
@@ -524,7 +530,7 @@ textarea { min-height: 180px; }
   .series .summary .start { grid-area: 2 / 1; padding-top: 0; }
   .series .summary th { grid-area: 1 / 2 / 3 / 3; }
   .series .summary .go { grid-area: 1 / 3 / 3 / 4; padding-right: 0; }
-  .series thead th:nth-child(4), .series .dist, .courses thead th:nth-child(2), .courses .start, .courses thead th:nth-child(3), .courses .dist { display: none; }
+  .series thead th:nth-child(4), .series .dist, .courses thead th:nth-child(2), .courses .start, .courses thead th:nth-child(3), .courses td.last, .courses thead th:nth-child(4), .courses .dist { display: none; }
   .schedule .when b { font-weight: 600; }
   .schedule .when, .schedule .start { font-size: 16px; }
   .schedule .open { font-size: 17px; }
