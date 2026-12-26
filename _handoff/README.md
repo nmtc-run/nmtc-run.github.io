@@ -6,7 +6,7 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 
 - The redesign is on the branch `redesign`, which started from `main` at `b49ede4`. The live site is built from `main` only, so nothing on this branch is live.
 - All pages are built: home, Spring, Fall, Curnow, Voyageur, 17 course pages and their list, results, standings, and every text page.
-- The last finished request was satellite view on every map, with a "Show streets" button.
+- The last finished request was black-and-white streets as the default on every map, with a connected toggle to satellite view: "Sat. | St. view" and "Sat. view | St.".
 - Nothing is half done. The next step is whatever the owner asks for, or the "Before going live" list.
 
 ## Rules from the owner

@@ -150,8 +150,11 @@ li { margin-bottom: 7px; }
 .plan .map { position: sticky; top: 20px; order: 2; }
 .map { position: relative; z-index: 0; height: 520px; border-radius: var(--round); background: var(--wash); font: inherit; }
 .leaflet-container { font: inherit; }
+.map.leaflet-container { background: var(--wash); }
 /* The photos leave out part of Lake Superior, so what's behind them matches it */
-.map.leaflet-container { background: #1f3a4f; }
+.map.leaflet-container.photos { background: #1f3a4f; }
+.gray-map { filter: grayscale(1); }
+.map img.leaflet-tile { mix-blend-mode: normal !important; }  /* They overlap: see route-map.js */
 .leaflet-container .leaflet-control-attribution { font-size: 11px; }
 
 .schedule { width: 100%; border-collapse: collapse; }
@@ -235,6 +238,8 @@ li { margin-bottom: 7px; }
 .map-pin { border: 0; background: none; }
 .map-pin svg { width: 24px; height: 32px; filter: drop-shadow(0 1px 2px #0006); }
 .map-all { padding: 6px 12px; border: 1px solid #b9b9b4; border-radius: var(--round); background: #fff; color: var(--ink); font: 14px/1.4 var(--sans); cursor: pointer; }
+.seg.map-view { border-color: #b9b9b4; }
+.seg.map-view > * { flex: none; min-height: 32px; padding: 0 12px; font-size: 14px; }
 
 /* ── Text ── */
 
@@ -411,6 +416,7 @@ textarea { min-height: 180px; }
 }
 
 @media (max-width: 370px) {
+  .map .leaflet-left .map-view { margin-bottom: 24px; }  /* Above the map's credit */
   .schedule:not(.stations) thead th:first-child, .schedule:not(.stations) .summary > :first-child { display: none; }
   .schedule .open { white-space: normal; font-size: 14px; overflow-wrap: anywhere; }
   .schedule .when, .schedule .dist, .schedule .go, .schedule .when span { font-size: 13px; }

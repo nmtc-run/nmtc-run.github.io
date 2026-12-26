@@ -43,7 +43,7 @@ function routeMap(box) {
     // One finger, or the wheel, scrolls the page past the map
     dragging: !phone, scrollWheelZoom: false, zoomSnap: 0.5
   });
-  // Aerial photos have no names on them, so a button shows the streets
+  // The streets are gray, so that the routes' colors stand out
   var satellite = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/'
     + 'services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, maxNativeZoom: 16,  // Closer in, it enlarges the photos
@@ -52,26 +52,48 @@ function routeMap(box) {
       + ' rel="noopener">USGS, USDA</a>'
   });
   var streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
+    maxZoom: 19, className: 'gray-map',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright"'
       + ' target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   });
-  satellite.addTo(map);
+  var views = [
+    {layer: satellite, short: 'Sat.', name: 'Satellite view'},
+    {layer: streets, short: 'St.', name: 'Street view'}
+  ];
+  // Each square overlaps the next by a pixel, so no lines show between them
+  views.forEach(function (view) {
+    view.layer.on('tileloadstart', function (event) {
+      var size = view.layer.getTileSize().x + 1 + 'px';
+      event.tile.style.width = event.tile.style.height = size;
+    });
+  });
+  function show(chosen) {
+    views.forEach(function (view) {
+      var on = view === chosen;
+      if (on) map.addLayer(view.layer); else map.removeLayer(view.layer);
+      view.button.textContent = view.short + (on ? ' view' : '');
+      view.button.classList.toggle('on', on);
+      view.button.setAttribute('aria-pressed', on);
+    });
+    box.classList.toggle('photos', chosen.layer === satellite);
+  }
   var control = L.control({position: 'bottomleft'});
   control.onAdd = function () {
-    var button = L.DomUtil.create('button', 'map-all');
-    button.type = 'button';
-    button.textContent = 'Show streets';
-    L.DomEvent.disableClickPropagation(button);
-    button.addEventListener('click', function () {
-      var photos = map.hasLayer(satellite);
-      map.removeLayer(photos ? satellite : streets);
-      map.addLayer(photos ? streets : satellite);
-      button.textContent = photos ? 'Show satellite' : 'Show streets';
+    var group = L.DomUtil.create('div', 'seg map-view');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Map view');
+    L.DomEvent.disableClickPropagation(group);
+    views.forEach(function (view) {
+      view.button = L.DomUtil.create('button', '', group);
+      view.button.type = 'button';
+      view.button.title = view.name;
+      view.button.setAttribute('aria-label', view.name);
+      view.button.addEventListener('click', function () { show(view); });
     });
-    return button;
+    return group;
   };
   control.addTo(map);
+  show(views[1]);
   map.attributionControl.setPrefix(false);
   return map;
 }
