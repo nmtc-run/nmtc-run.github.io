@@ -2,53 +2,25 @@
 layout: default
 ---
 {%- comment -%}
-  The map of our races. Every season's races are here, and home.js shows one
-  season at a time and marks the next race.
+  The map of our races. Every race is here, and home.js shows one series or
+  July race at a time and marks the next race.
 {%- endcomment -%}
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-<section class="hero home">
+<section class="hero home with-ridge">
   <div class="map" id="home-map" role="region" aria-label="Map of the race courses" data-topo-only></div>
-  <div class="words" data-covers-map><h1>{{ page.article-title | default: page.title | replace: "/", "/<wbr>" }}</h1></div>
-  <div class="floor" data-map-floor data-covers-map>
-    <div class="seasons">
-      {%- comment -%} Each button has its races' color. July's is Curnow's, the first of its two {%- endcomment -%}
-      {%- for event in site.data.event-data -%}
-        {%- if event.series == "spring" -%}{%- assign spring = event.color -%}
-        {%- elsif event.series == "fall" -%}{%- assign fall = event.color -%}
-        {%- elsif event.race == "curnow" -%}{%- assign curnow = event.color -%}{%- endif -%}
-      {%- endfor %}
-      <div class="seg" role="group" aria-label="Which races to show" hidden>
-        <button type="button" data-season="spring" style="--color: {{ spring }}"><span class="long">Spring Series</span><span class="short">Spring</span></button>
-        <button type="button" data-season="july" style="--color: {{ curnow }}"><span class="long">July races</span><span class="short">July</span></button>
-        <button type="button" data-season="fall" style="--color: {{ fall }}"><span class="long">Fall Series</span><span class="short">Fall</span></button>
-      </div>
-      {% for event in site.data.event-data %}{% if event.series %}
-      <a class="button light" data-in="{{ event.series }}" href="{{ event.page }}">About the {{ event.slug }}</a>
-      {% endif %}{% endfor %}
+  <div class="words" data-covers-map>
+    <h1>{{ page.article-title | default: page.title }}</h1>
+    <div class="seg" role="group" aria-label="Which race to show" data-under-bar hidden>
+      {% for event in site.data.event-data %}
+      <button type="button" data-season="{{ event.series | default: event.race }}" style="--color: {{ event.color }}">{{ event.slug | replace: " 50", " 50 mi" | replace_first: " ", " <small>" }}</small></button>
+      {% endfor %}
     </div>
-    {% assign seasons = "spring,july,fall" | split: "," %}
-    {% for season in seasons %}
-    <div class="tray" data-in="{{ season }}">
-      {% if season == "july" %}
-        {% for event in site.data.event-data %}{% if event.race %}
-        {% include race-facts.html race=event.race %}
-        <a class="card" href="{{ event.page }}" data-id="{{ event.race }}" data-date="{{ race_page.date | date: "%Y-%m-%d" }}" data-color="{{ event.color }}" style="--color: {{ event.color }}"><span class="when">{% include day.html date=race_page.date %}</span><b>{{ event.slug }}</b><span class="dist">{{ race_page.distance }}</span></a>
-        {% endif %}{% endfor %}
-      {% else %}
-        {% assign event = site.data.event-data | where: "series", season | first %}
-        {% assign series_file = "series-" | append: season %}
-        {% assign races = site.data[series_file].races | sort: "date" %}
-        {% for race in races %}
-          {% if race.course == "rain-date" or race.cancelled %}{% continue %}{% endif %}
-          {% assign course = site.data.courses | where: "id", race.course | first %}
-          {% assign course_page = nil %}
-          {% if course %}{% assign course_page = site.pages | where: "course", course.id | first %}{% endif %}
-        <a class="card" href="{{ course_page.url | default: event.page }}" data-id="{{ course.id }}" data-gps="{{ course.start_gps }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-color="{{ event.color }}" style="--color: {{ event.color }}"><span class="when">{% include day.html date=race.date %}</span><b>{{ course.name | default: "TBD" }}</b><span class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</span></a>
-        {% endfor %}
-      {% endif %}
-    </div>
-    {% endfor %}
+    <div class="next-race" hidden></div>
   </div>
+  <div class="floor" data-map-floor data-covers-map>
+    <svg class="ridge live" aria-hidden="true"></svg>
+  </div>
+  <div class="race-list"></div>
 </section>
 
 <div class="page">
@@ -101,9 +73,33 @@ layout: default
 <script>
   // Each route, as latitudes and longitudes
   var ROUTES = { {%- for shape in site.data.shapes -%}{% if shape[1].line %}{{ shape[0] | jsonify }}: {{ shape[1].line | jsonify }}{% unless forloop.last %}, {% endunless %}{% endif %}{%- endfor -%} };
+  // Each race's elevation, from start to finish
+  var HILLS = { {%- for shape in site.data.shapes -%}{% if shape[1].low %}{{ shape[0] | jsonify }}: {low: {{ shape[1].low }}, high: {{ shape[1].high }}, line: {{ shape[1].cover | default: shape[1].ridge | jsonify }}}, {% endif %}{%- endfor -%} };
+  // The races behind each button. Curnow and Voyageur have aid stations, too
+  var SEASONS = {
+    {%- for event in site.data.event-data %}
+    {{ event.series | default: event.race | jsonify }}: {name: {{ event.slug | jsonify }}, page: {{ event.page | jsonify }}, color: {{ event.color | jsonify }}, races: [
+      {%- if event.race -%}
+        {%- include race-facts.html race=event.race -%}
+        {id: {{ event.race | jsonify }}, name: {{ event.slug | jsonify }}, page: {{ event.page | jsonify }}, date: '{{ race_page.date | date: "%Y-%m-%d" }}'}
+      {%- else -%}
+        {%- assign series_file = "series-" | append: event.series -%}
+        {%- assign races = site.data[series_file].races | sort: "date" -%}
+        {%- for race in races -%}
+          {%- if race.course == "rain-date" or race.cancelled -%}{%- continue -%}{%- endif -%}
+          {%- assign course = site.data.courses | where: "id", race.course | first -%}
+          {%- unless course -%}{%- continue -%}{%- endunless -%}
+          {%- assign course_page = site.pages | where: "course", course.id | first -%}
+          {id: {{ course.id | jsonify }}, name: {{ course.name | jsonify }}, page: {{ course_page.url | default: event.page | jsonify }}, date: '{{ race.date | date: "%Y-%m-%d" }}', gps: {{ course.start_gps | jsonify }}, km: {{ course.distance_km | jsonify }}},
+        {%- endfor -%}
+      {%- endif -%}
+    ], stops: [{% if event.race %}{% for station in race_page.aid_stations %}{miles: {{ station.miles }}, name: {{ station.name | jsonify }}}, {% endfor %}{% endif %}]},
+    {%- endfor %}
+  };
   // The years with results for the July races
   var JULY = {curnow: [{% for year in site.data.results-curnow %}{{ year[0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}], voyageur: [{% for year in site.data.results-voyageur %}{{ year[0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}]};
 </script>
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/assets/js/route-map.js?v={{ built }}"></script>
+<script src="/assets/js/elevation.js?v={{ built }}"></script>
 <script src="/assets/js/home.js?v={{ built }}"></script>

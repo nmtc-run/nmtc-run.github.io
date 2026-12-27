@@ -75,7 +75,7 @@ def region():
     x0,x1,y0=X(-92.70),X(-92.03),Y(46.80); w=x1-x0; tall=w/4.4
     near=lambda P:max(p[0] for p in P)>x0 and min(p[0] for p in P)<x1 and max(p[1] for p in P)>y0 and min(p[1] for p in P)<y0+tall
     k=1600/w; d=lambda L:''.join('M'+' '.join(f'{(a-x0)*k:.0f},{(b-y0)*k:.0f}' for a,b in P) for P in L if near(P))
-    (OUT/'band.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 {tall*k:.0f}"><path fill="#c5dae1" fill-rule="evenodd" d="{d(wet)}"/><path fill="none" stroke="#d5d6cd" stroke-width="1.6" d="{d(hills)}"/></svg>\n')
+    (OUT/'band.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 {tall*k:.0f}"><path fill="#c9dce2" fill-rule="evenodd" d="{d(wet)}"/><path fill="none" stroke="#d6d7ce" stroke-width="1.6" d="{d(hills)}"/></svg>\n')
 def course(name):
     g,A=grid(name); W=4000; B=gaussian_filter(A,1.5)
     by=5 if A.max()-max(A.min(),LAKE)<150 else 10; low=math.ceil((LAKE+2)/by)*by

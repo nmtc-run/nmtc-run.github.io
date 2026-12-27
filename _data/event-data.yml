@@ -10,7 +10,7 @@
   page: /spring-series
   img: /img/bc-kids.jpeg
   slug: Spring Series
-  color: '#2f7d3b'
+  color: '#2697ad'
   tile: bear-creek
   button-text: Schedule/Results
 
@@ -19,7 +19,7 @@
   page: /curnow
   img: /img/curnow.jpeg
   slug: Curnow Marathon
-  color: '#1d5b9e'
+  color: '#d27333'
   tile: curnow
   button-text: Register/Results
 
@@ -28,7 +28,7 @@
   page: /voyageur
   img: /img/voyageur-runners.jpeg
   slug: Voyageur 50
-  color: '#c42f21'
+  color: '#803a3f'
   tile: voyageur
   button-text: Register/Results
 
@@ -39,6 +39,6 @@
   page: /fall-series
   img: /img/lift-bridge.jpeg
   slug: Fall Series
-  color: '#a65f00'
+  color: '#5b3f8f'
   tile: hartley
   button-text: Schedule/Results

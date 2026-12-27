@@ -24,7 +24,7 @@ var CALENDAR = [
     {%- endfor -%}
   {%- else -%}
     {%- include race-facts.html race=event.race %}
-  {race: {{ event.race | jsonify }}, season: 'july', series: '', name: {{ event.slug | jsonify }},
+  {race: {{ event.race | jsonify }}, season: {{ event.race | jsonify }}, series: '', name: {{ event.slug | jsonify }},
    page: {{ event.page | jsonify }}, date: '{{ race_page.date | date: "%Y-%m-%d" }}', time: {{ race_first.first_runner | append: "" | jsonify }},
    distance: {{ race_page.distance | jsonify }}, rain: false, cancelled: false},
   {%- endif -%}
@@ -44,14 +44,16 @@ function dayOf(date, options) {
     .format(new Date(date + 'T12:00:00Z')).replace(/\bSep\b/, 'Sept');
 }
 
+/* Whether a day on the schedule has a race: a rain date does only once
+   another race in its series has been cancelled. */
+function isOn(day) {
+  return !day.cancelled && (!day.rain || CALENDAR.some(function (other) {
+    return other.race === day.race && other.cancelled;
+  }));
+}
+
 (function () {
-  // A rain date counts once a race in its series has been cancelled
-  var race = CALENDAR.find(function (day) {
-    return day.date >= TODAY && !day.cancelled
-      && (!day.rain || CALENDAR.some(function (other) {
-        return other.race === day.race && other.cancelled;
-      }));
-  });
+  var race = CALENDAR.find(function (day) { return day.date >= TODAY && isOn(day); });
   if (!race) return;  // The year is over, and the next isn't scheduled
   var start = minutesOf(race.time);
   race.clock = start === null ? '' : asClock(start);

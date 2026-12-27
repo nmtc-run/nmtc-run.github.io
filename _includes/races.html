@@ -63,4 +63,5 @@
   };
   var COLORS = { {%- for event in site.data.event-data -%}{{ event.series | default: event.race }}: {{ event.color | jsonify }}, {% endfor -%} };
 </script>
+<script src="/assets/js/elevation.js?v={{ site.time | date: '%s' }}"></script>
 <script src="/assets/js/races.js?v={{ site.time | date: '%s' }}"></script>

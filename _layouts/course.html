@@ -20,19 +20,19 @@ layout: default
     {% if race %}{% assign event = item %}{% endif %}
   {% endif %}
 {% endfor %}
-{% assign color = event.color | default: "#5c6463" %}
+{% assign color = event.color | default: "#747b79" %}
 
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
 <section class="hero with-ridge" style="--color: {{ color }}">
   <div class="map" id="course-map" role="region" aria-label="Map of the course" data-gps="{{ course.start_gps }}" data-color="{{ color }}" data-route="{{ route.path }}"></div>
   <div class="words" data-covers-map>
     <h1>{{ course.name }}</h1>
-    <ul class="chips">
-      <li id="next-date"{% if race and race.cancelled != true %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">Next race: {% include day.html date=race.date %}, {{ race.date | date: "%Y" }}{% if race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</li>
-      {% if course.distance_km %}<li>{% include km.html km=course.distance_km %} km</li>{% endif %}
-      {% if shape.low %}<li>{% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} ft</li>{% endif %}
-      <li id="typical" hidden></li>
-    </ul>
+    <dl class="facts">
+      <div><dt>Next race</dt><dd id="next-date"{% if race and race.cancelled != true %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">{% include day.html date=race.date %}, {{ race.date | date: "%Y" }}{% if race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</dd></div>
+      {% if course.distance_km %}<div><dt>Distance</dt><dd>{% include km.html km=course.distance_km %} km</dd></div>{% endif %}
+      {% if shape.low %}<div><dt>Elevation</dt><dd>{% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} ft</dd></div>{% endif %}
+      <div id="typical" hidden><dt>Middle finisher</dt><dd></dd></div>
+    </dl>
     <div class="buttons">
       {% if course.start_gps %}<a class="button" href="https://www.google.com/maps/search/?api=1&amp;query={{ course.start_gps | url_encode }}" target="_blank" rel="noopener">Google Maps</a>{% endif %}
       {% if event %}<a class="button light" href="{{ event.page }}">{{ event.slug }}</a>{% else %}<a class="button light" href="/courses">All courses</a>{% endif %}

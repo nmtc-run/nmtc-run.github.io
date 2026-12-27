@@ -251,13 +251,37 @@ function routeMap(box) {
   };
   if (!('topoOnly' in box.dataset)) layers.addTo(map);
   L.control.zoom({position: corner}).addTo(map);
+
+  /* The button that shows the whole course again. It's there once the map has
+     been zoomed. From the first zoom on, the title has a card, since a route can
+     run under it. The card stays, so that it doesn't come and go. */
+  var fitted = null, fitting = false;  // What showLines() last showed
+  var whole = L.DomUtil.create('button', 'map-all');
+  whole.type = 'button';
+  whole.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0'
+    + 'a2 2 0 0 0-4 0M17 5a2 2 0 1 0 4 0a2 2 0 0 0-4 0M11 19h5.5a3.5 3.5 0 0 0 0-7h-8'
+    + 'a3.5 3.5 0 0 1 0-7H13"/></svg>';
+  whole.addEventListener('click', function () {
+    map.showLines(fitted.lines, fitted.options);
+  });
+  L.DomEvent.disableClickPropagation(whole);
+  whole.hidden = true;
+  var wholeControl = L.control({position: corner});
+  wholeControl.onAdd = function () { return whole; };
+  wholeControl.addTo(map);
+  map.on('zoomend', function () {
+    if (!fitted || fitting) return;
+    whole.hidden = false;
+    if (hero) hero.classList.add('zoomed');
+  });
+
   show(views[0]);
   map.attributionControl.setPrefix(false);
 
   /* What lies on top of the map, in the map's own pixels. */
   map.covered = function () {
     var frame = box.getBoundingClientRect();
-    return Array.from(document.querySelectorAll('.top, [data-covers-map]'))
+    return Array.from(document.querySelectorAll('.top, [data-covers-map], [data-under-bar]'))
       .concat(Array.from(box.querySelectorAll('.leaflet-control')))
       .map(function (item) {
         var r = item.getBoundingClientRect();
@@ -270,23 +294,32 @@ function routeMap(box) {
   };
 
   /* Fits the map to some lines, clear of the title. If they'd run under it,
-     they go beside it instead. */
+     they go beside it instead. The options are maxZoom, and many, for more
+     than one course. */
   map.showLines = function (lines, options) {
     options = options || {};
     var frame = box.getBoundingClientRect();
     var points = [].concat.apply([], lines);
     if (!points.length) return;
+    fitted = {lines: lines, options: options};
+    fitting = true;
+    whole.hidden = true;
+    whole.title = options.many ? 'Show all the courses' : 'Show the whole course';
+    whole.setAttribute('aria-label', whole.title);
     function edge(selector, side) {
       var item = document.querySelector(selector);
       return item ? item.getBoundingClientRect()[side] : null;
     }
-    var bar = edge('.top', 'bottom'), low = edge('[data-map-floor]', 'top');
+    // On a phone, the home page's buttons float under the bar
+    var bar = window.matchMedia('(max-width: 860px)').matches && edge('[data-under-bar]', 'bottom')
+      || edge('.top', 'bottom');
+    var low = edge('[data-map-floor]', 'top');
     var pad = Math.min(56, frame.width / 9);
     var top = Math.max(bar === null ? 0 : bar - frame.top, 0) + pad * 0.7;
     var bottom = Math.max(low === null ? 0 : frame.bottom - low, 0) + pad * 0.7;
     var title = document.querySelector('.hero [data-covers-map]');
     var words = title && title.getBoundingClientRect();
-    var beside = words && words.top < frame.bottom - 20
+    var beside = words && words.width && words.top < frame.bottom - 20
       ? words.right - frame.left + 28 : 0;
     var bounds = L.latLngBounds(points);
     var right = pad * 1.6;
@@ -329,6 +362,7 @@ function routeMap(box) {
         fitAll();
       }
     }
+    fitting = false;
   };
   // A scrollbar can narrow the map after it's drawn
   if (window.ResizeObserver) {
@@ -361,10 +395,65 @@ function drawRoute(map, lines, color, weight) {
   return route;
 }
 
+/* A course's elevation, along the bottom of its map. Each point of climb is how
+ * far along the course it is, and how high, both from 0 to 1. It returns a
+ * function that says where a distance along the course is in the drawing.
+ *
+ * The race ends to the left of the map's buttons, so that they can stay in
+ * their corner without covering any of it. From there, the line runs level to
+ * the edge. If it would run through the map's credit, all of it moves up.
+ * With an inset, it's level for that far at the start, too.
+ */
+function drawRidge(mapBox, ridge, climb, inset) {
+  var width = ridge.parentNode.clientWidth;
+  var over = !window.matchMedia('(max-width: 860px)').matches;  // On the map
+  var tall = over ? 110 : 64, raise = 0, start = inset || 0, end = width - start;
+  var frame = mapBox.getBoundingClientRect();
+  if (over) {
+    end = mapBox.querySelector('.leaflet-control-zoom').getBoundingClientRect().left - frame.left
+      - (inset ? 18 : 0);  // A dot at the finish needs room
+  }
+  var course = climb.map(function (point) {
+    return [start + point[0] * (end - start), point[1] * tall];
+  });
+  var line = [[-20, course[0][1]]].concat(
+    course, [[width + 20, course[course.length - 1][1]]]
+  );
+  if (over) {
+    var credit = mapBox.querySelector('.leaflet-control-attribution').getBoundingClientRect();
+    var left = credit.left - frame.left - 8;
+    var lowest = line.reduce(function (low, point, i) {
+      var next = line[i + 1];
+      if (!next || next[0] < left) return low;
+      var part = Math.max(0, (left - point[0]) / (next[0] - point[0]));
+      return Math.min(low, point[1] + (next[1] - point[1]) * part, next[1]);
+    }, tall);
+    raise = Math.max(0, credit.height + 9 - lowest);
+  }
+  var height = Math.ceil(tall + raise);
+  var points = line.map(function (point) {
+    return point[0].toFixed(1) + ',' + (height - raise - point[1]).toFixed(1);
+  }).join(' ');
+  ridge.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  ridge.style.height = height + 'px';
+  ridge.innerHTML = '<path d="M-20,' + (height + 1) + ' ' + points + ' ' + (width + 20) + ',' + (height + 1) + 'z"/>'
+    + '<polyline class="edge" points="' + points + '"/><polyline points="' + points + '"/>';
+  return function (along) {
+    var x = start + along * (end - start);
+    var i = course.findIndex(function (point) { return point[0] >= x; });
+    if (i < 0) i = course.length - 1;
+    var from = course[Math.max(i - 1, 0)], to = course[i];
+    var part = to[0] > from[0] ? Math.max(0, (x - from[0]) / (to[0] - from[0])) : 0;
+    return {x: x, y: height - raise - from[1] - (to[1] - from[1]) * part};
+  };
+}
+
 /* The names on a map, each beside its dot, wherever it covers the least.
  * They're placed again whenever the map's zoom or size changes.
  *
- *   names.add({at, name, color, open, hollow}), names.lines = [...], names.place()
+ *   names.add({at, name, color, open, first}), names.lines = [...], names.place()
+ *
+ * On a crowded map, the names marked first always show.
  */
 function mapNames(map) {
   var names = {all: [], lines: []};
@@ -372,9 +461,9 @@ function mapNames(map) {
 
   names.add = function (item) {
     item.dot = L.circleMarker(item.at, {
-      radius: item.big ? 8 : 6, weight: 2.5, pane: 'markerPane',
-      renderer: names.dots, color: item.hollow ? item.color : '#fff',
-      fillColor: item.hollow ? '#fff' : item.color, fillOpacity: 1
+      // They match the dots on the elevation
+      radius: 5, weight: 3, color: item.color, fillColor: '#fff', fillOpacity: 1,
+      pane: 'markerPane', renderer: names.dots
     }).addTo(map);
     // The name, rather than the dot, is what the keyboard and mouse reach
     var label = document.createElement(item.open ? 'button' : 'span');
@@ -497,7 +586,7 @@ function mapNames(map) {
     // Its dot still opens it
     items.forEach(function (me) {
       var room = (me.box[2] - me.box[0]) * (me.box[3] - me.box[1]);
-      var hidden = !me.item.big && items.some(function (other) {
+      var hidden = !me.item.first && items.some(function (other) {
         if (other === me || other.hidden) return false;
         return overlap(me.box, other.box) > room * 0.08
           || overlap(me.box, [other.at.x - 5, other.at.y - 5,
@@ -505,7 +594,7 @@ function mapNames(map) {
       });
       // Nor should it seem to belong to another dot
       var off = away(me.box, me.at);
-      hidden = hidden || !me.item.big && items.some(function (other) {
+      hidden = hidden || !me.item.first && items.some(function (other) {
         return other !== me && off > 10 && away(me.box, other.at) < off;
       });
       me.hidden = hidden || overlap(me.box, [0, 0, size.x, size.y]) < room * 0.98;

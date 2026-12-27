@@ -2,35 +2,17 @@
  * race results and the schedule.
  */
 (function () {
-  var SVG = 'http://www.w3.org/2000/svg';
-
   /* ── The elevations ── */
 
   var HEIGHT = 92, STEP = 2;  // In pixels
   var boxes = Array.from(document.querySelectorAll('.races a'));
 
-  /* A course's elevation in feet, evenly spaced from start to finish. */
-  function feet(course) {
-    if (!course || !course.line || !course.low) return null;
-    var tops = course.line.split(' ').slice(1, -1).map(function (point) {
-      return Number(point.split(',')[1]);
-    });
-    var high = Math.min.apply(null, tops), low = Math.max.apply(null, tops);
-    return tops.map(function (top) {
-      return course.low + (low - top) / ((low - high) || 1) * (course.high - course.low);
-    });
-  }
-
-  function add(parent, name, set) {
-    var item = document.createElementNS(SVG, name);
-    Object.keys(set).forEach(function (key) { item.setAttribute(key, set[key]); });
-    return parent.appendChild(item);
-  }
-
   var plans = boxes.map(function (box) {
     var courses = box.dataset.courses.split(' ').map(function (race) {
       var course = COURSES[race.split('|')[0]];
-      return {day: race.split('|')[1], name: course && course.name, km: course && course.km || 1, feet: feet(course)};
+      var day = race.split('|')[1];
+      return {at: day && dayOf(day, {month: 'short', day: 'numeric'}),
+              name: course && course.name, km: course && course.km || 1, feet: feetOf(course)};
     }).filter(function (course) { return course.feet; });
     var stops = (box.dataset.stops || '').split(';').filter(Boolean).map(function (stop) {
       return {miles: Number(stop.split('|')[0]), name: stop.split('|')[1]};
@@ -48,103 +30,37 @@
     var width = plan.box.clientWidth;
     if (!width || width === plan.width) return;
     plan.width = width;
-    var end = 16, gap = Math.max(10, width / 55);  // Level ground, and between races
-    var room = width - 2 * end - gap * (plan.courses.length - 1);
-    var km = plan.courses.reduce(function (sum, one) { return sum + one.km; }, 0);
-    var at = end, dots = [];
-    var parts = plan.courses.map(function (one) {
-      var part = {from: at, to: at + room * one.km / km, feet: one.feet};
-      if (!plan.stops.length) {
-        dots.push({x: part.from, name: one.name,
-                   at: dayOf(one.day, {month: 'short', day: 'numeric'})});
-      }
-      at = part.to + gap;
-      return part;
-    });
-    if (plan.stops.length) {
-      var last = plan.stops[plan.stops.length - 1].miles;
-      dots = plan.stops.map(function (stop) {
-        return {x: end + room * stop.miles / last, name: stop.name, at: stop.miles + ' mi'};
-      });
-    }
-
-    function heightAt(x) {
-      var i = parts.findIndex(function (part) { return x <= part.to; });
-      if (i < 0) return parts[parts.length - 1].feet.slice(-1)[0];
-      var part = parts[i];
-      if (x >= part.from) {
-        var place = (x - part.from) / (part.to - part.from) * (part.feet.length - 1);
-        var n = Math.min(Math.floor(place), part.feet.length - 2);
-        return part.feet[n] + (part.feet[n + 1] - part.feet[n]) * (place - n);
-      }
-      if (!i) return part.feet[0];
-      // An easy slope from one race's finish to the next one's start
-      var before = parts[i - 1], ease = (x - before.to) / (part.from - before.to);
-      ease = (1 - Math.cos(Math.PI * ease)) / 2;
-      var from = before.feet[before.feet.length - 1];
-      return from + (part.feet[0] - from) * ease;
-    }
-
+    var end = 16, room = width - 2 * end;  // Level ground at each end
+    var joined = joinCourses(plan.courses, plan.stops, Math.max(10, width / 55) / room);
     var tops = [];
     for (var x = 0; x <= width + STEP; x += STEP) {
-      tops.push(HEIGHT - 12 - (heightAt(x) - low) / (high - low) * (HEIGHT - 24));
+      var feet = joined.feetAt(Math.max(0, (x - end) / room));
+      tops.push(HEIGHT - 12 - (feet - low) / (high - low) * (HEIGHT - 24));
     }
-    for (var round = 0; round < 3; round++) {  // Rounds off the corners
-      tops = tops.map(function (top, i) {
-        return ((tops[i - 1] || top) + top * 2 + (tops[i + 1] || top)) / 4;
-      });
-    }
+    tops = smooth(tops);
     var line = tops.map(function (top, i) { return i * STEP + ',' + top.toFixed(1); }).join(' ');
 
     if (plan.drawing) plan.drawing.remove();
-    var drawing = document.createElementNS(SVG, 'svg');
+    var drawing = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     drawing.setAttribute('viewBox', '0 0 ' + width + ' ' + HEIGHT);
     drawing.setAttribute('aria-hidden', 'true');
-    add(drawing, 'path', {class: 'ground', d: 'M0,' + (HEIGHT + 1) + ' ' + line + ' ' + width + ',' + (HEIGHT + 1) + 'z'});
-    add(drawing, 'polyline', {points: line});
-    dots.forEach(function (dot) {
+    addSvg(drawing, 'path', {class: 'ground', d: 'M0,' + (HEIGHT + 1) + ' ' + line + ' ' + width + ',' + (HEIGHT + 1) + 'z'});
+    addSvg(drawing, 'polyline', {points: line});
+    joined.dots.forEach(function (dot) {
+      dot.x = end + dot.along * room;
       dot.y = tops[Math.round(dot.x / STEP)];
-      dot.circle = add(drawing, 'circle', {
+      dot.circle = addSvg(drawing, 'circle', {
         cx: dot.x.toFixed(1), cy: dot.y.toFixed(1), r: width < 500 ? 4 : 5
       });
     });
     plan.drawing = drawing;
-    plan.dots = dots;
+    plan.dots = joined.dots;
     plan.box.prepend(drawing);
     plan.box.classList.add('drawn');
   }
 
-  /* What a dot is, while the mouse is near it or after a tap on it. */
-  var REACH = 20;
-  var tip = document.createElement('div'), shown = null;
-  tip.className = 'races-tip';
-  tip.hidden = true;
-  if (plans.length) plans[0].box.parentNode.append(tip);
-
-  function dotAt(plan, event) {
-    var frame = plan.box.getBoundingClientRect();
-    function away(dot) {
-      return Math.hypot(frame.left + dot.x - event.clientX, frame.top + dot.y - event.clientY);
-    }
-    var near = plan.dots.slice().sort(function (a, b) { return away(a) - away(b); })[0];
-    return near && away(near) <= REACH ? near : null;
-  }
-
-  function tell(plan, dot) {
-    if (dot === shown) return;
-    if (shown) shown.circle.classList.remove('on');
-    shown = dot;
-    tip.hidden = !dot;
-    if (!dot) return;
-    dot.circle.classList.add('on');
-    var name = document.createElement('b');
-    name.textContent = dot.name;
-    tip.replaceChildren(name, dot.at);
-    var left = dot.x - tip.offsetWidth / 2;
-    left = Math.max(0, Math.min(left, plan.box.clientWidth - tip.offsetWidth));
-    tip.style.left = plan.box.offsetLeft + left + 'px';
-    tip.style.top = plan.box.offsetTop + dot.y - tip.offsetHeight - 13 + 'px';
-  }
+  var tips = dotTips(document.querySelector('.races'));
+  var tell = tips.tell, dotAt = tips.dotAt;
 
   plans.forEach(function (plan) {
     var touched = false;
@@ -184,20 +100,9 @@
     });
   }
 
-  /* Whether a day on the schedule has a race: a rain date does only once
-     another race in its series has been cancelled. */
-  function isOn(day) {
-    return !day.cancelled && (!day.rain || CALENDAR.some(function (other) {
-      return other.race === day.race && other.cancelled;
-    }));
-  }
-
   function fill(id, races) {
     if (!races.length) return;
     var box = document.getElementById(id);
-    var years = races.map(function (race) { return race.date.slice(0, 4); });
-    years = years.filter(function (year, i) { return years.indexOf(year) === i; }).sort();
-    box.querySelector('h2').textContent += ', ' + years.join(' and ');
     var body = box.querySelector('tbody');
     races.forEach(function (race) {
       var row = body.insertRow();
@@ -218,7 +123,7 @@
     box.hidden = false;
   }
 
-  /* A year's races that have results, the latest first. */
+  /* A year's races that have results, the earliest first. */
   function raced(year) {
     return Promise.all(['spring', 'curnow', 'voyageur', 'fall'].map(function (id) {
       if (JULY[id]) {
@@ -248,19 +153,31 @@
       });
     })).then(function (all) {
       return [].concat.apply([], all).sort(function (a, b) {
-        return a.date < b.date ? 1 : -1;
+        return a.date < b.date ? -1 : 1;
       });
     });
   }
 
-  fill('schedule', CALENDAR.filter(function (day) {
+  /* The two tables read as one year's schedule: the races so far, and then the
+     ones to come. Once next year's schedule is out, this year's results go. */
+  var ahead = CALENDAR.filter(function (day) {
     return day.date >= TODAY && isOn(day);
-  }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }));
-  var year = Number(TODAY.slice(0, 4));
-  raced(String(year)).then(function (races) {
-    // Until a new year's first results, last year's show
-    return races.length ? races : raced(String(year - 1));
-  }).then(function (races) { fill('results', races); }).catch(function (error) {
+  }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  var year = (ahead.length ? ahead[0].date : TODAY).slice(0, 4);
+  raced(year).then(function (races) {
+    // In a new year with nothing scheduled or run yet, last year's show
+    return races.length || ahead.length ? races : raced(String(year - 1));
+  }).catch(function (error) {
     console.error('No race results', error);
+    return [];
+  }).then(function (races) {
+    document.getElementById('race-year').textContent = races.length ? races[0].date.slice(0, 4) : year;
+    fill('results', races);
+    fill('schedule', ahead.filter(function (day) {
+      // Results can be up the same day, and then the race is in only that table
+      return day.date.slice(0, 4) === year && !races.some(function (race) {
+        return race.race === day.race && race.date === day.date;
+      });
+    }));
   });
 })();

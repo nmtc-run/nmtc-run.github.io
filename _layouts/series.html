@@ -13,7 +13,12 @@ layout: default
   <div class="words" data-covers-map>
     <h1>{{ event.slug }}</h1>
     {% assign event_description = event.description | replace: "{races}", facts_count %}<p>{{ event_description }}</p>
-    <ul class="chips"><li>{{ facts_dates }}</li><li>{{ facts_count }} races</li><li>{{ facts_distance }}</li><li>Free</li></ul>
+    <dl class="facts">
+      <div><dt>Dates</dt><dd>{{ facts_dates }}</dd></div>
+      <div><dt>Races</dt><dd>{{ facts_count }}</dd></div>
+      <div><dt>Distance</dt><dd>{{ facts_distance }}</dd></div>
+      <div><dt>Cost</dt><dd>Free</dd></div>
+    </dl>
   </div>
 </section>
 {% include strip.html sections="schedule-and-race-results=Schedule;overall-standings=Results and standings;registration=Registration;details=Details;volunteer-opportunities=Volunteer;potluck--prizes=Potluck and prizes" %}
@@ -45,7 +50,7 @@ layout: default
         {% assign course_page = nil %}
         {% if course %}{% assign course_page = site.pages | where: "course", course.id | first %}{% endif %}
         {% capture results %}/results{{ page.url }}?course={{ course.name | url_encode }}{% endcapture %}
-      <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ event.color }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
+      <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ event.color }}" style="--color: {{ event.color }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
         <tr class="summary">
           <td class="when"><b>{% include day.html date=race.date %}</b><span class="badge">Next race</span></td>
           <td class="start">{% if race.cancelled %}<span class="off">Cancelled</span>{% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>

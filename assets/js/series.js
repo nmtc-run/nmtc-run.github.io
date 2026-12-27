@@ -49,11 +49,11 @@
       names.lines.push([at]);
       names.add({
         at: at, name: link.textContent.trim(), color: row.dataset.color,
-        big: row.classList.contains('is-next'),
+        first: row.classList.contains('is-next'),
         open: function () { window.location.href = link.href; }
       });
     });
-    map.showLines(names.lines);
+    map.showLines(names.lines, {many: true});
     // The two long courses go first, so that the others lie on top of them.
     // Curnow runs along half of Voyageur, so it's a wider line underneath
     var long = {curnow: 11, voyageur: 5};
@@ -87,7 +87,7 @@
         console.error('No route for ' + row.id, error);
       });
     })).then(function () {
-      map.showLines(names.lines);  // With the routes to see, too
+      map.showLines(names.lines, {many: true});  // With the routes to see, too
       names.place();
     });
   }

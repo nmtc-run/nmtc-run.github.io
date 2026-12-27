@@ -7,12 +7,13 @@
   var rows = Array.from(document.querySelectorAll('.stations .race'));
   var mapBox = document.getElementById('race-map');
   var chart = document.getElementById('race-elevation');
+  var ridge = document.querySelector('.ridge');
   var LINE = mapBox ? mapBox.dataset.color : '';  // The race's own color
   var map = null;
   var pins = [];       // One for each place, with every row that's there
   var names = null;
   var line = null;
-  var here = null;     // Follows the pointer on the chart
+  var here = null;     // Follows the pointer on the elevation
   var profile = [];    // [miles, feet, latitude, longitude], along the route
   var stations = rows.map(function (row) {
     return {
@@ -56,14 +57,21 @@
   function showOnMap(row) {
     var pin = pins.find(function (p) { return p.rows.includes(row); });
     if (!map || !pin) return;
-    map.setView(pin.at, 14);
-    all.hidden = false;
+    // In the middle of what the title and the elevation leave open
+    var hero = mapBox.parentNode, frame = mapBox.getBoundingClientRect();
+    var words = hero.querySelector('.words').getBoundingClientRect();
+    var floor = hero.querySelector('.floor');
+    var left = words.top < frame.bottom - 20 ? words.right - frame.left : 0;
+    var bottom = floor ? Math.min(floor.getBoundingClientRect().top - frame.top, frame.height) : frame.height;
+    var top = document.querySelector('.top').offsetHeight + 20;
+    var off = L.point(frame.width - (left + frame.width) / 2, frame.height - (top + bottom) / 2)
+      .subtract([frame.width / 2, frame.height / 2]);
+    map.setView(map.unproject(map.project(pin.at, 14).add(off), 14), 14, {animate: false});
   }
 
   function showAll() {
     if (!map) return;
     map.showLines(line || pins.map(function (pin) { return [pin.at]; }));
-    all.hidden = true;
     names.place();
   }
 
@@ -104,7 +112,7 @@
           : ', mile ' + pin.miles[0];
       }
       names.add({
-        at: pin.at, name: name, color: '#23292a', hollow: true,
+        at: pin.at, name: name, color: LINE,
         open: function () { choose(pin); }
       });
     });
@@ -118,21 +126,6 @@
   function addRoute(route) {
     drawRoute(map, route.lines, LINE, 4.5);
     line = names.lines = route.lines;
-  }
-
-  var all = null;
-  function addAllButton() {
-    var control = L.control({position: 'bottomright'});
-    control.onAdd = function () {
-      all = L.DomUtil.create('button', 'map-all');
-      all.type = 'button';
-      all.hidden = true;
-      all.textContent = 'Show the whole course';
-      L.DomEvent.disableClickPropagation(all);
-      all.addEventListener('click', showAll);
-      return all;
-    };
-    control.addTo(map);
   }
 
   /* ── The elevation chart ── */
@@ -178,6 +171,140 @@
       if (away < least) { least = away; best = point; }
     });
     return best;
+  }
+
+  /* The point on the route that's nearest to some miles. */
+  function pointAt(miles) {
+    return profile.reduce(function (best, next) {
+      return Math.abs(next[0] - miles) < Math.abs(best[0] - miles) ? next : best;
+    });
+  }
+
+  /* Marks a point of the route on the map. */
+  function showHere(point) {
+    if (!map) return;
+    if (!point) {
+      if (here) here.remove();
+      return;
+    }
+    if (!here) {
+      here = L.circleMarker([point[2], point[3]], {
+        radius: 8, color: '#fff', weight: 3, fillColor: LINE,
+        fillOpacity: 1, interactive: false
+      });
+    }
+    here.setLatLng([point[2], point[3]]).addTo(map);
+  }
+
+  /* ── The elevation along the bottom of the map ── */
+
+  var REACH = 14;       // From an aid station's dot, in pixels
+  var TAP_REACH = 22;
+  var tip = null, spots = [], lineAt = null, shown = null, over = null;
+
+  function drawHill() {
+    if (!map || !ridge || profile.length < 2) return;
+    var length = profile[profile.length - 1][0];
+    var feet = profile.map(function (point) { return point[1]; });
+    var low = Math.min.apply(null, feet), high = Math.max.apply(null, feet);
+    // An average for each few pixels, so that the line isn't jagged
+    var count = Math.min(300, Math.round(ridge.parentNode.clientWidth / 4));
+    var sums = [];
+    profile.forEach(function (point) {
+      var i = Math.round(point[0] / length * count);
+      sums[i] = sums[i] || [0, 0];
+      sums[i][0] += point[1];
+      sums[i][1] += 1;
+    });
+    var climb = [];
+    for (var i = 0; i <= count; i++) {
+      if (!sums[i]) continue;
+      climb.push([i / count,
+        0.08 + 0.82 * (sums[i][0] / sums[i][1] - low) / ((high - low) || 1)]);
+    }
+    tell(null);
+    lineAt = drawRidge(mapBox, ridge, climb, ridge.parentNode.clientWidth > 860 ? 40 : 20);
+    // Wider than the line, so that it's easy to point at
+    draw(ridge, 'polyline', {
+      'class': 'hit', points: ridge.querySelector('polyline').getAttribute('points')
+    });
+    spots = stations.map(function (station) {
+      var spot = spotOf(station);
+      if (!spot) return null;
+      var at = lineAt(spot[0] / length);
+      draw(ridge, 'circle', {'class': 'hit', cx: at.x, cy: at.y, r: REACH});
+      return {
+        x: at.x, y: at.y, station: station,
+        dot: draw(ridge, 'circle', {cx: at.x, cy: at.y, r: 5})
+      };
+    }).filter(Boolean);
+    over = draw(ridge, 'circle', {'class': 'here', r: 5, visibility: 'hidden'});
+  }
+
+  /* Says what's at a spot on the line, or, with nothing, hides what it said. */
+  function tell(spot) {
+    if (shown && shown.dot) shown.dot.classList.remove('on');
+    shown = spot;
+    if (tip) tip.hidden = !spot;
+    if (over) over.setAttribute('visibility', spot && !spot.dot ? 'visible' : 'hidden');
+    if (!spot) return showHere(null);
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'races-tip';
+      mapBox.parentNode.append(tip);
+    }
+    var name = document.createElement('b');
+    if (spot.dot) {
+      spot.dot.classList.add('on');
+      name.textContent = spot.station.name;
+      tip.replaceChildren(name, spot.station.miles + ' mi');
+    } else {
+      over.setAttribute('cx', spot.x);
+      over.setAttribute('cy', spot.y);
+      tip.textContent = Math.round(spot.point[1]).toLocaleString('en-US') + ' ft';
+    }
+    var drawing = ridge.getBoundingClientRect();
+    var frame = mapBox.parentNode.getBoundingClientRect();
+    var left = drawing.left - frame.left + spot.x - tip.offsetWidth / 2;
+    tip.style.left = Math.max(8, Math.min(left, frame.width - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = drawing.top - frame.top + spot.y - tip.offsetHeight - 13 + 'px';
+    showHere(spot.point || spotOf(spot.station));
+  }
+
+  function spotNear(event, reach) {
+    var drawing = ridge.getBoundingClientRect();
+    var x = event.clientX - drawing.left, y = event.clientY - drawing.top;
+    function away(spot) { return Math.hypot(spot.x - x, spot.y - y); }
+    var near = spots.slice().sort(function (a, b) { return away(a) - away(b); })[0];
+    return near && away(near) <= reach ? near : null;
+  }
+
+  if (ridge) {
+    ridge.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'touch') return;
+      var spot = spotNear(event, REACH);
+      if (!spot) {
+        var from = lineAt(0).x, to = lineAt(1).x;
+        var x = event.clientX - ridge.getBoundingClientRect().left;
+        var along = Math.max(0, Math.min(1, (x - from) / (to - from)));
+        spot = lineAt(along);
+        spot.point = pointAt(along * profile[profile.length - 1][0]);
+      }
+      tell(spot);
+    });
+    ridge.addEventListener('pointerleave', function (event) {
+      if (event.pointerType !== 'touch') tell(null);
+    });
+    // A finger can only ask about the aid stations. Choosing one goes there
+    ridge.addEventListener('pointerup', function (event) {
+      var touch = event.pointerType === 'touch';
+      var spot = spotNear(event, touch ? TAP_REACH : REACH);
+      if (touch) tell(spot);
+      if (spot && !event.button) showOnMap(spot.station.row);
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'touch' && !ridge.contains(event.target)) tell(null);
+    });
   }
 
   function shortName(name) {
@@ -301,9 +428,7 @@
       var at = (e.clientX - svg.getBoundingClientRect().left - left)
         / (width - left - right) * length;
       if (at < 0 || at > length) return leave();
-      var point = profile.reduce(function (best, next) {
-        return Math.abs(next[0] - at) < Math.abs(best[0] - at) ? next : best;
-      });
+      var point = pointAt(at);
       var px = x(point[0]);
       cross.setAttribute('x1', px);
       cross.setAttribute('x2', px);
@@ -314,20 +439,12 @@
       tip.style.left = Math.min(
         Math.max(px - tip.offsetWidth / 2, 0), width - tip.offsetWidth
       ) + 'px';
-      if (map) {
-        if (!here) {
-          here = L.circleMarker([point[2], point[3]], {
-            radius: 8, color: '#fff', weight: 3, fillColor: LINE,
-            fillOpacity: 1, interactive: false
-          });
-        }
-        here.setLatLng([point[2], point[3]]).addTo(map);
-      }
+      showHere(point);
     }
     function leave() {
       cross.setAttribute('visibility', 'hidden');
       tip.hidden = true;
-      if (here) here.remove();
+      showHere(null);
     }
     svg.addEventListener('pointermove', follow);
     svg.addEventListener('pointerleave', leave);
@@ -340,7 +457,6 @@
     map = routeMap(mapBox);
     map.setView([46.72, -92.3], 11);
     names = mapNames(map);
-    addAllButton();
     addPins();
     showAll();
   }
@@ -351,6 +467,8 @@
     var route = readRoute(text);
     measure(route);
     drawChart();
+    drawHill();
+    if (map) map.on('resize', drawHill);
     if (map) {
       addRoute(route);
       showAll();

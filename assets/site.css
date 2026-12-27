@@ -14,22 +14,20 @@
 
 :root {
   color-scheme: light;
-  --ink: #23292a;
-  --muted: #5c6463;
+  --ink: #1f2425;
+  --muted: #5b6261;
   --land: #f3f3ef;       /* route-map.js draws the topo view in these three */
-  --line: #d5d6cd;
-  --lake: #c5dae1;
-  --lake-text: #38606f;
+  --line: #d6d7ce;
+  --lake: #c9dce2;
+  --lake-text: #3a5f6d;
   --town: #5d6462;
-  --tab: #dbe8ec;
-  --tab-over: #c9dce3;
-  --next: #dfeadd;
-  --next-text: #1d3522;
+  --tab: #e7e8e2;
+  --tab-over: #d9dbd3;
   --rule: #dcded8;
   --edge-line: #868d8b;  /* Around boxes that can be typed in or pressed */
   --wash: #f7f7f4;
   --foot: #eeefea;
-  --red: #b3261e;
+  --red: #c4122f;
   --head: Rubik, "Arial Black", sans-serif;
   --sans: "Libre Franklin", Helvetica, Arial, sans-serif;
   --edge: max(40px, calc((100vw - 1360px) / 2));  /* Beside a page */
@@ -45,7 +43,7 @@ body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 var(--sans
 img { max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid #1d5b9e; outline-offset: 2px; border-radius: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
 h1, h2 { margin: 0; font-family: var(--head); font-weight: 800; line-height: 1.08; letter-spacing: 0; text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: clamp(34px, 4vw, 54px); }
 h2 { margin: 48px 0 12px; font-size: 27px; }
@@ -63,7 +61,7 @@ li { margin-bottom: 7px; }
 /* ── The bar at the top, and the tabs along the bottom of a phone ── */
 
 .frame { position: relative; }
-.top { position: absolute; z-index: 20; top: 20px; right: calc(var(--edge) - 16px); left: calc(var(--edge) - 16px); display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 10px 8px 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #23292a14; }
+.top { position: absolute; z-index: 20; top: 20px; right: calc(var(--edge) - 16px); left: calc(var(--edge) - 16px); display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 10px 8px 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #1f242514; }
 .mark { flex: none; border-radius: 3px; }
 .mark img { display: block; width: 150px; }
 .main ul { margin: 0; padding: 0; list-style: none; }
@@ -76,7 +74,7 @@ li { margin-bottom: 7px; }
 .tab.on::after, .strip a[aria-current]::after, .main li li a[aria-current]::after { position: absolute; right: 12px; bottom: 0; left: 12px; height: 4px; background: var(--ink); content: ""; }
 .main .tab:hover { background: var(--land); }
 /* The list under a tab. Its padding leaves no gap for the mouse to fall in */
-.main li > ul { position: absolute; top: 100%; left: 0; visibility: hidden; min-width: 250px; padding: 9px 8px 8px; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 14px 28px #23292a26; opacity: 0; transition: opacity .1s; }
+.main li > ul { position: absolute; top: 100%; left: 0; visibility: hidden; min-width: 250px; padding: 9px 8px 8px; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 14px 28px #1f242526; opacity: 0; transition: opacity .1s; }
 .main li:hover > ul, .main li:focus-within > ul { visibility: visible; opacity: 1; }
 .main.closed li > ul { visibility: hidden; }
 .main li li a { display: flex; justify-content: space-between; gap: 24px; padding: 9px 12px; border-radius: 6px; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap; }
@@ -92,7 +90,7 @@ li { margin-bottom: 7px; }
 .find-box > svg { position: absolute; top: 14px; left: 14px; pointer-events: none; }
 .find .find-box input { width: 290px; height: 46px; padding: 0 12px 0 42px; border: 1px solid var(--edge-line); border-radius: 6px; font: 500 17px var(--sans); }
 .find ::placeholder { color: var(--muted); opacity: 1; }
-#find-list, .find-none { position: absolute; top: calc(100% + 9px); right: 0; width: max(100%, 340px); margin: 0; padding: 8px; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 14px 28px #23292a26; list-style: none; }
+#find-list, .find-none { position: absolute; top: calc(100% + 9px); right: 0; width: max(100%, 340px); margin: 0; padding: 8px; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 14px 28px #1f242526; list-style: none; }
 .find-none { padding: 14px 18px; white-space: pre-line; }
 #find-list li { margin: 0; }
 #find-list a { display: flex; justify-content: space-between; gap: 20px; padding: 9px 12px; border-radius: 6px; font-weight: 600; line-height: 1.3; text-decoration: none; }
@@ -106,22 +104,40 @@ li { margin-bottom: 7px; }
 .hero h1 { font-size: clamp(28px, 3vw, 40px); }  /* "Waabizheshikana" just fits */
 .hero > .map { position: absolute; inset: 0; }
 .words { position: relative; z-index: 2; width: min(480px, 44vw); margin: 104px 0 34px calc(var(--edge) - 16px); padding: 14px 16px; border-radius: 10px; }
-.hero.busy .words { background: #fff; }
+.words { background-color: #fff0; transition: background-color .5s; }
+.hero.busy .words, .hero.zoomed .words { background-color: #fff; }
 .words p { margin: 14px 0 0; font-size: 18px; }
 .words h1 { text-wrap: wrap; }
 .floor { position: relative; z-index: 2; margin-top: auto; }
 /* The map can be used in the gaps */
-.floor, .seasons { pointer-events: none; }
-.floor > :not(.seasons), .seasons > * { pointer-events: auto; }
+.floor { pointer-events: none; }
+.floor > * { pointer-events: auto; }
 .hero.home { min-height: min(850px, max(680px, 100vh)); }
-.home .words { width: min(620px, 50vw); }
-.home h1 { font-size: clamp(32px, 3.5vw, 48px); }
-/* The map's buttons are in the corner, beside the cards */
-.home .floor { padding: 0 max(var(--edge) - 16px, 54px) 20px calc(var(--edge) - 16px); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-.chips li { margin: 0; padding: 7px 13px; border-radius: 6px; background: #fff; font-weight: 600; line-height: 1.35; }
-.chips li:first-child { background: var(--ink); color: #fff; }
-.busy .chips li:not(:first-child) { background: var(--land); }
+/* No wider than its headline, so that the routes can use the rest */
+.home .words { align-self: flex-start; width: calc(var(--headline) + 32px); }
+.home h1 { max-width: 11.5em; font-size: clamp(32px, 3.5vw, 48px); }
+.home .seg { display: flex; width: var(--headline, 100%); margin-top: 18px; }
+.home .seg[hidden] { display: none; }
+.home .seg > * { position: relative; flex: 1 1 auto; flex-direction: column; justify-content: center; min-height: 58px; padding: 0 3px; font: 600 18px/1.2 var(--sans); text-transform: uppercase; }
+.home .seg > * + *::before { position: absolute; top: 12px; bottom: 12px; left: 0; width: 1px; background: var(--line); content: ""; }
+.home .seg > .on::before, .home .seg > .on + *::before { display: none; }
+.home .seg small { color: var(--muted); font: 500 14px/1.3 var(--sans); text-transform: none; }
+.home .seg .on small { color: inherit; }
+/* The next race, under the buttons */
+.next-race { width: var(--headline, 100%); margin-top: 10px; padding: 12px 16px 14px; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; line-height: 1.35; }
+.next-race[hidden] { display: none; }
+.next-race p { display: flex; justify-content: space-between; gap: 14px; margin: 0; font-size: 16px; }
+.next-race p b { font: 800 15px/1.45 var(--head); text-transform: uppercase; }
+.next-race .which { display: block; margin-top: 6px; text-decoration: none; }
+.next-race strong { display: block; font: 800 24px/1.15 var(--head); text-transform: uppercase; }
+.next-race a.which:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.next-race span { display: block; margin-top: 3px; }
+.race-list { display: none; }
+/* A race's facts: plain words, so that only buttons look like buttons */
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 18px; margin: 18px 0 0; line-height: 1.4; }
+.facts div { display: contents; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; }
 .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 600; }
 .key li { margin: 0; }
 /* Every course: short enough that the table shows under the map */
@@ -132,12 +148,25 @@ li { margin-bottom: 7px; }
 .ridge path { fill: var(--wash); fill: color-mix(in srgb, var(--color) 20%, #fff); }
 .ridge polyline { fill: none; stroke: var(--color); stroke-width: 5; stroke-linejoin: round; }
 .ridge .edge { stroke: #fff; stroke-width: 11; }
+.ridge circle { fill: #fff; stroke: var(--color); stroke-width: 3; }
+.ridge circle.on, .ridge .here { fill: var(--color); }
+.ridge .here { stroke: #fff; }
+.ridge .hit { fill: none; stroke: none; }
+.ridge polyline.hit { stroke-width: 30; pointer-events: stroke; }
+.ridge circle.hit { pointer-events: all; cursor: pointer; }
+.home .ridge { cursor: pointer; }
+/* A race's part of the elevation, while it's pointed at */
+.ridge.live .part { fill: none; pointer-events: none; }
+.ridge.live .part.on { fill: color-mix(in srgb, var(--color) 42%, #fff); }
 /* It lies on the map, but under the map's buttons */
 .with-ridge { isolation: isolate; }
 .with-ridge > .map { z-index: auto; }
 .with-ridge .floor { z-index: 500; pointer-events: none; }
 .with-ridge .floor > .ridge { pointer-events: none; }
+/* All of its box can be pointed at, above the line, too */
+.with-ridge .floor > .ridge.live { pointer-events: auto; }
 .with-ridge .words { z-index: 1100; }
+.with-ridge > .races-tip { z-index: 1200; }
 
 .band { background: var(--land) url(/assets/topo/band.svg) right center / cover no-repeat; }
 .band > div { padding: 124px var(--edge) 34px; }
@@ -174,6 +203,7 @@ li { margin-bottom: 7px; }
 .button.plain:hover, .button.light:hover { background: var(--land); }
 .button:disabled { opacity: .5; cursor: default; }
 .button img { width: 1em; height: 1em; filter: invert(1); }
+.button svg { width: 1em; height: 1em; fill: currentColor; }
 .button .arrow-blank { width: .72em; height: .72em; }
 .buttons, .container { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
 .words .buttons, .band .buttons { margin-bottom: 0; }
@@ -184,39 +214,15 @@ li { margin-bottom: 7px; }
 .seg > * { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 15px; border: 0; background: #fff; color: var(--ink); font: 600 17px/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
 .seg > :hover { background: var(--land); }
 .seg > .on { background: var(--ink); color: #fff; }
-.seasons .seg > .on { background: var(--color, var(--ink)); }
+/* Darker than the race's color, so that its white words are easy to read */
+.home .seg > .on { background: color-mix(in srgb, var(--color) 82%, #000); }
 .seg > [aria-disabled] { color: #6b7371; background: var(--wash); cursor: default; }
 .seg > :focus-visible { outline-offset: -3px; }
+.seg > .on:focus-visible { outline-color: #fff; }
 
 /* ── The home page ── */
 
-.seasons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
-.tray { display: flex; max-width: 840px; overflow-x: auto; border-radius: 10px; background: #fff; scrollbar-width: thin; }
-.tray:has(.card:nth-child(3)) { max-width: none; }
-.card { position: relative; flex: 1 0 142px; padding: 13px 15px 14px; line-height: 1.35; text-decoration: none; }
-.card b { display: block; margin: 2px 0 1px; font-size: 20px; line-height: 1.2; }
-/* All nine of the fall's races fit */
-@media (min-width: 861px) {
-  .card + .card::before { position: absolute; top: 14px; bottom: 14px; left: 0; width: 1px; background: var(--rule); content: ""; }
-  .card.next::before, .card.next + .card::before { display: none; }
-  .tray:has(.card:nth-child(8)) .card { flex-basis: 103px; padding: 13px 9px 14px; }
-  .tray:has(.card:nth-child(8)) b { font-size: 17px; }
-  .tray:has(.card:nth-child(8)) span { font-size: 15px; }
-  .card .when { white-space: nowrap; }
-}
-@media (min-width: 861px) and (max-width: 1100px) {
-  .card { padding: 13px 11px 14px; }
-  .card b { font-size: 18px; }
-  .tray:has(.card:nth-child(8)) .card { flex-basis: 98px; padding: 13px 7px 14px; }
-  .tray:has(.card:nth-child(8)) b { font-size: 16px; }
-}
-.card:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.card:focus-visible { outline-offset: -3px; border-radius: 10px; }
-.card span { font-size: 16px; }
-.card i { font-style: normal; font-weight: 700; }
-.card .time { display: none; }
-.card.next { background: var(--next); color: var(--next-text); }
-.card.past { color: var(--muted); }
+@media (max-width: 1100px) { .home .seg > * { font-size: 16px; } }
 
 .podiums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 30px; }
 /* A headline with its race or season beside it */
@@ -291,7 +297,7 @@ li { margin-bottom: 7px; }
 .layers .layers-open[aria-expanded="true"] { background: var(--tab); }
 .layers svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 /* It opens to the side, clear of the zoom buttons */
-.layers-list { position: absolute; top: 0; right: calc(100% + 8px); padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #23292a40; }
+.layers-list { position: absolute; top: 0; right: calc(100% + 8px); padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #1f242540; }
 .leaflet-bottom .layers-list { top: auto; bottom: 0; }
 .layers .layers-list button { display: block; width: 100%; padding: 9px 12px; border-radius: 6px; text-align: left; white-space: nowrap; }
 .layers .layers-list button[aria-pressed="true"] { background: var(--tab); font-weight: 700; }
@@ -300,7 +306,10 @@ li { margin-bottom: 7px; }
 .map .leaflet-bar a { width: 32px; height: 32px; color: var(--ink); font: 600 22px/30px var(--sans); }
 .map .leaflet-bar a:first-child { border-radius: 6px 6px 0 0; }
 .map .leaflet-bar a:last-child { border-radius: 0 0 6px 6px; }
-.map-all { min-height: 42px; padding: 0 14px; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; color: var(--ink); font: 600 16px var(--sans); cursor: pointer; }
+.map-all { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; color: var(--ink); cursor: pointer; }
+.map-all[hidden] { display: none; }
+.map-all:hover { background: var(--land); }
+.map-all svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .map-name, .town { width: 0 !important; height: 0 !important; }
 .map-name > *, .town span { position: absolute; padding: 0; border: 0; background: none; color: var(--ink); font: 700 17px/1.2 var(--sans); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0 2px 2px #fff, 0 -2px 2px #fff; }
 .map-name button { cursor: pointer; pointer-events: auto; }
@@ -317,14 +326,14 @@ li { margin-bottom: 7px; }
 .schedule .summary > * { padding: 9px 14px 9px 0; line-height: 1.35; text-align: left; vertical-align: middle; }
 .schedule .summary > :last-child, .schedule thead th:last-child { padding-right: 0; }
 .schedule .summary:hover, .race.active { background: var(--wash); }
-.schedule.series tbody.race.active { background: var(--next); }
+.schedule.series tbody.race.active { background: color-mix(in srgb, var(--color) 17%, #fff); }
 .schedule .open { padding: 0; border: 0; background: none; color: inherit; font: 700 19px/1.3 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
 .schedule a.open:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .schedule span.open { cursor: default; }
 .schedule .when, .schedule .start, .schedule .dist, .schedule .last, .schedule .go { white-space: nowrap; }
 .schedule .off { color: var(--red); font-weight: 600; }
 .schedule small { display: none; color: var(--muted); font-size: 15px; font-weight: 400; }
-.badge { display: none; margin-left: 10px; padding: 3px 9px; border-radius: 5px; background: var(--next); color: var(--next-text); font-size: 15px; font-weight: 700; }
+.badge { display: none; margin-left: 10px; padding: 3px 9px; border-radius: 5px; background: color-mix(in srgb, var(--color) 17%, #fff); font-size: 15px; font-weight: 700; }
 .race.is-next .badge { display: inline-block; }
 .schedule .note td { padding: 0 0 10px; color: var(--muted); }
 .schedule .note p { margin: 0; }
@@ -417,7 +426,7 @@ li { margin-bottom: 7px; }
 
 label, .field > span { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 600; }
 input[type=text], input[type=email], input[type=search], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; color: var(--ink); font: 17px/1.4 var(--sans); }
-select { appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2323292a' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+select { appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f2425' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
 textarea { min-height: 180px; }
 #contactForm { max-width: 520px; margin-top: 26px; }
 #contactForm > input:not([type=submit]), #contactForm > select, #contactForm > textarea { margin-bottom: 18px; }
@@ -489,7 +498,6 @@ textarea { min-height: 180px; }
   :root { --edge: 20px; }
   html { scroll-padding-top: 70px; }
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-  .long { display: none; }
   .short { display: inline; }
 
   .top { top: 12px; right: 12px; left: 12px; min-height: 54px; padding: 5px 6px 5px 13px; }
@@ -503,7 +511,7 @@ textarea { min-height: 180px; }
 
   .find-open { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
   .find-open svg { width: 22px; height: 22px; }
-  .find-box { position: absolute; top: calc(100% + 6px); right: 0; left: 0; display: none; padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 14px 28px #23292a33; }
+  .find-box { position: absolute; top: calc(100% + 6px); right: 0; left: 0; display: none; padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 14px 28px #1f242533; }
   .find.open .find-box { display: block; }
   .find-box > svg { top: 22px; left: 22px; }
   .find .find-box input { width: 100%; }
@@ -517,11 +525,10 @@ textarea { min-height: 180px; }
   .hero, .hero.tall, .hero.home { display: block; min-height: 0; }
   .hero > .map { position: relative; height: min(430px, 58vh); }
   .words, .home .words { width: auto; margin: 0; padding: 20px var(--edge) 22px; border-radius: 0; background: #fff !important; }
-  .chips li:not(:first-child) { background: var(--land); }
   .hero.every-course { min-height: 0; }
   .every-course .key { padding: 0; }
   .leaflet-control-zoom { display: none; }  /* Two fingers do it */
-  .layers .layers-open { width: 44px; height: 44px; }
+  .layers .layers-open, .map-all { width: 44px; height: 44px; }
   .with-ridge .floor { padding-top: 6px; background: #fff; }
   .ridge { height: 64px; }
   .map-name > * { font-size: 16px; }
@@ -531,27 +538,27 @@ textarea { min-height: 180px; }
   .band > div { padding: 88px var(--edge) 20px; }
   .page { padding-top: 26px; }
 
-  /* The home page: the map, its races as a list, and then the headline */
-  .hero.home { display: flex; }
-  .home > .map { height: min(430px, 50vh); }
-  .home .leaflet-bottom { bottom: 16px; }  /* The list of races overlaps the map a little */
-  .home .floor { z-index: 3; order: 1; margin-top: -16px; padding: 14px var(--edge) 0; border-radius: 16px 16px 0 0; background: #fff; }
-  .home .words { order: 2; padding-top: 26px; padding-bottom: 0; }
-  .seasons .seg { display: flex; width: 100%; }
-  .seasons .seg > * { flex: 1; justify-content: center; }
-  .seasons .button { order: 2; }
-  .floor { display: flex; flex-direction: column; }
-  .seasons { display: contents; }
-  .seasons .seg { margin-bottom: 10px; }
-  .seasons .button { justify-content: center; margin-top: 14px; }
-  .tray { display: block; order: 1; max-width: none; border-radius: 0; }
-  .card { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
-  .card b { margin: 0; font-size: 18px; }
-  .card.next { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 6px; padding: 12px 15px; border: 0; border-radius: 8px; }
+  /* The home page: the map, its elevation, and then the headline */
+  .hero.home { display: flex; background: #fff; }
+  .home > .map { height: min(480px, 56vh); }
+  /* The buttons float on the map, under the bar. The list goes under the map,
+     with the headline and the next race after it */
+  .home .words { display: contents; }
+  .home .seg { position: absolute; z-index: 1100; top: 76px; right: 12px; left: 12px; width: auto; margin: 0; }
+  .home .seg > * { min-height: 52px; font-size: 17px; }
+  .home .floor { order: 1; }
+  .race-list { order: 2; display: block; padding: 14px var(--edge) 0; }
+  .home h1 { order: 3; max-width: none; padding: 26px var(--edge) 0; }
+  .next-race { order: 4; width: auto; margin: 16px var(--edge) 0; }
+  .card { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.35; text-decoration: none; }
+  .card b { font-size: 18px; line-height: 1.2; }
+  .card span { font-size: 16px; }
+  .card i { font-style: normal; font-weight: 700; }
+  .card.past { color: var(--muted); }
+  .card.next { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 6px; padding: 12px 15px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--color) 17%, #fff); }
   .card.next b { grid-row: 1; margin-bottom: 3px; font: 800 18px/1.15 var(--head); text-transform: uppercase; }
   .card.next .when { grid-row: 2; }
   .card.next .dist { grid-row: 1 / 3; grid-column: 2; }
-  .card .time { display: inline; }
   .news, .about-club, .two, .races a, .podiums, .pages, .text.with-photo, .fastest, .leaders { grid-template-columns: minmax(0, 1fr); }
   /* Only the winners, each on a line */
   .podium { display: flex; border-top: 1px solid var(--rule); }
@@ -646,6 +653,8 @@ textarea { min-height: 180px; }
   .top .mark img { width: 112px; }
   .schedule .when, .schedule .start { white-space: normal; }
   .seg > * { padding: 0 8px; font-size: 15px; }
+  .home .seg > * { font-size: 15px; }
+  .home .seg small { font-size: 13px; }
   .card { grid-template-columns: 86px minmax(0, 1fr) auto; gap: 0 6px; }
   .card b { font-size: 15px; overflow-wrap: anywhere; }
   .card span { font-size: 15px; }

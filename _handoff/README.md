@@ -4,7 +4,7 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 
 ## Where things stand
 
-- There are two designs. The first, with a gray sidebar, is on the branch `redesign`. The owner then asked for a fresh start, and chose this one: a map at the top of every race page, a bar of three menus, and the "Birch" colors. It's on `redesign-map`, which started from `redesign`.
+- There are two designs. The first, with a gray sidebar, is on the branch `redesign`. The owner then asked for a fresh start, and chose this one: a map at the top of every race page, a bar of three menus, and the "Birch" land and water. It's on `redesign-map`, which started from `redesign`.
 - The live site is built from `main` only, so nothing on either branch is live.
 - All pages are built: home, Spring, Fall, Curnow, Voyageur, 17 course pages and their list, results, standings, every text page, and a new menu page for phones, `/crew`.
 
@@ -22,7 +22,8 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 
 - Flat color, no gradients, no runner silhouettes, no western themes, and no state outlines. Rubik for the headings, always in capitals, and Libre Franklin for the rest. (Bowlby One was too cute, and National Park had rounded ends.)
 - Birch: pale land and pale water, so that the routes, the dark headings, and the next race stand out. The colors are at the top of `site.css`.
-- Each season has one color, for its cards and its routes: green for Spring, blue for Curnow, red for Voyageur, and amber for Fall. Courses without a race are gray.
+- Each race has one color, for its cards and its routes, set in `_data/event-data.yml`: turquoise for Spring, orange for Curnow, wine for Voyageur, and aster purple for Fall. The first three come from a woodcut of a sunset over the lake. July's two races are warm, and the two series are cool. Courses without a race are gray.
+- Black is for the most important buttons, and other buttons are gray or white. A race's facts are plain words in two columns (`.facts`), so that only buttons look like buttons. The next race is a pale tint of its race's color.
 - Every map opens on the topo view, which this site draws itself. A Layers button opens a menu of Topo view, Satellite view, and Street view, and the photos and streets load only when chosen. The home page has only the topo view, to keep it simple.
 - Drawn race icons were tried and rejected. Don't bring them up again unless the owner does.
 - Series pages have a table where each row ends with two buttons: Google Maps and Details. Details opens the course page. Every course has a page, even with no race scheduled.
@@ -31,9 +32,14 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 - The page you're on has a thick line under its name in the menus, not a background color. The home page has none selected. Race opens `/race`.
 - On `/race`, the top of each race's box is its elevation, drawn by `races.js` from `cover` or `ridge` in `_data/shapes`, all to one scale. Racertron's own shape files leave out Curnow's and Voyageur's elevation, so if either route changes, its box gets a plain line until that's added.
 - On a course's page, `course.js` draws its elevation over the bottom of the map in the race's color. The race ends to the left of the map's buttons, so the buttons keep the same spot on every course, and the line runs level from there. If it would cross the map's credit, all of it moves up.
+- Curnow's and Voyageur's pages do the same, but `race.js` takes the elevation from the race's `.gpx` file and adds a dot for each aid station. Point at a dot, or tap it on a phone, for the station's name. Clicking or tapping it zooms the map to the station. Point anywhere else on the line for its elevation. `drawRidge()` in `route-map.js` does the drawing for both.
+- The year in `/race`'s title is the year of the races in its tables. The website adds it, so it isn't in `pages/race.md`.
 - `_data/july-dates.yml` has the days Curnow and Voyageur were run, for the table of race results. Their results have only years, so add each year's date once it's over.
+- The two tables on `/race` read as one year's schedule, earliest race first: the races with results, and then the ones to come. Once the next year's schedule is out, the results table is hidden.
 - Results are one page: year, then race, then gender. `/results` opens on the latest race.
-- On a phone, the menus are three tabs at the bottom, and the home page goes map, races, and then headline.
+- Every dot on a map is the same size, and matches the elevation's dots. Once a map with routes is zoomed, a button with a route on it shows all of them again, and the title gets a white card, which stays. `routeMap()` in `route-map.js` does both.
+- The home page's map shows Spring, Curnow, Voyageur, or Fall, one at a time, and opens on whichever has the next race. The four buttons are under the headline, and `home.js` makes them as wide as it. Along the bottom is the elevation of the races shown, with a dot for each race or aid station, as on `/race`. Both pages draw it with `elevation.js`. Point anywhere on a series race's part, or just above it, for its name and date, which stay at its first dot, or at an aid station's dot for its name. The map marks the same spot. A click opens the race's page. The box under the buttons is the next of the races shown. Once they're over, it says "Spring 2028" and "Schedule to come", or the like. On a phone, the next race's dot has its tooltip open.
+- On a phone, the menus are three tabs at the bottom, and the home page goes map, elevation, list of races, headline, and then next race. The four buttons float on the map, under the bar. The owner is still deciding whether to keep the list.
 - It all goes live at once.
 
 ## Run the preview
@@ -87,7 +93,7 @@ An `exclude:` list in `_config.yml` replaces the defaults and publishes `node_mo
 
 ## Known and already told to the owner
 
-- Billings Drive's route measures 4.06 km, but the course is listed as 7.
+- Billings Drive's route measures 4.06 km, but the course is listed as 5.
 - Series results go back only to 2025.
 - Satellite photos get blurry up close, and their colors differ between strips.
 

@@ -20,7 +20,7 @@ layout: default
   <div class="floor" data-map-floor data-covers-map>
     <ul class="key">
       {% for event in site.data.event-data %}<li><i style="background: {{ event.color }}"></i>{{ event.slug }}</li>{% endfor %}
-      <li><i style="background: #5c6463"></i>Not scheduled</li>
+      <li><i style="background: #747b79"></i>Not scheduled</li>
     </ul>
   </div>
 </section>
@@ -48,7 +48,7 @@ layout: default
           {% assign link = course_page.url %}
           {% assign gps = course.start_gps %}
           {% capture distance %}{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}{% endcapture %}
-          {% assign color = "#5c6463" %}
+          {% assign color = "#747b79" %}
           {% assign season = "Not scheduled" %}
           {% for event in site.data.event-data %}
             {% unless event.series %}{% continue %}{% endunless %}

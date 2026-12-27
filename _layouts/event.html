@@ -6,23 +6,23 @@ layout: default
 {% assign race_route = site.static_files | where: "path", race_route | first %}
 
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-<section class="hero tall" style="--color: {{ race_event.color }}">
+<section class="hero tall with-ridge" style="--color: {{ race_event.color }}">
   <div class="map" id="race-map" role="region" aria-label="Map of the course and its aid stations" data-color="{{ race_event.color }}" data-route="{{ race_route.path }}?v={{ race_route.modified_time | date: '%s' }}"></div>
   <div class="words" data-covers-map>
     <h1>{{ race_event.name }}</h1>
     {% if race_page.summary %}<p>{{ race_page.summary }}</p>{% endif %}
-    <ul class="chips">
-      <li>{{ race_page.date | date: "%B %-d, %Y" }}</li>
-      <li>{{ race_page.distance }}</li>
-      {% if race_page.ascent %}<li>{{ race_page.ascent }} up{% if race_page.descent %}, {{ race_page.descent }} down{% endif %}</li>{% endif %}
+    <dl class="facts">
+      <div><dt>Date</dt><dd>{{ race_page.date | date: "%B %-d, %Y" }}</dd></div>
+      <div><dt>Distance</dt><dd>{{ race_page.distance }}</dd></div>
+      {% if race_page.ascent %}<div><dt>Elevation</dt><dd>{{ race_page.ascent }} up{% if race_page.descent %}, {{ race_page.descent }} down{% endif %}</dd></div>{% endif %}
       {% if race_page.finish %}
-      <li>Start: {{ race_page.start }}</li>
-      <li>Finish: {{ race_page.finish }}</li>
+      <div><dt>Start</dt><dd>{{ race_page.start }}</dd></div>
+      <div><dt>Finish</dt><dd>{{ race_page.finish }}</dd></div>
       {% else %}
-      <li>Start and finish: {{ race_page.start }}</li>
-      {% if race_page.turnaround %}<li>Turnaround: {{ race_page.turnaround }}</li>{% endif %}
+      <div><dt>Start and finish</dt><dd>{{ race_page.start }}</dd></div>
+      {% if race_page.turnaround %}<div><dt>Turnaround</dt><dd>{{ race_page.turnaround }}</dd></div>{% endif %}
       {% endif %}
-    </ul>
+    </dl>
     <div class="buttons">
       {% if race_page.register_url %}
       <a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>Register on Ultrasignup</a>
@@ -32,6 +32,11 @@ layout: default
       <a class="button light" href="/results/{{ page.race }}">Results</a>
     </div>
   </div>
+  {% if race_route %}
+  <div class="floor" data-map-floor data-covers-map>
+    <svg class="ridge live" role="img" aria-label="Elevation along the course, with its aid stations"></svg>
+  </div>
+  {% endif %}
 </section>
 {% include strip.html sections="elevation-profile=Elevation;aid-stations=Aid stations;getting-to-the-start=Getting to the start;runner-support-during-the-race=Runner support;schedule=Schedule;race-rules=Rules;registration=Registration;results=Results;volunteer=Volunteer" %}
 
