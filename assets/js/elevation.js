@@ -273,6 +273,8 @@ function mapRidge(hero, map, names) {
     if (window.matchMedia('(max-width: 860px)').matches) draw();
   });
 
+  map.on('credit', function () { if (season) draw(); });
+
   document.fonts.ready.then(function () {  // The tooltip's width can change
     if (!season) return;
     choose(null);

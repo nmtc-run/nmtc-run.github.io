@@ -21,6 +21,6 @@
 </div>
 {%- endfor %}
 <div class="foot-end">
-  <p>Northern Minnesota Track Club</p>
+  <p>Northern Minnesota Track Club{% unless include.menu %}<small>Map elevations: <a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener">USGS</a></small>{% endunless %}</p>
   {% include facebook-buttons.html %}
 </div>

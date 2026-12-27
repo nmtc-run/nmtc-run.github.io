@@ -63,7 +63,7 @@
     map.setView(at, 14);
     if (ridge) {
       drawRidge(mapBox, ridge, climb);
-      map.on('resize', function () { drawRidge(mapBox, ridge, climb); });
+      map.on('resize credit', function () { drawRidge(mapBox, ridge, climb); });
     }
     map.topo.load(COURSE.id, 12);
     var names = mapNames(map);

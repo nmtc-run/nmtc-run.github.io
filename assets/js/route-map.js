@@ -157,10 +157,8 @@ function routeMap(box) {
     minZoom: 9, zoomControl: false, fadeAnimation: false
   });
   map.createPane('names').style.zIndex = 620;  // Above the routes and dots
-  var topo = map.topo = new TopoLayer({
-    maxZoom: 19, attribution: 'Elevation: <a href="https://www.usgs.gov/'
-      + '3d-elevation-program" target="_blank" rel="noopener">USGS</a>'
-  });
+  // Its credit, to the USGS, is at the foot of every page: see menu-links.html
+  var topo = map.topo = new TopoLayer({maxZoom: 19});
   var satellite = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/'
     + 'services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, maxNativeZoom: 16,  // Closer in, it enlarges the photos
@@ -205,6 +203,7 @@ function routeMap(box) {
     box.classList.toggle('photos', chosen.layer === satellite);
     // The title is easy to read on the topo view, but needs a card on others
     if (hero) hero.classList.toggle('busy', chosen.layer !== topo);
+    map.fire('credit');  // It can come or go, and the elevation makes room for it
   }
   /* The Layers button, which opens a list of the views beside it. */
   var layers = L.control({position: corner});
@@ -416,6 +415,7 @@ function swipesOn(ridge) {
  * The race ends to the left of the map's buttons, so that they can stay in
  * their corner without covering any of it. From there, the line runs level to
  * the edge. If it would run through the map's credit, all of it moves up.
+ * The topo view has no credit, so draw it again on the map's 'credit' event.
  * With an inset, it's level for that far at the start, too.
  */
 function drawRidge(mapBox, ridge, climb, inset) {
@@ -444,7 +444,7 @@ function drawRidge(mapBox, ridge, climb, inset) {
     var part = Math.max(0, (left - point[0]) / (next[0] - point[0]));
     return Math.min(low, point[1] + (next[1] - point[1]) * part, next[1]);
   }, tall);
-  raise = Math.max(0, credit.height + 9 - lowest);
+  raise = credit.height ? Math.max(0, credit.height + 9 - lowest) : 0;  // The topo view has none
   var height = Math.ceil(tall + raise);
   var points = line.map(function (point) {
     return point[0].toFixed(1) + ',' + (height - raise - point[1]).toFixed(1);
@@ -635,7 +635,7 @@ function mapNames(map) {
     });
   };
 
-  map.on('zoomend resize layeradd', function (event) {
+  map.on('zoomend resize credit layeradd', function (event) {
     if (event.type === 'layeradd' && event.layer !== map.towns) return;
     window.requestAnimationFrame(names.place);
   });

@@ -329,7 +329,7 @@
     var route = readRoute(text);
     measure(route);
     drawHill();
-    if (map) map.on('resize', drawHill);
+    if (map) map.on('resize credit', drawHill);
     if (map) {
       addRoute(route);
       showAll();
