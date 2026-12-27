@@ -1,0 +1,14 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# The years Curnow or Voyageur was cancelled: the date it would have been, and
+# the reason in a few words, such as wildfire smoke. The reason can be left
+# out. These years aren't in july-dates.yml.
+
+curnow:
+  2020:
+    date: '2020-07-11'
+    reason: global pandemic
+  2025:
+    date: '2025-07-12'
+    reason: wildfire smoke
