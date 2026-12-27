@@ -14,7 +14,7 @@
   description: Bear Creek (Makwa Ziibiins) is a non-technical out-and-back course that connects the paved Osaugie Trail at Bear Creek Park to Wisconsin Point Road. The trail surface is raised and packed gravel path (well-drained) that winds and dips through young aspen, balsam poplar, and birch forest. There are an impressive 34 numbered bridges or boardwalks that you can use to track your progress on the course.  Midway there is an overlook that provides a view west over the outer St. Louis River estuary and Superior port. This is a fast, non-technical course and perfect Spring Series opener.
 - id: billings-drive
   name: Billings Drive
-  distance_km: 7.0
+  distance_km: 5.0
   start_address: Billings Dr & 42nd St, Superior, WI 54880
   start_gps: 46.691779, -92.144101
   map_color: '#795548'
