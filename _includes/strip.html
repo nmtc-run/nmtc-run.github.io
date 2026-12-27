@@ -12,14 +12,17 @@
 </div></nav>
 {%- else -%}
   {%- for group in site.data.menu -%}
+    {%- if group.strip == false -%}{%- continue -%}{%- endif -%}
     {%- assign found = false -%}
     {%- for item in group.items -%}
+      {%- if item.strip == false -%}{%- continue -%}{%- endif -%}
       {%- if page.url == item.page -%}{%- assign found = true -%}{%- endif -%}
       {%- if item.also and page.url contains item.also -%}{%- assign found = true -%}{%- endif -%}
     {%- endfor -%}
     {%- if found -%}
 <nav class="strip" aria-label="{{ group.heading }}"><div>
       {%- for item in group.items -%}
+        {%- if item.strip == false -%}{%- continue -%}{%- endif -%}
         {%- assign here = false -%}
         {%- if page.url == item.page -%}{%- assign here = true -%}{%- endif -%}
         {%- if item.also and page.url contains item.also -%}{%- assign here = true -%}{%- endif -%}

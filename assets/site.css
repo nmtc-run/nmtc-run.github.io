@@ -247,7 +247,7 @@ li { margin-bottom: 7px; }
 .podium { align-self: start; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .podium caption { padding: 9px 0 6px; font-weight: 700; text-align: left; }
 .podium td { padding: 7px 0; border-top: 1px solid var(--rule); }
-.podium td:not(:only-child):first-child { width: 28px; }
+.podium td:not(:only-child):first-child { min-width: 28px; }
 .podium td:only-child { color: var(--muted); }
 .podium .who { width: 100%; max-width: 0; padding-right: 9px; }
 .podium td:not(:only-child):last-child { text-align: right; white-space: nowrap; }

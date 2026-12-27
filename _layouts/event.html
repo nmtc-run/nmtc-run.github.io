@@ -23,14 +23,20 @@ layout: default
       {% if race_page.turnaround %}<div><dt>Turnaround</dt><dd>{{ race_page.turnaround }}</dd></div>{% endif %}
       {% endif %}
     </dl>
+    {% comment %} Until this year's results are out, register or volunteer {% endcomment %}
+    {% assign race_year = race_page.date | date: "%Y" %}
+    {% assign results_file = "results-" | append: page.race %}
     <div class="buttons">
-      {% if race_off %}
-      {% elsif race_page.register_url %}
+      {% if race_off or site.data[results_file][race_year] %}
+      <a class="button" href="/results/{{ page.race }}">Results</a>
+      {% else %}
+      {% if race_page.register_url %}
       <a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>Register on Ultrasignup</a>
       {% elsif race_page.register_note %}
       <a class="button" href="#registration">{{ race_page.register_note }}</a>
       {% endif %}
-      <a class="button light" href="/results/{{ page.race }}">Results</a>
+      <a class="button light" href="/volunteer">Volunteer</a>
+      {% endif %}
     </div>
   </div>
   {% if race_route %}

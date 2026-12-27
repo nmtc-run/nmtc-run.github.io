@@ -205,6 +205,20 @@
     table.hidden = false;
   }
 
+  /* The latest results take the place of the directions, unless a race is still
+     to come or its results aren't out yet. */
+  function showResultsButton(races) {
+    var data = next.dataset;
+    var over = data.date && data.date <= TODAY;
+    if (data.date && !over) return;
+    if (over && !data.cancelled && !races.some(function (race) {
+      return String(race.year) === data.date.slice(0, 4);
+    })) return;
+    var link = make('a', 'Results', 'button');
+    link.href = resultsOf(races[0]);
+    document.querySelector('.words .buttons').replaceChildren(link);
+  }
+
   Promise.all(Object.keys(SERIES).map(racesOf)).then(function (all) {
     var races = [].concat.apply([], all).filter(Boolean).sort(
       function (a, b) { return a.date < b.date ? 1 : -1; }
@@ -215,6 +229,7 @@
       document.getElementById('no-results').textContent = 'No results yet.';
       return;
     }
+    showResultsButton(races);
     showFastest(races);
     showPast(races);
     document.getElementById('no-results').hidden = true;

@@ -33,9 +33,9 @@ layout: default
       {% if course.distance_km %}<div><dt>Distance</dt><dd>{% include km.html km=course.distance_km %} km</dd></div>{% endif %}
       {% if shape.low %}<div><dt>Elevation</dt><dd>{% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} ft</dd></div>{% endif %}
     </dl>
-    {% if course.start_gps %}<div class="buttons">
-      <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ course.start_gps | url_encode }}&amp;travelmode=driving" target="_blank" rel="noopener">Driving directions</a>
-    </div>{% endif %}
+    <div class="buttons">
+      {% if course.start_gps %}<a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ course.start_gps | url_encode }}&amp;travelmode=driving" target="_blank" rel="noopener">Driving directions</a>{% endif %}
+    </div>
   </div>
   <div class="floor" data-map-floor data-covers-map>
     {% if shape.cover %}<svg class="ridge" viewBox="0 0 1200 100" preserveAspectRatio="none" role="img" aria-label="Elevation along the course, from {% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} feet"><path d="{{ shape.cover }}"/></svg>{% endif %}

@@ -37,12 +37,6 @@ layout: default
 
   <div class="news">
     <section>
-      <img src="/img/aid-station.jpeg" alt="Volunteers at an aid station table" loading="lazy">
-      <h2>YOU make Voyageur and Curnow possible</h2>
-      <p>Well-marked courses. Well-stocked aid stations. This stuff just doesn’t happen without volunteers!</p>
-      <p><a class="more" href="/volunteer">Volunteer</a></p>
-    </section>
-    <section>
       {% assign first = site.data.home-photos | first %}
       <img id="home-photo" src="{{ first.image }}" alt="{{ first.description | escape }}">
       <script>
@@ -55,6 +49,12 @@ layout: default
       <h2 id="events">Our races</h2>
       <p>Two free series of short races, in the spring and fall, and a marathon and an ultra in July.</p>
       <p><a class="more" href="/race">About our races</a></p>
+    </section>
+    <section>
+      <img src="/img/aid-station.jpeg" alt="Volunteers at an aid station table" loading="lazy">
+      <h2>YOU make Voyageur and Curnow possible</h2>
+      <p>Well-marked courses. Well-stocked aid stations. This stuff just doesn’t happen without volunteers!</p>
+      <p><a class="more" href="/volunteer">Volunteer</a></p>
     </section>
   </div>
 
