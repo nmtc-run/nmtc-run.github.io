@@ -1,0 +1,25 @@
+{%- comment -%}
+  On a phone, the race a page belongs to, beside the logo in the bar: Spring,
+  Curnow, Voyageur, or Fall, in its color. A course has the name of the series
+  it's in this year. Any other page has none. nav.html tints the bar with
+  bar_color, too.
+{%- endcomment -%}
+{%- assign bar_color = nil -%}
+{%- for item in site.data.event-data -%}
+  {%- assign bar_match = false -%}
+  {%- if page.layout == 'series' and item.series == page.season -%}
+    {%- assign bar_match = true -%}
+  {%- elsif page.layout == 'event' and item.race == page.race -%}
+    {%- assign bar_match = true -%}
+  {%- elsif page.layout == 'course' and item.series -%}
+    {%- assign bar_file = "series-" | append: item.series -%}
+    {%- assign bar_race = site.data[bar_file].races | where: "course", page.course | first -%}
+    {%- if bar_race -%}{%- assign bar_match = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if bar_match -%}
+    {%- assign bar_color = item.color -%}
+    {%- assign bar_name = item.slug | split: " " | first -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if bar_color -%}<span class="page-name" aria-hidden="true">{{ bar_name }}</span>{%- endif -%}

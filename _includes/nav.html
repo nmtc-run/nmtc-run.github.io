@@ -6,8 +6,10 @@
 {%- endcomment -%}
 {%- assign races_here = false -%}
 {%- if page.layout == 'series' or page.layout == 'event' or page.layout == 'course' or page.layout == 'courses' or page.url == '/race' -%}{%- assign races_here = true -%}{%- endif -%}
-<header class="top">
+{%- capture page_name -%}{%- include page-name.html -%}{%- endcapture %}
+<header class="top{% if bar_color %} tinted" style="--color: {{ bar_color }}{% endif %}">
   <a class="mark" href="/"><img src="/assets/logos/nmtc-new-horizontal-dark.svg" alt="NMTC home page" width="612" height="204"></a>
+  {{ page_name }}
   <nav class="main" aria-label="Main">
     <ul>
       <li>
