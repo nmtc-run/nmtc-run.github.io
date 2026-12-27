@@ -150,7 +150,7 @@ var TOWNS = [
 function routeMap(box) {
   var phone = window.matchMedia('(pointer: coarse)').matches;
   var hero = box.closest('.hero');
-  var corner = box.dataset.controls || 'bottomright';
+  var corner = 'bottomright';
   var map = L.map(box, {
     // One finger, or the wheel, scrolls the page past the map
     dragging: !phone, scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 1,
@@ -184,9 +184,9 @@ function routeMap(box) {
     });
   }));
   var views = [
-    {layer: topo, short: 'Topo', name: 'Topo view'},
-    {layer: satellite, short: 'Sat.', name: 'Satellite view'},
-    {layer: streets, short: 'St.', name: 'Street view'}
+    {layer: topo, name: 'Topo view'},
+    {layer: satellite, name: 'Satellite view'},
+    {layer: streets, name: 'Street view'}
   ];
   // Each square overlaps the next by a pixel, so no lines show between them
   views.forEach(function (view) {
@@ -199,31 +199,57 @@ function routeMap(box) {
     views.forEach(function (view) {
       var on = view === chosen;
       if (on) map.addLayer(view.layer); else map.removeLayer(view.layer);
-      view.button.textContent = view.short + (on ? ' view' : '');
-      view.button.classList.toggle('on', on);
-      view.button.setAttribute('aria-pressed', on);
+      if (view.button) view.button.setAttribute('aria-pressed', on);
     });
     map[chosen.layer === topo ? 'addLayer' : 'removeLayer'](map.towns);
     box.classList.toggle('photos', chosen.layer === satellite);
     // The title is easy to read on the topo view, but needs a card on others
     if (hero) hero.classList.toggle('busy', chosen.layer !== topo);
   }
-  var control = L.control({position: corner});
-  control.onAdd = function () {
-    var group = L.DomUtil.create('div', 'seg map-view');
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Map view');
-    L.DomEvent.disableClickPropagation(group);
+  /* The Layers button, which opens a list of the views beside it. */
+  var layers = L.control({position: corner});
+  layers.onAdd = function () {
+    var group = L.DomUtil.create('div', 'layers');
+    var button = L.DomUtil.create('button', 'layers-open', group);
+    button.type = 'button';
+    button.title = 'Layers';
+    button.setAttribute('aria-label', 'Layers');
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+      + '<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>';
+    var list = L.DomUtil.create('div', 'layers-list', group);
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', 'Map view');
+    function open(on) {
+      list.hidden = !on;
+      button.setAttribute('aria-expanded', on);
+    }
+    open(false);
+    button.addEventListener('click', function () { open(list.hidden); });
     views.forEach(function (view) {
-      view.button = L.DomUtil.create('button', '', group);
+      view.button = L.DomUtil.create('button', '', list);
       view.button.type = 'button';
-      view.button.title = view.name;
-      view.button.setAttribute('aria-label', view.name);
-      view.button.addEventListener('click', function () { show(view); });
+      view.button.textContent = view.name;
+      view.button.addEventListener('click', function () {
+        show(view);
+        button.focus();
+        open(false);
+      });
     });
+    group.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || list.hidden) return;
+      button.focus();
+      open(false);
+    });
+    group.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !group.contains(event.relatedTarget)) open(false);
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!group.contains(event.target)) open(false);
+    });
+    L.DomEvent.disableClickPropagation(group);
     return group;
   };
-  control.addTo(map);
+  if (!('topoOnly' in box.dataset)) layers.addTo(map);
   L.control.zoom({position: corner}).addTo(map);
   show(views[0]);
   map.attributionControl.setPrefix(false);
@@ -285,16 +311,13 @@ function routeMap(box) {
 
     // Clear of the buttons in the corner, too, by whichever way keeps the
     // course bigger: moving it left, or moving it up or down
-    var atTop = corner === 'topright';
-    var buttons = box.querySelector('.leaflet-right.leaflet-' + (atTop ? 'top' : 'bottom'));
+    var buttons = box.querySelector('.leaflet-right.leaflet-bottom');
     var spot = buttons && buttons.getBoundingClientRect();
-    if (spot && spot.height && meets(atTop
-      ? [spot.left - frame.left, 0, frame.width, spot.bottom - frame.top + 14]
-      : [spot.left - frame.left, spot.top - frame.top, frame.width, frame.height])) {
+    if (spot && spot.height && meets(
+      [spot.left - frame.left, spot.top - frame.top, frame.width, frame.height])) {
       var ways = [
         [frame.right - spot.left + 18, top, bottom],
-        atTop ? [right, spot.bottom - frame.top + 24, bottom]
-          : [right, top, frame.bottom - spot.top + 14]
+        [right, top, frame.bottom - spot.top + 14]
       ];
       var zooms = ways.map(function (way) {
         right = way[0]; top = way[1]; bottom = way[2];

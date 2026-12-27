@@ -23,11 +23,15 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 - Flat color, no gradients, no runner silhouettes, no western themes, and no state outlines. Rubik for the headings, always in capitals, and Libre Franklin for the rest. (Bowlby One was too cute, and National Park had rounded ends.)
 - Birch: pale land and pale water, so that the routes, the dark headings, and the next race stand out. The colors are at the top of `site.css`.
 - Each season has one color, for its cards and its routes: green for Spring, blue for Curnow, red for Voyageur, and amber for Fall. Courses without a race are gray.
-- Every map opens on the topo view, which this site draws itself. A connected toggle changes it: "Topo view | Sat. | St.". The satellite photos and streets load only when chosen.
+- Every map opens on the topo view, which this site draws itself. A Layers button opens a menu of Topo view, Satellite view, and Street view, and the photos and streets load only when chosen. The home page has only the topo view, to keep it simple.
 - Drawn race icons were tried and rejected. Don't bring them up again unless the owner does.
 - Series pages have a table where each row ends with two buttons: Google Maps and Details. Details opens the course page. Every course has a page, even with no race scheduled.
 - The owner chose the menus: Races (the four races, with dates), Results (race results, series standings, Fennessey Awards, and photos), and Crew (volunteer, donate, sponsors, and legends). The footer has the same, plus All courses, an NMTC group (about, contact, registration policy, and race rules), and a small button for each of the two Facebook pages. The owner dislikes "club" and "take part" as menu names.
 - All courses is like the home page: every course on one map, with a table below it that includes each one's last race.
+- The page you're on has a thick line under its name in the menus, not a background color. The home page has none selected. Race opens `/race`.
+- On `/race`, the top of each race's box is its elevation, drawn by `races.js` from `cover` or `ridge` in `_data/shapes`, all to one scale. Racertron's own shape files leave out Curnow's and Voyageur's elevation, so if either route changes, its box gets a plain line until that's added.
+- On a course's page, `course.js` draws its elevation over the bottom of the map in the race's color. The race ends to the left of the map's buttons, so the buttons keep the same spot on every course, and the line runs level from there. If it would cross the map's credit, all of it moves up.
+- `_data/july-dates.yml` has the days Curnow and Voyageur were run, for the table of race results. Their results have only years, so add each year's date once it's over.
 - Results are one page: year, then race, then gender. `/results` opens on the latest race.
 - On a phone, the menus are three tabs at the bottom, and the home page goes map, races, and then headline.
 - It all goes live at once.
@@ -49,6 +53,7 @@ Then open http://localhost:4004. It rebuilds in a few seconds after each change,
 | Page frame | `_layouts/default.html`, `_includes/head.html`, `nav.html`, `strip.html`, `page-head.html`, `foot.html`, `race-links.html`, `_data/menu.yml` |
 | Search | `pages/find.json` (the list), `assets/js/find.js` |
 | Home | `_layouts/home.html`, `assets/js/home.js` |
+| Our races | `pages/race.md`, `_includes/races.html`, `assets/js/races.js`, `_data/july-dates.yml` |
 | Menu page for phones | `pages/crew.md`, `_layouts/group.html` |
 | Topo maps | `assets/topo/*.json`, and `band.svg` behind the plain titles |
 | Elevation and routes | `_data/shapes/*.yml` (`line` is the route on the home and list maps) |

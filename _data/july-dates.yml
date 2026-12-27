@@ -1,0 +1,10 @@
+# When Curnow and Voyageur were run in past years. Their results have only the
+# year, and race-curnow.yml and race-voyageur.yml have only the next date. A
+# year that isn't here shows as "July".
+
+curnow:
+  2025: '2025-07-12'
+  2026: '2026-07-11'
+voyageur:
+  2025: '2025-07-26'
+  2026: '2026-07-25'

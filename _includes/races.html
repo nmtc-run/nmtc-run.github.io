@@ -1,21 +1,66 @@
-{%- comment -%} The four races, on Our Races {%- endcomment -%}
+{%- comment -%}
+  The four races, on Our Races. races.js draws each one's elevation along its
+  top, and fills in the tables of results and the schedule.
+{%- endcomment -%}
 <div class="races">
   {% for event in site.data.event-data %}
+    {% capture drawn %}{% endcapture %}
+    {% capture stops %}{% endcapture %}
     {% if event.series %}
       {% include series-facts.html season=event.series %}
       {% assign event_date = facts_dates %}
       {% assign event_distance = facts_distance %}
       {% assign event_description = event.description | replace: "{races}", facts_count %}
+      {% capture drawn %}{% for race in facts_races %}{% unless race.cancelled or race.course == "rain-date" %}{{ race.course }}|{{ race.date | date: '%Y-%m-%d' }} {% endunless %}{% endfor %}{% endcapture %}
     {% else %}
       {% include race-facts.html race=event.race %}
       {% assign event_date = race_day %}
       {% assign event_distance = race_page.distance %}
       {% assign event_description = race_page.summary %}
+      {% assign drawn = event.race %}
+      {% capture stops %}{% for station in race_page.aid_stations %}{{ station.miles }}|{{ station.name | escape }};{% endfor %}{% endcapture %}
     {% endif %}
-    <a href="{{ event.page }}" style="--color: {{ event.color }}">
-      <span>{{ event_date }}, {{ event_distance }}</span>
-      <h3>{{ event.name }}</h3>
+    <a href="{{ event.page }}" style="--color: {{ event.color }}" data-courses="{{ drawn | strip }}"{% if stops != "" %} data-stops="{{ stops }}"{% endif %}>
+      <div>
+        <span>{{ event_date }}, {{ event_distance }}</span>
+        <h3>{{ event.name }}</h3>
+      </div>
       <p>{{ event_description }}</p>
     </a>
   {% endfor %}
 </div>
+
+{% assign tables = "results,schedule" | split: "," %}
+{% for table in tables %}
+<section id="{{ table }}" hidden>
+  <h2>Race {{ table }}</h2>
+  <table class="schedule calendar">
+    <thead><tr><th scope="col">Race</th><th scope="col">Date</th><th scope="col">Distance</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+{% endfor %}
+
+<script>
+  // Each course: its page, distance, and elevation from start to finish
+  var COURSES = {
+    {%- for course in site.data.courses -%}
+    {%- assign course_page = site.pages | where: "course", course.id | first -%}
+    {%- assign shape = site.data.shapes[course.id] %}
+    {{ course.id | jsonify }}: {name: {{ course.name | jsonify }}, page: {{ course_page.url | jsonify }}, km: {{ course.distance_km | jsonify }}, distance: "{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}", low: {{ shape.low | jsonify }}, high: {{ shape.high | jsonify }}, line: {{ shape.cover | jsonify }}},
+    {%- endfor -%}
+    {%- for event in site.data.event-data -%}{%- if event.race -%}
+    {%- include race-facts.html race=event.race -%}
+    {%- assign shape = site.data.shapes[event.race] %}
+    {{ event.race | jsonify }}: {name: {{ event.slug | jsonify }}, page: {{ event.page | jsonify }}, km: 1, distance: {{ race_page.distance | jsonify }}, low: {{ shape.low | jsonify }}, high: {{ shape.high | jsonify }}, line: {{ shape.cover | default: shape.ridge | jsonify }}},
+    {%- endif -%}{%- endfor %}
+  };
+  // Curnow and Voyageur: the years with results, and the dates we know
+  var JULY = {
+    {%- for event in site.data.event-data -%}{%- if event.race -%}{%- assign file = "results-" | append: event.race %}
+    {{ event.race }}: {years: [{% for year in site.data[file] %}{{ year[0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}], dates: {{ site.data.july-dates[event.race] | jsonify }}},
+    {%- endif -%}{%- endfor %}
+  };
+  var COLORS = { {%- for event in site.data.event-data -%}{{ event.series | default: event.race }}: {{ event.color | jsonify }}, {% endfor -%} };
+</script>
+<script src="/assets/js/races.js?v={{ site.time | date: '%s' }}"></script>

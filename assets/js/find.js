@@ -22,7 +22,7 @@
     }).then(function (all) {
       things = all.map(function (thing) {
         thing.title = plain(thing.t);
-        thing.all = thing.title + ' ' + plain(thing.k + ' ' + thing.w);
+        thing.all = thing.title + ' ' + plain(thing.k + ' ' + thing.w + ' ' + (thing.y || ''));
         return thing;
       });
       look();
@@ -66,9 +66,13 @@
       item.id = 'find-' + i;
       item.setAttribute('role', 'option');
       item.setAttribute('aria-selected', 'false');
-      link.href = one.thing.u;
+      // Results open on the latest year, unless one was typed
+      var year = wanted.find(function (word) {
+        return one.thing.y && one.thing.y.split(' ').indexOf(word) >= 0;
+      });
+      link.href = one.thing.u + (year ? '?year=' + year : '');
       link.tabIndex = -1;
-      link.textContent = one.thing.t;
+      link.textContent = one.thing.t + (year ? ', ' + year : '');
       kind.textContent = one.thing.k;
       link.append(kind);
       item.append(link);
@@ -76,7 +80,7 @@
     }));
     list.hidden = !found.length;
     none.hidden = Boolean(found.length);
-    none.textContent = 'Nothing found. Try a race, a course, or a year.';
+    none.textContent = 'Nothing found.\nTry a race, a course, or a year.';
     words.setAttribute('aria-expanded', String(Boolean(found.length)));
   }
 
@@ -111,6 +115,16 @@
   });
   open.addEventListener('click', function () {
     showBox(!box.classList.contains('open'));
+  });
+  // Command+K on a Mac, Ctrl+K elsewhere. A shortcut that someone has set up
+  // for their computer or browser gets the keys first, so it still works.
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  document.addEventListener('keydown', function (e) {
+    var held = mac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+    if (e.defaultPrevented || !held || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'k') return;
+    e.preventDefault();
+    showBox(true);
+    words.select();
   });
   document.addEventListener('click', function (e) {
     if (!box.contains(e.target)) showBox(false);

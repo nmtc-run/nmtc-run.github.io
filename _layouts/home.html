@@ -7,14 +7,20 @@ layout: default
 {%- endcomment -%}
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
 <section class="hero home">
-  <div class="map" id="home-map" role="region" aria-label="Map of the race courses" data-controls="topright"></div>
+  <div class="map" id="home-map" role="region" aria-label="Map of the race courses" data-topo-only></div>
   <div class="words" data-covers-map><h1>{{ page.article-title | default: page.title | replace: "/", "/<wbr>" }}</h1></div>
   <div class="floor" data-map-floor data-covers-map>
     <div class="seasons">
+      {%- comment -%} Each button has its races' color. July's is Curnow's, the first of its two {%- endcomment -%}
+      {%- for event in site.data.event-data -%}
+        {%- if event.series == "spring" -%}{%- assign spring = event.color -%}
+        {%- elsif event.series == "fall" -%}{%- assign fall = event.color -%}
+        {%- elsif event.race == "curnow" -%}{%- assign curnow = event.color -%}{%- endif -%}
+      {%- endfor %}
       <div class="seg" role="group" aria-label="Which races to show" hidden>
-        <button type="button" data-season="spring"><span class="long">Spring Series</span><span class="short">Spring</span></button>
-        <button type="button" data-season="july"><span class="long">July races</span><span class="short">July</span></button>
-        <button type="button" data-season="fall"><span class="long">Fall Series</span><span class="short">Fall</span></button>
+        <button type="button" data-season="spring" style="--color: {{ spring }}"><span class="long">Spring Series</span><span class="short">Spring</span></button>
+        <button type="button" data-season="july" style="--color: {{ curnow }}"><span class="long">July races</span><span class="short">July</span></button>
+        <button type="button" data-season="fall" style="--color: {{ fall }}"><span class="long">Fall Series</span><span class="short">Fall</span></button>
       </div>
       {% for event in site.data.event-data %}{% if event.series %}
       <a class="button light" data-in="{{ event.series }}" href="{{ event.page }}">About the {{ event.slug }}</a>
@@ -46,13 +52,18 @@ layout: default
 </section>
 
 <div class="page">
+  <section id="latest">
+    <div hidden>
+      <div class="titled"><h2>Latest results</h2><p></p></div>
+      <div class="podiums"></div>
+    </div>
+    <div hidden>
+      <div class="titled"><h2>Latest standings</h2><p></p></div>
+      <ul class="leaders"></ul>
+    </div>
+  </section>
+
   <div class="news">
-    <section id="latest">
-      <h2>Latest results</h2>
-      <p class="which" hidden></p>
-      <table class="podium" hidden></table>
-      <p><a class="more" href="/results">All results</a></p>
-    </section>
     <section>
       <img src="/img/aid-station.jpeg" alt="Volunteers at an aid station table" loading="lazy">
       <h2>YOU make Voyageur and Curnow possible</h2>

@@ -45,6 +45,47 @@
     }
   }
 
+  /* ── The elevation, along the bottom of the map ── */
+
+  var ridge = document.querySelector('.ridge');
+  var climb = ridge && ridge.querySelector('path').getAttribute('d').split(' ')
+    .slice(1, -1).map(function (point) { return point.split(',').map(Number); });
+
+  /* The race ends to the left of the map's buttons, so that they can stay in
+     their corner without covering any of it. From there, the line runs level to
+     the edge. If it would run through the map's credit, all of it moves up. */
+  function drawRidge() {
+    var width = ridge.parentNode.clientWidth;
+    var over = !window.matchMedia('(max-width: 860px)').matches;  // On the map
+    var tall = over ? 110 : 64, raise = 0, end = width;
+    var frame = mapBox.getBoundingClientRect();
+    if (over) end -= frame.right - mapBox.querySelector('.layers').getBoundingClientRect().left;
+    var line = climb.map(function (point) {
+      return [point[0] / 1200 * end, (100 - point[1]) / 100 * tall];
+    });
+    line.unshift([-20, line[0][1]]);
+    line.push([width + 20, line[line.length - 1][1]]);
+    if (over) {
+      var credit = mapBox.querySelector('.leaflet-control-attribution').getBoundingClientRect();
+      var left = credit.left - frame.left - 8;
+      var lowest = line.reduce(function (low, point, i) {
+        var next = line[i + 1];
+        if (!next || next[0] < left) return low;
+        var part = Math.max(0, (left - point[0]) / (next[0] - point[0]));
+        return Math.min(low, point[1] + (next[1] - point[1]) * part, next[1]);
+      }, tall);
+      raise = Math.max(0, credit.height + 9 - lowest);
+    }
+    var height = Math.ceil(tall + raise);
+    var points = line.map(function (point) {
+      return point[0].toFixed(1) + ',' + (height - raise - point[1]).toFixed(1);
+    }).join(' ');
+    ridge.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    ridge.style.height = height + 'px';
+    ridge.innerHTML = '<path d="M-20,' + (height + 1) + ' ' + points + ' ' + (width + 20) + ',' + (height + 1) + 'z"/>'
+      + '<polyline class="edge" points="' + points + '"/><polyline points="' + points + '"/>';
+  }
+
   /* ── The map ── */
 
   if (window.L && mapBox.dataset.gps) {
@@ -52,6 +93,10 @@
     var at = mapBox.dataset.gps.split(',').map(Number);
     var color = mapBox.dataset.color;
     map.setView(at, 14);
+    if (ridge) {
+      drawRidge();
+      map.on('resize', drawRidge);
+    }
     map.topo.load(COURSE.id, 12);
     var names = mapNames(map);
     names.add({at: at, name: 'Start', color: color, big: true});

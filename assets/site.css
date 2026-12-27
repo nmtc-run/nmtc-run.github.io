@@ -71,15 +71,17 @@ li { margin-bottom: 7px; }
 .main > ul { display: flex; gap: 2px; }
 .tab { display: flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 6px; font-size: 18px; font-weight: 600; text-decoration: none; }
 .tab svg { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-.tab.on { background: var(--tab); }
-.main .tab:not(.on):hover { background: var(--land); }
+/* The page you're on has a thick line under its name */
+.tab, .strip a, .main li li a { position: relative; }
+.tab.on::after, .strip a[aria-current]::after, .main li li a[aria-current]::after { position: absolute; right: 12px; bottom: 0; left: 12px; height: 4px; background: var(--ink); content: ""; }
+.main .tab:hover { background: var(--land); }
 /* The list under a tab. Its padding leaves no gap for the mouse to fall in */
 .main li > ul { position: absolute; top: 100%; left: 0; visibility: hidden; min-width: 250px; padding: 9px 8px 8px; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 14px 28px #23292a26; opacity: 0; transition: opacity .1s; }
 .main li:hover > ul, .main li:focus-within > ul { visibility: visible; opacity: 1; }
 .main.closed li > ul { visibility: hidden; }
 .main li li a { display: flex; justify-content: space-between; gap: 24px; padding: 9px 12px; border-radius: 6px; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap; }
 .main li li a:hover { background: var(--land); }
-.main li li a[aria-current] { background: var(--tab); font-weight: 700; }
+.main li li a[aria-current] { font-weight: 700; }
 :is(.main, .foot) small { color: var(--muted); font-size: 15px; font-weight: 400; }
 .tabs { display: none; }
 
@@ -91,7 +93,7 @@ li { margin-bottom: 7px; }
 .find .find-box input { width: 290px; height: 46px; padding: 0 12px 0 42px; border: 1px solid var(--edge-line); border-radius: 6px; font: 500 17px var(--sans); }
 .find ::placeholder { color: var(--muted); opacity: 1; }
 #find-list, .find-none { position: absolute; top: calc(100% + 9px); right: 0; width: max(100%, 340px); margin: 0; padding: 8px; border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 14px 28px #23292a26; list-style: none; }
-.find-none { padding: 14px 18px; }
+.find-none { padding: 14px 18px; white-space: pre-line; }
 #find-list li { margin: 0; }
 #find-list a { display: flex; justify-content: space-between; gap: 20px; padding: 9px 12px; border-radius: 6px; font-weight: 600; line-height: 1.3; text-decoration: none; }
 #find-list a:hover, #find-list [aria-selected=true] a { background: var(--tab); }
@@ -108,10 +110,14 @@ li { margin-bottom: 7px; }
 .words p { margin: 14px 0 0; font-size: 18px; }
 .words h1 { text-wrap: wrap; }
 .floor { position: relative; z-index: 2; margin-top: auto; }
+/* The map can be used in the gaps */
+.floor, .seasons { pointer-events: none; }
+.floor > :not(.seasons), .seasons > * { pointer-events: auto; }
 .hero.home { min-height: min(850px, max(680px, 100vh)); }
 .home .words { width: min(620px, 50vw); }
 .home h1 { font-size: clamp(32px, 3.5vw, 48px); }
-.home .floor { padding: 0 calc(var(--edge) - 16px) 20px; }
+/* The map's buttons are in the corner, beside the cards */
+.home .floor { padding: 0 max(var(--edge) - 16px, 54px) 20px calc(var(--edge) - 16px); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .chips li { margin: 0; padding: 7px 13px; border-radius: 6px; background: #fff; font-weight: 600; line-height: 1.35; }
 .chips li:first-child { background: var(--ink); color: #fff; }
@@ -122,8 +128,16 @@ li { margin-bottom: 7px; }
 .hero.every-course { min-height: min(760px, max(600px, 100vh - 90px)); }
 .every-course .key { width: fit-content; margin: 0; padding: 12px 16px; border-radius: 8px; background: #fff; }
 .key i { display: inline-block; width: 13px; height: 13px; margin-right: 8px; border-radius: 50%; }
-.ridge { display: block; width: 100%; height: 110px; margin-bottom: -1px; }
-.ridge path { fill: var(--lake); }
+.ridge { display: block; width: 100%; height: 110px; }
+.ridge path { fill: var(--wash); fill: color-mix(in srgb, var(--color) 20%, #fff); }
+.ridge polyline { fill: none; stroke: var(--color); stroke-width: 5; stroke-linejoin: round; }
+.ridge .edge { stroke: #fff; stroke-width: 11; }
+/* It lies on the map, but under the map's buttons */
+.with-ridge { isolation: isolate; }
+.with-ridge > .map { z-index: auto; }
+.with-ridge .floor { z-index: 500; pointer-events: none; }
+.with-ridge .floor > .ridge { pointer-events: none; }
+.with-ridge .words { z-index: 1100; }
 
 .band { background: var(--land) url(/assets/topo/band.svg) right center / cover no-repeat; }
 .band > div { padding: 124px var(--edge) 34px; }
@@ -133,7 +147,6 @@ li { margin-bottom: 7px; }
 .strip > div { display: flex; gap: 4px; padding: 9px calc(var(--edge) - 14px); overflow-x: auto; scrollbar-width: none; }
 .strip a { flex: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; line-height: 1.4; text-decoration: none; }
 .strip a:hover { background: var(--land); }
-.strip a[aria-current] { background: var(--tab); }
 
 .page { padding: 40px var(--edge) 0; }
 
@@ -171,38 +184,61 @@ li { margin-bottom: 7px; }
 .seg > * { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 15px; border: 0; background: #fff; color: var(--ink); font: 600 17px/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
 .seg > :hover { background: var(--land); }
 .seg > .on { background: var(--ink); color: #fff; }
+.seasons .seg > .on { background: var(--color, var(--ink)); }
 .seg > [aria-disabled] { color: #6b7371; background: var(--wash); cursor: default; }
 .seg > :focus-visible { outline-offset: -3px; }
 
 /* ── The home page ── */
 
 .seasons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
-.tray { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; }
-.card { flex: 1 0 142px; max-width: 420px; padding: 15px 15px 14px; border-radius: 8px; background: #fff; box-shadow: inset 0 6px 0 var(--color); line-height: 1.35; text-decoration: none; }
+.tray { display: flex; max-width: 840px; overflow-x: auto; border-radius: 10px; background: #fff; scrollbar-width: thin; }
+.tray:has(.card:nth-child(3)) { max-width: none; }
+.card { position: relative; flex: 1 0 142px; padding: 13px 15px 14px; line-height: 1.35; text-decoration: none; }
 .card b { display: block; margin: 2px 0 1px; font-size: 20px; line-height: 1.2; }
 /* All nine of the fall's races fit */
 @media (min-width: 861px) {
-  .tray:has(.card:nth-child(8)) { gap: 7px; }
-  .tray:has(.card:nth-child(8)) .card { flex-basis: 118px; padding: 15px 11px 14px; }
-  .tray:has(.card:nth-child(8)) b { font-size: 18px; }
+  .card + .card::before { position: absolute; top: 14px; bottom: 14px; left: 0; width: 1px; background: var(--rule); content: ""; }
+  .card.next::before, .card.next + .card::before { display: none; }
+  .tray:has(.card:nth-child(8)) .card { flex-basis: 103px; padding: 13px 9px 14px; }
+  .tray:has(.card:nth-child(8)) b { font-size: 17px; }
+  .tray:has(.card:nth-child(8)) span { font-size: 15px; }
+  .card .when { white-space: nowrap; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .card { padding: 13px 11px 14px; }
+  .card b { font-size: 18px; }
+  .tray:has(.card:nth-child(8)) .card { flex-basis: 98px; padding: 13px 7px 14px; }
+  .tray:has(.card:nth-child(8)) b { font-size: 16px; }
 }
 .card:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.card:focus-visible { outline-offset: -3px; border-radius: 8px; }
+.card:focus-visible { outline-offset: -3px; border-radius: 10px; }
 .card span { font-size: 16px; }
 .card i { font-style: normal; font-weight: 700; }
 .card .time { display: none; }
 .card.next { background: var(--next); color: var(--next-text); }
 .card.past { color: var(--muted); }
 
-.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 8px; }
+.podiums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 30px; }
+/* A headline with its race or season beside it */
+.titled { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-bottom: 8px; }
+.titled h2, .titled p { margin: 0; }
+.titled a { text-decoration: none; }
+.titled a::after { content: " ›"; font-weight: 700; }
+.titled a:hover { text-decoration: underline; }
+.titled p { position: relative; top: -1px; }  /* Its small letters sit low beside capitals */
+.leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.leaders li { margin: 0; padding: 9px 0; }
+.leaders b { display: block; }
+.leaders span { white-space: nowrap; }
+.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
 .news h2 { margin: 0 0 8px; font-size: 26px; }
 .news img { display: block; width: 100%; height: 230px; margin-bottom: 18px; border-radius: 8px; background: var(--land); object-fit: cover; object-position: 50% 35%; }
-.podium { width: 100%; margin-bottom: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.podium th { padding: 9px 0 4px; text-align: left; }
+.podium { align-self: start; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.podium caption { padding: 9px 0 6px; font-weight: 700; text-align: left; }
 .podium td { padding: 7px 0; border-top: 1px solid var(--rule); }
-.podium td:first-child { width: 28px; }
-.podium td:last-child { text-align: right; }
-.which { margin-bottom: 4px; }
+.podium td:not(:only-child):first-child { width: 28px; }
+.podium td:only-child { color: var(--muted); }
+.podium td:not(:only-child):last-child { text-align: right; white-space: nowrap; }
 .about-club { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--rule); }
 .about-club h2 { margin-top: 0; }
 
@@ -212,11 +248,30 @@ li { margin-bottom: 7px; }
 
 /* ── The races, on Our Races ── */
 
-.races { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
-.races a { padding: 24px 22px 20px; border: 1px solid var(--rule); border-top: 7px solid var(--color); border-radius: 8px; text-decoration: none; }
-.races h3 { margin: 4px 0 8px; font: 800 22px/1.12 var(--head); text-transform: uppercase; }
+.races { position: relative; display: grid; gap: 26px; margin-top: 28px; }
+.races a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); overflow: hidden; border-radius: 0 0 10px 10px; box-shadow: inset 0 4px 0 var(--color); text-decoration: none; }
+.races a > div, .races p { padding: 14px 24px 22px; background: var(--land); }
+.races a > div { padding-right: 16px; }
+/* The top of the box is the course's elevation */
+.races a.drawn { box-shadow: none; }
+.races svg { grid-column: 1 / -1; display: block; width: 100%; height: 92px; overflow: visible; }
+.races .ground { fill: var(--land); }
+.races polyline { fill: none; stroke: var(--color); stroke-width: 4; stroke-linejoin: round; }
+.races circle { fill: #fff; stroke: var(--color); stroke-width: 3; }
+.races h3 { margin: 4px 0 0; font: 800 24px/1.12 var(--head); text-transform: uppercase; }
 .races a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .races p { margin: 0; }
+.races circle.on { fill: var(--color); }
+.races-tip { position: absolute; z-index: 5; width: max-content; max-width: min(360px, 100%); padding: 6px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 16px; line-height: 1.35; pointer-events: none; }
+.races-tip b { margin-right: 8px; }
+/* All of a row is its race's link */
+.calendar .summary { position: relative; border-top: 1px solid var(--rule); }
+.calendar .open::after { position: absolute; inset: 0; content: ""; }
+.schedule.calendar tbody th { padding-left: 22px; }
+.calendar i { display: inline-block; width: 11px; height: 11px; margin: 0 11px 0 -22px; border-radius: 50%; }
+.calendar th:nth-child(2) { width: 26%; }
+.calendar th:nth-child(3) { width: 18%; }
+.calendar td { white-space: nowrap; }
 
 /* ── Maps ── */
 
@@ -229,17 +284,22 @@ li { margin-bottom: 7px; }
 .map .leaflet-tile { mix-blend-mode: normal !important; }  /* They overlap: see route-map.js */
 .leaflet-container .leaflet-control-attribution { margin: 0; padding: 1px 7px; background: #ffffffb3; font-size: 12px; }
 .leaflet-container .leaflet-control-attribution a { color: inherit; }
-/* The page's title and the bar cover the map's own edges */
-.hero .leaflet-right { right: calc(var(--edge) - 26px); }
-.hero .leaflet-bottom.leaflet-right { right: 0; }
-.hero .leaflet-bottom.leaflet-right .leaflet-control:not(.leaflet-control-attribution) { margin-right: calc(var(--edge) - 16px); }
-.home .leaflet-top { top: 86px; }
-.with-ridge .leaflet-bottom { bottom: 100px; }
-.map-view { box-shadow: 0 1px 4px #23292a26; }
-.leaflet-touch .leaflet-bar, .leaflet-bar { border: 1px solid var(--edge-line); border-radius: var(--round); box-shadow: none; }
-.leaflet-bar a, .leaflet-touch .leaflet-bar a { width: 38px; height: 38px; color: var(--ink); font: 600 22px/36px var(--sans); }
-.leaflet-touch .leaflet-bar a:first-child { border-radius: 6px 6px 0 0; }
-.leaflet-touch .leaflet-bar a:last-child { border-radius: 0 0 6px 6px; }
+.layers { position: relative; }
+.layers button { border: 0; background: none; color: var(--ink); font: 500 17px/1.3 var(--sans); cursor: pointer; }
+.layers .layers-open { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; }
+.layers .layers-open:hover, .layers-list button:hover { background: var(--land); }
+.layers .layers-open[aria-expanded="true"] { background: var(--tab); }
+.layers svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+/* It opens to the side, clear of the zoom buttons */
+.layers-list { position: absolute; top: 0; right: calc(100% + 8px); padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #23292a40; }
+.leaflet-bottom .layers-list { top: auto; bottom: 0; }
+.layers .layers-list button { display: block; width: 100%; padding: 9px 12px; border-radius: 6px; text-align: left; white-space: nowrap; }
+.layers .layers-list button[aria-pressed="true"] { background: var(--tab); font-weight: 700; }
+/* .map is there so that these win over Leaflet's own styles, which load later */
+.map .leaflet-bar { border: 1px solid var(--edge-line); border-radius: var(--round); box-shadow: none; }
+.map .leaflet-bar a { width: 32px; height: 32px; color: var(--ink); font: 600 22px/30px var(--sans); }
+.map .leaflet-bar a:first-child { border-radius: 6px 6px 0 0; }
+.map .leaflet-bar a:last-child { border-radius: 0 0 6px 6px; }
 .map-all { min-height: 42px; padding: 0 14px; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; color: var(--ink); font: 600 16px var(--sans); cursor: pointer; }
 .map-name, .town { width: 0 !important; height: 0 !important; }
 .map-name > *, .town span { position: absolute; padding: 0; border: 0; background: none; color: var(--ink); font: 700 17px/1.2 var(--sans); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0 2px 2px #fff, 0 -2px 2px #fff; }
@@ -439,7 +499,7 @@ textarea { min-height: 180px; }
   .tabs .tab { flex-direction: column; gap: 2px; min-height: 54px; padding: 3px 0; background: none; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.3; }
   .tabs .tab svg { display: block; width: 58px; height: 30px; padding: 3px 0; border-radius: 15px; }
   .tabs .tab.on { color: var(--ink); font-weight: 800; }
-  .tabs .tab.on svg { background: var(--tab); }
+  .tabs .tab.on::after { right: 26%; left: 26%; }
 
   .find-open { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
   .find-open svg { width: 22px; height: 22px; }
@@ -458,13 +518,10 @@ textarea { min-height: 180px; }
   .hero > .map { position: relative; height: min(430px, 58vh); }
   .words, .home .words { width: auto; margin: 0; padding: 20px var(--edge) 22px; border-radius: 0; background: #fff !important; }
   .chips li:not(:first-child) { background: var(--land); }
-  .hero .leaflet-right, .hero .leaflet-bottom.leaflet-right { right: 0; }
-  .hero .leaflet-bottom.leaflet-right .leaflet-control:not(.leaflet-control-attribution) { margin-right: 12px; }
-  .home .leaflet-top { top: 66px; }
   .hero.every-course { min-height: 0; }
   .every-course .key { padding: 0; }
   .leaflet-control-zoom { display: none; }  /* Two fingers do it */
-  .with-ridge .leaflet-bottom { bottom: 0; }
+  .layers .layers-open { width: 44px; height: 44px; }
   .with-ridge .floor { padding-top: 6px; background: #fff; }
   .ridge { height: 64px; }
   .map-name > * { font-size: 16px; }
@@ -477,6 +534,7 @@ textarea { min-height: 180px; }
   /* The home page: the map, its races as a list, and then the headline */
   .hero.home { display: flex; }
   .home > .map { height: min(430px, 50vh); }
+  .home .leaflet-bottom { bottom: 16px; }  /* The list of races overlaps the map a little */
   .home .floor { z-index: 3; order: 1; margin-top: -16px; padding: 14px var(--edge) 0; border-radius: 16px 16px 0 0; background: #fff; }
   .home .words { order: 2; padding-top: 26px; padding-bottom: 0; }
   .seasons .seg { display: flex; width: 100%; }
@@ -486,21 +544,33 @@ textarea { min-height: 180px; }
   .seasons { display: contents; }
   .seasons .seg { margin-bottom: 10px; }
   .seasons .button { justify-content: center; margin-top: 14px; }
-  .tray { display: block; order: 1; }
-  .card { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; max-width: none; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  .tray { display: block; order: 1; max-width: none; border-radius: 0; }
+  .card { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
   .card b { margin: 0; font-size: 18px; }
   .card.next { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 6px; padding: 12px 15px; border: 0; border-radius: 8px; }
   .card.next b { grid-row: 1; margin-bottom: 3px; font: 800 18px/1.15 var(--head); text-transform: uppercase; }
   .card.next .when { grid-row: 2; }
   .card.next .dist { grid-row: 1 / 3; grid-column: 2; }
   .card .time { display: inline; }
-  .news, .about-club, .two, .races, .pages, .text.with-photo, .fastest { grid-template-columns: minmax(0, 1fr); }
+  .news, .about-club, .two, .races a, .podiums, .pages, .text.with-photo, .fastest, .leaders { grid-template-columns: minmax(0, 1fr); }
+  /* Only the winners, each on a line */
+  .podium { display: flex; border-top: 1px solid var(--rule); }
+  .podium caption { flex: 0 0 104px; padding: 9px 0; }
+  .podium tbody { display: block; flex: 1; }
+  .podium tr:first-child { display: flex; justify-content: space-between; gap: 10px; }
+  .podium tr:not(:first-child), .podium td:not(:only-child):first-child { display: none; }
+  .podium td { padding: 9px 0; border: 0; }
+  .leaders li { overflow: hidden; border-top: 1px solid var(--rule); font-size: 16px; }
+  .leaders b { display: inline; }
+  .leaders span { float: right; margin-left: 12px; }
   .news { gap: 38px; }
   .news img { height: 200px; }
   .about-club { gap: 34px; margin-top: 38px; padding-top: 32px; }
   .two { gap: 34px; }
   .text.with-photo { gap: 26px; }
-  .races { gap: 14px; }
+  .races a > div { padding: 12px 18px 0; }
+  .races p { padding: 8px 18px 18px; }
+  .races h3 { font-size: 21px; }
   .group-photo { height: 170px; }
   .pages a { min-height: 68px; }
   .pages b { font-size: 19px; }
