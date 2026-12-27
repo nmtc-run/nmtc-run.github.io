@@ -1,5 +1,5 @@
 /* Races' elevations as one line with a dot for each race, or for each aid
- * station. The home page and Our Races both draw it.
+ * station. The home page, the series pages, and Our Races draw it.
  */
 
 /* A course's elevation in feet, evenly spaced from start to finish. */
@@ -75,9 +75,28 @@ function addSvg(parent, name, set) {
   return parent.appendChild(item);
 }
 
+/* Each race's part of the ground, from its dot to the next one, which gets
+ * darker with its tooltip. line is the elevation's points, and the parts go
+ * under the line itself, over.
+ */
+function drawParts(drawing, over, dots, line, bottom) {
+  dots.forEach(function (dot, i) {
+    var after = dots[i + 1];
+    var from = i ? dot.x : line[0][0], to = after ? after.x : line[line.length - 1][0];
+    var top = line.filter(function (point) { return point[0] >= from && point[0] <= to; });
+    if (i) top.unshift([dot.x, dot.y]);
+    if (after) top.push([after.x, after.y]);
+    dot.part = addSvg(drawing, 'path', {
+      'class': 'part', d: 'M' + from + ',' + bottom + ' ' + top.join(' ') + ' ' + to + ',' + bottom + 'z'
+    });
+    drawing.insertBefore(dot.part, over);
+  });
+}
+
 /* What a dot is, while the mouse is near it or after a tap on it. frame holds
  * the tooltip. A plan is {drawing, dots, inset}, and each dot is {x, y, circle,
- * before, name, at}, where only the name is bold. The inset is how near the tooltip can be to the drawing's sides.
+ * before, name, at}, where only the name is bold. The inset is how near the
+ * tooltip can be to the drawing's sides.
  */
 var DOT_REACH = 20;  // In pixels
 function dotTips(frame) {
@@ -95,13 +114,22 @@ function dotTips(frame) {
     return near && away(near) <= DOT_REACH ? near : null;
   }
 
+  /* The race above or below the mouse, however far. Aid stations have to be near. */
+  function spotAt(plan, event) {
+    if (!plan.dots.length || !plan.dots[0].course) return dotAt(plan, event);
+    var x = event.clientX - plan.drawing.getBoundingClientRect().left;
+    return plan.dots.filter(function (dot, i) { return !i || dot.x - 6 <= x; }).pop();
+  }
+
   function tell(plan, dot) {
     if (dot === shown) return;
     if (shown) shown.circle.classList.remove('on');
+    if (shown && shown.part) shown.part.classList.remove('on');
     shown = dot;
     tip.hidden = !dot;
     if (!dot) return;
     dot.circle.classList.add('on');
+    if (dot.part) dot.part.classList.add('on');
     var name = document.createElement('b');
     name.textContent = dot.name;
     tip.replaceChildren(dot.before || '', name, dot.at);
@@ -113,5 +141,149 @@ function dotTips(frame) {
     tip.style.top = box.top - around.top + dot.y - tip.offsetHeight - 13 + 'px';
   }
 
-  return {dotAt: dotAt, tell: tell};
+  return {dotAt: dotAt, spotAt: spotAt, tell: tell};
+}
+
+/* The elevation along the bottom of a map, for a series, or for a race and its
+ * aid stations. A season is {color, races, stops}, from season.html, and each of
+ * its races needs its lines, too, for its spots on the map to show.
+ */
+function mapRidge(hero, map, names) {
+  var mapBox = map.getContainer();
+  var ridge = hero.querySelector('.ridge');
+  var plan = {drawing: ridge, dots: [], inset: 8};
+  var tips = dotTips(hero);
+  var season = null, here = null;
+
+  /* With no dot chosen, a phone shows the next race's. */
+  function rest() {
+    choose(window.matchMedia('(max-width: 860px)').matches && plan.next || null);
+    showHere(null);
+  }
+
+  /* Says what a dot is. */
+  function choose(dot) { tips.tell(plan, dot); }
+
+  /* What's at a spot on the elevation, or above or below it: the race, or the
+     aid station that's near, and how far along its route the spot is. */
+  function spotAt(event) {
+    var x = event.clientX - ridge.getBoundingClientRect().left;
+    var along = Math.max(0, Math.min(1, (x - plan.from) / (plan.to - plan.from)));
+    var dot = tips.spotAt(plan, event);
+    if (!dot || !dot.course) return {dot: dot, race: season.races[0], part: along};
+    return {dot: dot, race: dot.course.race,
+            part: Math.max(0, Math.min(1, (along - dot.along) / (dot.to - dot.along)))};
+  }
+
+  /* Marks a spot on a race's route, given as a share of its length. */
+  function showHere(spot) {
+    if (here) here.remove();
+    var line = spot && spot.race.lines && spot.race.lines[0];
+    if (!line) return;
+    var far = [0];
+    for (var i = 1; i < line.length; i++) far.push(far[i - 1] + map.distance(line[i - 1], line[i]));
+    var at = spot.part * far[far.length - 1];
+    var n = Math.max(1, far.findIndex(function (meters) { return meters >= at; }));
+    var part = (at - far[n - 1]) / ((far[n] - far[n - 1]) || 1);
+    here = L.circleMarker([0, 1].map(function (side) {
+      return line[n - 1][side] + (line[n][side] - line[n - 1][side]) * part;
+    }), {radius: 8, color: '#fff', weight: 3, fillColor: season.color,
+         fillOpacity: 1, interactive: false, pane: 'markerPane', renderer: names.dots}).addTo(map);
+  }
+
+  // Every race has the same scale, so that they can be compared
+  var every = [].concat.apply([], Object.keys(HILLS).map(function (id) {
+    return feetOf(HILLS[id]) || [];
+  }));
+  var low = Math.min.apply(null, every), high = Math.max.apply(null, every);
+
+  function draw() {
+    choose(null);
+    showHere(null);
+    plan.dots = [];
+    plan.next = null;
+    ridge.replaceChildren();
+    hero.style.setProperty('--color', season.color);
+    var courses = season.races.map(function (race) {
+      var day = dayOf(race.date, {month: 'short', day: 'numeric'}), soon = isNext(race);
+      return {before: !soon ? '' : race.date === TODAY ? 'Today: ' : 'Next: ', name: race.name,
+              at: day, km: race.km || 1, race: race, next: soon, feet: feetOf(HILLS[race.id])};
+    }).filter(function (one) { return one.feet; });
+    if (!courses.length) return;
+    var width = ridge.parentNode.clientWidth;
+    var joined = joinCourses(courses, season.stops, Math.max(10 / width, 1 / 55));
+    var count = Math.round(width / 3), heights = [];
+    for (var i = 0; i <= count; i++) {
+      heights.push(0.08 + 0.82 * (joined.feetAt(i / count) - low) / (high - low));
+    }
+    var climb = smooth(heights).map(function (height, i) { return [i / count, height]; });
+    var placeAt = drawRidge(mapBox, ridge, climb, width > 860 ? 40 : 20);
+    plan.from = placeAt(0).x;
+    plan.to = placeAt(1).x;
+    plan.dots = joined.dots;
+    plan.dots.forEach(function (dot) { Object.assign(dot, placeAt(dot.along)); });
+    addParts();
+    plan.dots.forEach(function (dot) {
+      dot.circle = addSvg(ridge, 'circle', {cx: dot.x, cy: dot.y, r: 5});
+    });
+    // An aid station's dot can't be a race's, so its start stands in for that
+    var soon = courses.findIndex(function (one) { return one.next; });
+    if (soon >= 0) {
+      var one = courses[soon];
+      plan.next = plan.dots[soon].course ? plan.dots[soon]
+        : Object.assign({}, plan.dots[0], {before: one.before, name: one.name, at: one.at});
+    }
+    rest();
+  }
+
+  function addParts() {
+    if (!plan.dots[0].course) return;
+    var edge = ridge.querySelector('.edge'), bottom = ridge.viewBox.baseVal.height + 1;
+    var line = edge.getAttribute('points').split(' ').map(function (point) {
+      return point.split(',').map(Number);
+    });
+    drawParts(ridge, edge, plan.dots, line, bottom);
+  }
+
+  document.fonts.ready.then(function () {  // The tooltip's width can change
+    if (!season) return;
+    choose(null);
+    rest();
+  });
+
+  /* Pointing at the elevation, or just above it, shows the race, or the aid
+     station, and the spot on the map. A click opens the race, and a tap does the
+     same as pointing. */
+  function point(event) {
+    var spot = spotAt(event);
+    if (spot.dot) choose(spot.dot); else rest();
+    showHere(spot);
+  }
+  ridge.addEventListener('pointermove', function (event) {
+    if (event.pointerType !== 'touch') point(event);
+  });
+  ridge.addEventListener('pointerleave', function (event) {
+    if (event.pointerType !== 'touch') rest();
+  });
+  var pressed = null;
+  ridge.addEventListener('pointerdown', function (event) { pressed = event; });
+  ridge.addEventListener('pointerup', function (event) {
+    // Dragging the map can start or end here, and that isn't a click
+    var still = pressed && Math.hypot(event.clientX - pressed.clientX, event.clientY - pressed.clientY) < 6;
+    pressed = null;
+    if (!still) return;
+    if (event.pointerType === 'touch') point(event);
+    else if (!event.button) window.location.href = spotAt(event).race.page;
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (!ridge.contains(event.target)) rest();
+  });
+
+  return {
+    draw: draw,
+    show: function (chosen) {
+      season = chosen;
+      draw();
+    }
+  };
 }

@@ -1,12 +1,11 @@
 /* Curnow's and Voyageur's pages: the aid stations, the map, and the elevation
- * chart. The route and its elevation come from one GPX file.
+ * under it. The route and its elevation come from one GPX file.
  */
 (function () {
   var FEET = 3.28084;
   var MILE = 1609.344;
   var rows = Array.from(document.querySelectorAll('.stations .race'));
   var mapBox = document.getElementById('race-map');
-  var chart = document.getElementById('race-elevation');
   var ridge = document.querySelector('.ridge');
   var LINE = mapBox ? mapBox.dataset.color : '';  // The race's own color
   var map = null;
@@ -32,7 +31,6 @@
         'aria-expanded', row === chosen
       );
     });
-    drawChart();
   }
 
   function toggle(row) {
@@ -43,13 +41,6 @@
     row.querySelector('.summary').addEventListener('click', function () {
       toggle(row);
     });
-    var show = row.querySelector('.show-on-map');
-    if (show) {
-      show.addEventListener('click', function () {
-        showOnMap(row);
-        mapBox.scrollIntoView();
-      });
-    }
   });
 
   /* ── The map ── */
@@ -112,7 +103,7 @@
           : ', mile ' + pin.miles[0];
       }
       names.add({
-        at: pin.at, name: name, color: LINE,
+        at: pin.at, name: name, color: LINE, first: /^Start/.test(name),
         open: function () { choose(pin); }
       });
     });
@@ -128,7 +119,7 @@
     line = names.lines = route.lines;
   }
 
-  /* ── The elevation chart ── */
+  /* ── The route's elevation ── */
 
   function metersBetween(a, b) {
     var radians = Math.PI / 180;
@@ -178,6 +169,12 @@
     return profile.reduce(function (best, next) {
       return Math.abs(next[0] - miles) < Math.abs(best[0] - miles) ? next : best;
     });
+  }
+
+  /* "1,024 ft at 2.3 mi" */
+  function heightAt(point) {
+    return Math.round(point[1]).toLocaleString('en-US')
+      + ' ft at ' + point[0].toFixed(1) + ' mi';
   }
 
   /* Marks a point of the route on the map. */
@@ -261,7 +258,7 @@
     } else {
       over.setAttribute('cx', spot.x);
       over.setAttribute('cy', spot.y);
-      tip.textContent = Math.round(spot.point[1]).toLocaleString('en-US') + ' ft';
+      tip.textContent = heightAt(spot.point);
     }
     var drawing = ridge.getBoundingClientRect();
     var frame = mapBox.parentNode.getBoundingClientRect();
@@ -279,37 +276,35 @@
     return near && away(near) <= reach ? near : null;
   }
 
+  /* The spot on the line that's level with the pointer. */
+  function spotAlong(event) {
+    var from = lineAt(0).x, to = lineAt(1).x;
+    var x = event.clientX - ridge.getBoundingClientRect().left;
+    var along = Math.max(0, Math.min(1, (x - from) / (to - from)));
+    var spot = lineAt(along);
+    spot.point = pointAt(along * profile[profile.length - 1][0]);
+    return spot;
+  }
+
   if (ridge) {
     ridge.addEventListener('pointermove', function (event) {
-      if (event.pointerType === 'touch') return;
-      var spot = spotNear(event, REACH);
-      if (!spot) {
-        var from = lineAt(0).x, to = lineAt(1).x;
-        var x = event.clientX - ridge.getBoundingClientRect().left;
-        var along = Math.max(0, Math.min(1, (x - from) / (to - from)));
-        spot = lineAt(along);
-        spot.point = pointAt(along * profile[profile.length - 1][0]);
-      }
-      tell(spot);
+      if (event.pointerType === 'touch' || !lineAt) return;
+      tell(spotNear(event, REACH) || spotAlong(event));
     });
     ridge.addEventListener('pointerleave', function (event) {
       if (event.pointerType !== 'touch') tell(null);
     });
-    // A finger can only ask about the aid stations. Choosing one goes there
+    // Choosing an aid station goes there
     ridge.addEventListener('pointerup', function (event) {
+      if (!lineAt) return;
       var touch = event.pointerType === 'touch';
       var spot = spotNear(event, touch ? TAP_REACH : REACH);
-      if (touch) tell(spot);
+      if (touch) tell(spot || spotAlong(event));
       if (spot && !event.button) showOnMap(spot.station.row);
     });
     document.addEventListener('pointerdown', function (event) {
       if (event.pointerType === 'touch' && !ridge.contains(event.target)) tell(null);
     });
-  }
-
-  function shortName(name) {
-    return name.replace(/\s*\(.*\)/, '')
-      .replace(/^(Start|Finish|Turnaround):.*/, '$1');
   }
 
   function draw(parent, tag, details, text) {
@@ -320,134 +315,6 @@
     if (text) item.textContent = text;
     parent.appendChild(item);
     return item;
-  }
-
-  function drawChart() {
-    if (!chart || profile.length < 2) return;
-    chart.textContent = '';
-    var width = chart.clientWidth, height = 280;
-    var left = 48, right = 44, top = 84, bottom = 40;
-    var length = profile[profile.length - 1][0];
-    var feet = profile.map(function (point) { return point[1]; });
-    var low = Math.floor(Math.min.apply(null, feet) / 200) * 200;
-    var high = Math.ceil(Math.max.apply(null, feet) / 200) * 200;
-    if (high === low) high += 200;
-    function x(miles) {
-      return left + miles / length * (width - left - right);
-    }
-    function y(value) {
-      return height - bottom
-        - (value - low) / (high - low) * (height - top - bottom);
-    }
-    var svg = draw(chart, 'svg', {
-      width: width, height: height, viewBox: '0 0 ' + width + ' ' + height
-    });
-
-    for (var level = low; level <= high; level += 200) {
-      draw(svg, 'line', {
-        x1: left, x2: width - right, y1: y(level), y2: y(level),
-        'class': 'grid'
-      });
-      draw(svg, 'text', {
-        x: left - 8, y: y(level) + 4, 'text-anchor': 'end'
-      }, level.toLocaleString('en-US'));
-    }
-    var step = [1, 2, 5, 10, 20].find(function (miles) {
-      return miles / length * (width - left - right) >= 44;
-    }) || 50;
-    for (var mile = 0; mile <= length; mile += step) {
-      draw(svg, 'text', {
-        x: x(mile), y: height - bottom + 18, 'text-anchor': 'middle'
-      }, String(mile));
-    }
-    draw(svg, 'text', {
-      x: left + (width - left - right) / 2, y: height - 4,
-      'text-anchor': 'middle'
-    }, 'Miles');
-    draw(svg, 'text', {x: 0, y: top - 14}, 'Feet');
-
-    var path = profile.map(function (point, i) {
-      return (i ? 'L' : 'M') + x(point[0]).toFixed(1) + ' '
-        + y(point[1]).toFixed(1);
-    }).join('');
-    draw(svg, 'path', {
-      d: path + 'L' + x(length) + ' ' + y(low) + 'L' + left + ' ' + y(low)
-        + 'Z', fill: LINE
-    });
-    draw(svg, 'path', {
-      d: path, fill: 'none', stroke: LINE, 'stroke-width': 2,
-      'stroke-linejoin': 'round'
-    });
-
-    var cross = draw(svg, 'line', {
-      y1: top, y2: height - bottom, 'class': 'cross', visibility: 'hidden'
-    });
-    // Names need some room between them. The start, the finish, the turnaround,
-    // and the open one come first, and each dot still opens its station
-    var named = [];
-    function first(station) {
-      return station.row.classList.contains('active') ? 0
-        : /^(Start|Finish|Turnaround)/.test(station.name) ? 1 : 2;
-    }
-    stations.slice().sort(function (a, b) {
-      return first(a) - first(b);
-    }).forEach(function (station) {
-      var spot = spotOf(station);
-      if (!spot) return;
-      var clear = named.every(function (at) {
-        return Math.abs(at - x(spot[0])) >= 19;
-      });
-      if (clear) named.push(x(spot[0]));
-      var active = station.row.classList.contains('active');
-      var group = draw(svg, 'g', {
-        'class': 'stop' + (active ? ' active' : '')
-      });
-      var sx = x(spot[0]), sy = y(spot[1]);
-      draw(group, 'line', {x1: sx, x2: sx, y1: top - 4, y2: sy});
-      draw(group, 'circle', {
-        cx: sx, cy: sy, r: active ? 7 : 5
-      });
-      if (clear) draw(group, 'text', {
-        x: 0, y: 0,
-        transform: 'translate(' + (sx + 4) + ' ' + (top - 8) + ') rotate(-45)'
-      }, shortName(station.name));
-      // Easier to hit than the dot
-      draw(group, 'rect', {
-        x: sx - 8, y: top - 8, width: 16, height: height - bottom - top + 8,
-        fill: 'transparent'
-      });
-      group.addEventListener('click', function () { toggle(station.row); });
-    });
-
-    var tip = document.createElement('div');
-    tip.className = 'elevation-tip';
-    tip.hidden = true;
-    chart.appendChild(tip);
-
-    function follow(e) {
-      var at = (e.clientX - svg.getBoundingClientRect().left - left)
-        / (width - left - right) * length;
-      if (at < 0 || at > length) return leave();
-      var point = pointAt(at);
-      var px = x(point[0]);
-      cross.setAttribute('x1', px);
-      cross.setAttribute('x2', px);
-      cross.setAttribute('visibility', 'visible');
-      tip.textContent = Math.round(point[1]).toLocaleString('en-US')
-        + ' ft at ' + point[0].toFixed(1) + ' mi';
-      tip.hidden = false;
-      tip.style.left = Math.min(
-        Math.max(px - tip.offsetWidth / 2, 0), width - tip.offsetWidth
-      ) + 'px';
-      showHere(point);
-    }
-    function leave() {
-      cross.setAttribute('visibility', 'hidden');
-      tip.hidden = true;
-      showHere(null);
-    }
-    svg.addEventListener('pointermove', follow);
-    svg.addEventListener('pointerleave', leave);
   }
 
   /* ── Opening the page ── */
@@ -466,7 +333,6 @@
   }).then(function (text) {
     var route = readRoute(text);
     measure(route);
-    drawChart();
     drawHill();
     if (map) map.on('resize', drawHill);
     if (map) {
@@ -475,13 +341,5 @@
     }
   }).catch(function (error) {  // The pins still show
     console.error('No route for this race', error);
-  });
-  var drawn = chart.clientWidth;
-  window.addEventListener('resize', function () {
-    // A phone's address bar changes the height alone
-    if (chart.clientWidth !== drawn) {
-      drawn = chart.clientWidth;
-      drawChart();
-    }
   });
 })();

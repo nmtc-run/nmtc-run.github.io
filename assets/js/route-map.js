@@ -253,8 +253,8 @@ function routeMap(box) {
   L.control.zoom({position: corner}).addTo(map);
 
   /* The button that shows the whole course again. It's there once the map has
-     been zoomed. From the first zoom on, the title has a card, since a route can
-     run under it. The card stays, so that it doesn't come and go. */
+     been zoomed. From the first zoom on, the title's card is solid white, since a route
+     can run under it. It stays that way, so that it doesn't come and go. */
   var fitted = null, fitting = false;  // What showLines() last showed
   var whole = L.DomUtil.create('button', 'map-all');
   whole.type = 'button';
@@ -557,7 +557,10 @@ function mapNames(map) {
         if (other !== me && away(box, other.at) < away(box, me.at) + 4
             && other.at.distanceTo(me.at) > 3) sum += 1500;
       });
-      covered.forEach(function (r) { sum += overlap(box, r) * 8; });
+      covered.forEach(function (r) {
+        var under = overlap(box, r);
+        if (under) sum += 1000 + under * 8;  // Even its edge cuts off a letter
+      });
       towns.forEach(function (town) { sum += overlap(box, town.box); });
       sum += ((box[2] - box[0]) * (box[3] - box[1])
         - overlap(box, [6, 6, size.x - 6, size.y - 6])) * 40;

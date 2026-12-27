@@ -6,7 +6,7 @@
 (function () {
   var SERIES = {'spring-series': 'Spring', 'fall-series': 'Fall'};
   var GENDERS = [['W', 'Women'], ['M', 'Men'], ['X', 'Nonbinary']];
-  var FASTEST = 10;
+  var FASTEST = 3;
   var LAST_AFTERNOON_START = 16 * 60;  // Daylight matters to evening races
   var mapBox = document.getElementById('course-map');
 
@@ -29,7 +29,7 @@
   var next = document.getElementById('next-date');
   if (next.dataset.date && next.dataset.date < TODAY) {
     next.textContent = 'Not scheduled';
-  } else if (next.dataset.date && mapBox.dataset.gps) {
+  } else if (next.dataset.date && !next.dataset.cancelled && mapBox.dataset.gps) {
     var start = minutesOf(next.dataset.time);
     var place = mapBox.dataset.gps.split(',').map(Number);
     var light = start >= LAST_AFTERNOON_START && daylight(
@@ -127,12 +127,6 @@
       + encodeURIComponent(COURSE.name) + (gender ? '&gender=' + gender : '');
   }
 
-  function middle(finishes) {
-    var half = Math.floor(finishes.length / 2);
-    return finishes.length % 2 ? finishes[half].time
-      : (finishes[half - 1].time + finishes[half].time) / 2;
-  }
-
   function showFastest(races) {
     var times = [];
     races.forEach(function (race) {
@@ -190,8 +184,7 @@
   function showPast(races) {
     var table = document.getElementById('past');
     var head = table.createTHead().insertRow();
-    [['Date'], ['Runners', 'n'], ['Fastest', 'n'], ['Middle', 'n'],
-     ['']].forEach(function (column) {
+    [['Date'], ['Runners', 'n'], ['Fastest', 'n'], ['']].forEach(function (column) {
       var cell = make('th', column[0], column[1]);
       cell.scope = 'col';
       head.append(cell);
@@ -207,8 +200,7 @@
       last.append(link);
       line.append(make('td', day, 'name'),
                   make('td', String(race.finishes.length), 'n'),
-                  make('td', clock(race.finishes[0].time), 'n'),
-                  make('td', clock(middle(race.finishes)), 'n'), last);
+                  make('td', clock(race.finishes[0].time), 'n'), last);
     });
     table.hidden = false;
   }
@@ -219,16 +211,13 @@
     );
     if (!races.length) {
       document.getElementById('fastest-note').textContent = 'No results yet.';
+      document.getElementById('fastest-note').hidden = false;
       document.getElementById('no-results').textContent = 'No results yet.';
       return;
     }
     showFastest(races);
     showPast(races);
     document.getElementById('no-results').hidden = true;
-    var typical = document.getElementById('typical');
-    typical.querySelector('dd').textContent = clock(middle(races[0].finishes))
-      + ' in ' + races[0].year;
-    typical.hidden = false;
   }).catch(function (error) {  // The links to the results still show
     console.error('No results for this course', error);
     document.getElementById('fastest-note').hidden = true;

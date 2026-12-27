@@ -4,7 +4,7 @@
 (function () {
   /* ── The elevations ── */
 
-  var HEIGHT = 92, STEP = 2;  // In pixels
+  var HEIGHT = 92, STEP = 2, DEEP = 2000;  // In pixels
   var boxes = Array.from(document.querySelectorAll('.races a'));
 
   var plans = boxes.map(function (box) {
@@ -44,8 +44,9 @@
     var drawing = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     drawing.setAttribute('viewBox', '0 0 ' + width + ' ' + HEIGHT);
     drawing.setAttribute('aria-hidden', 'true');
-    addSvg(drawing, 'path', {class: 'ground', d: 'M0,' + (HEIGHT + 1) + ' ' + line + ' ' + width + ',' + (HEIGHT + 1) + 'z'});
-    addSvg(drawing, 'polyline', {points: line});
+    // The ground goes on behind the words. The box cuts off the rest
+    addSvg(drawing, 'path', {class: 'ground', d: 'M0,' + DEEP + ' ' + line + ' ' + width + ',' + DEEP + 'z'});
+    var edge = addSvg(drawing, 'polyline', {points: line});
     joined.dots.forEach(function (dot) {
       dot.x = end + dot.along * room;
       dot.y = tops[Math.round(dot.x / STEP)];
@@ -53,6 +54,9 @@
         cx: dot.x.toFixed(1), cy: dot.y.toFixed(1), r: width < 500 ? 4 : 5
       });
     });
+    if (joined.dots[0].course) {
+      drawParts(drawing, edge, joined.dots, tops.map(function (top, i) { return [i * STEP, top]; }), DEEP);
+    }
     plan.drawing = drawing;
     plan.dots = joined.dots;
     plan.box.prepend(drawing);
@@ -68,7 +72,7 @@
       touched = event.pointerType === 'touch';
     });
     plan.box.addEventListener('pointermove', function (event) {
-      if (event.pointerType !== 'touch') tell(plan, dotAt(plan, event));
+      if (event.pointerType !== 'touch') tell(plan, tips.spotAt(plan, event));
     });
     plan.box.addEventListener('pointerleave', function (event) {
       if (event.pointerType !== 'touch') tell(plan, null);
@@ -116,6 +120,12 @@
       link.href = race.page;
       link.textContent = race.name;
       name.append(color, link);
+      if (race.cancelled) {
+        var off = document.createElement('span');
+        off.className = 'off';
+        off.textContent = cancelledText(race.reason);
+        name.append(off);
+      }
       row.append(name);
       row.insertCell().textContent = race.date.length < 8 ? 'July' : dayOf(race.date);
       row.insertCell().textContent = race.distance;
@@ -159,7 +169,8 @@
   }
 
   /* The two tables read as one year's schedule: the races so far, and then the
-     ones to come. Once next year's schedule is out, this year's results go. */
+     ones to come. A cancelled race stays in its place. Once next year's schedule
+     is out, this year's results go. */
   var ahead = CALENDAR.filter(function (day) {
     return day.date >= TODAY && isOn(day);
   }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -171,8 +182,16 @@
     console.error('No race results', error);
     return [];
   }).then(function (races) {
+    var off = CALENDAR.filter(function (day) { return day.cancelled && day.date.slice(0, 4) === year; });
+    function inOrder(days) {
+      return days.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    }
+    if (races.length && races[0].date.slice(0, 4) === year) {
+      races = inOrder(races.concat(off.filter(function (day) { return day.date < TODAY; })));
+    }
     document.getElementById('race-year').textContent = races.length ? races[0].date.slice(0, 4) : year;
     fill('results', races);
+    ahead = inOrder(ahead.concat(off.filter(function (day) { return day.date >= TODAY; })));
     fill('schedule', ahead.filter(function (day) {
       // Results can be up the same day, and then the race is in only that table
       return day.date.slice(0, 4) === year && !races.some(function (race) {

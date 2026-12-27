@@ -16,7 +16,7 @@
     W: ['woman', 'women'], M: ['man', 'men'],
     X: ['nonbinary runner', 'nonbinary runners']
   };
-  const AT_FIRST = 200;  // Rows, before asking for the rest
+  const AT_FIRST = 10, MORE = 100;  // Rows at first, and with each "Show 100 more"
   const get = (id) => document.getElementById(id);
   const isSeries = (race) => race.endsWith('-series');
   const address = new URL(window.location);
@@ -31,7 +31,7 @@
   let schedule = [];
   let rows = [], columns = [], shown = [];
   let sorted = null;     // {column, down}
-  let everything = false;
+  let limit = AT_FIRST;  // How many rows show
 
   /* ── Small helpers ── */
 
@@ -73,6 +73,14 @@
     years[id].sort((a, b) => b - a);
   }));
 
+  /* "Jul 12, Cancelled: wildfire smoke", for a year Curnow or Voyageur wasn't run. */
+  function calledOff(id, of) {
+    const day = (RESULTS.cancelled[id] || {})[of];
+    if (!day || years[id].includes(Number(of))) return '';
+    return dayOf(day.date, {month: 'short', day: 'numeric'}) + ', ' + cancelledText(day.reason);
+  }
+  const offYears = (id) => Object.keys(RESULTS.cancelled[id] || {}).filter((of) => calledOff(id, of));
+
   if (!race) {  // The newest results: the last race of the newest year
     const wanted = RESULTS.view === 'standings'
       ? choices.filter((link) => isSeries(link.dataset.race)) : choices;
@@ -96,7 +104,8 @@
     }
     return years[race][0];
   }
-  const known = [...new Set(Object.values(years).flat())].sort((a, b) => b - a);
+  const known = [...new Set([...Object.values(years), choices.flatMap((link) =>
+    offYears(link.dataset.race).map(Number))].flat())].sort((a, b) => b - a);
   if (year !== 'All' && !known.includes(Number(year))) year = await newestYear();
   year = String(year);
   // Without a race of its own, the page opens on the series' latest one
@@ -257,7 +266,7 @@
       head.append(cell);
     });
     const body = make('tbody');
-    (everything ? shown : shown.slice(0, AT_FIRST)).forEach((row) => {
+    shown.slice(0, limit).forEach((row) => {
       const line = make('tr');
       columns.forEach((column) => {
         const cell = make('td', value(row, column), classOf(column));
@@ -271,9 +280,10 @@
       top.append(head);
       table.append(top, body);
     }
-    const more = get('more');
-    more.hidden = everything || shown.length <= AT_FIRST;
-    more.textContent = 'Show all ' + shown.length.toLocaleString('en-US');
+    get('more').hidden = shown.length <= limit + MORE;
+    get('more').textContent = 'Show ' + MORE + ' more';
+    get('all').hidden = shown.length <= limit;
+    get('all').textContent = 'Show all ' + shown.length.toLocaleString('en-US');
     get('count').textContent = summary();
     ['download', 'copy', 'print'].forEach((id) => { get(id).disabled = !shown.length; });
   }
@@ -300,6 +310,8 @@
       return 'Standings are for one year at a time. Choose a year.';
     }
     if (!rows.length) {
+      const off = calledOff(race, year);
+      if (off) return year + ', ' + off;
       const about = [year === 'All' ? '' : year, title(false)].filter(Boolean).join(' ');
       return 'No results for ' + about + '.';
     }
@@ -323,7 +335,8 @@
     get('all-finishers').textContent = title();
     choices.forEach((link) => {
       const id = link.dataset.race;
-      const has = year === 'All' ? !isSeries(id) : years[id].includes(Number(year));
+      const has = year === 'All' ? !isSeries(id)
+        : years[id].includes(Number(year)) || calledOff(id, year);
       const to = new URL(link.href);
       to.searchParams.set('year', year);
       if (gender !== 'All') to.searchParams.set('gender', gender);
@@ -370,7 +383,7 @@
     add('Standings', 'Whole series', {page: '/standings/'}, view === 'standings');
     schedule.forEach((day) => {
       const when = dayOf(day.date.slice(0, 10), {month: 'short', day: 'numeric'});
-      if (day.cancelled) add(day.course, when + ', cancelled');
+      if (day.cancelled) add(day.course, when + ', ' + cancelledText(day.cancel_reason));
       else if (!day.published) add(day.course, when);
       else {
         add(day.course, when, {page: '/results/', course: day.course},
@@ -390,7 +403,7 @@
   }
 
   async function show() {
-    everything = false;
+    limit = AT_FIRST;
     sorted = null;
     try {
       await load();
@@ -419,9 +432,15 @@
       const line = make('tr');
       cells.forEach((cell) => {
         const item = make('td', Array.isArray(cell) ? cell[0] : cell);
+        if (Array.isArray(cell) || titles[line.cells.length] === 'Name') item.className = 'who';
         if (Array.isArray(cell)) item.append(make('small', cell[1]));
         line.append(item);
       });
+      // A year without a race has only one thing to say
+      if (cells.length < titles.length) {
+        line.lastChild.colSpan = titles.length - cells.length + 1;
+        line.lastChild.className = 'off';
+      }
       body.append(line);
     });
     table.append(top, body);
@@ -441,9 +460,10 @@
         counted.filter((row) => row.age >= from && row.age <= to),
         (row, found) => row.seconds < found.seconds
       ).map((row) => (row ? [row.name, row.time + ' (' + row.year + ')'] : ''))]));
-    const held = [...new Set(events.map((row) => row.year))];
+    const held = [...new Set([...events.map((row) => row.year), ...offYears(race).map(Number)])]
+      .sort((a, b) => a - b);
     drawSmall('champions', ['Year', 'Men', 'Women', 'Nonbinary'],
-      held.map((of) => [of, ...best(
+      held.map((of) => calledOff(race, of) ? [of, calledOff(race, of)] : [of, ...best(
         events.filter((row) => row.year === of),
         (row, found) => row.place < found.place
       ).map((row) => (row ? [row.name, row.time] : ''))]));
@@ -477,7 +497,7 @@
   get('gender-choice').addEventListener('click', (e) => {
     if (!e.target.dataset.gender) return;
     gender = e.target.dataset.gender;
-    everything = false;
+    limit = AT_FIRST;
     remember();
     drawChoices();
     drawTable();
@@ -486,8 +506,18 @@
     if (e.target.getAttribute('aria-disabled')) e.preventDefault();
   });
   get('filters').addEventListener('submit', (e) => e.preventDefault());
-  get('search').addEventListener('input', () => { everything = false; drawTable(); });
-  get('more').addEventListener('click', () => { everything = true; drawTable(); });
+  get('search').addEventListener('input', () => { limit = AT_FIRST; drawTable(); });
+  /* The first new row gets the focus, since a button that's done goes away. */
+  function showMore(rows) {
+    const next = limit;
+    limit = rows;
+    drawTable();
+    const row = get('results').tBodies[0].rows[next];
+    row.tabIndex = -1;
+    row.focus({preventScroll: true});
+  }
+  get('more').addEventListener('click', () => showMore(limit + MORE));
+  get('all').addEventListener('click', () => showMore(Infinity));
 
   /* ── Taking it with you ── */
 
@@ -518,7 +548,7 @@
     setTimeout(() => { button.textContent = 'Copy'; }, 1500);
   });
   get('print').addEventListener('click', () => {
-    everything = true;
+    limit = Infinity;
     drawTable();
     window.print();
   });

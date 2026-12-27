@@ -1,11 +1,57 @@
-/* When each course was last run, on the list of courses. It comes from the
- * same files as the results pages, so publishing a race's results updates it.
+/* The list of courses: sorting it, and when each was last run. That comes from
+ * the same files as the results pages, so publishing a race's results updates it.
  */
 (function () {
   var SERIES = ['spring-series', 'fall-series'];
   var rows = Array.from(document.querySelectorAll('.courses .race'));
 
-  function show(row, text, link) {
+  /* ── Sorting ── */
+
+  var heads = Array.from(document.querySelectorAll('.courses th[data-sort]'));
+  var sorted = {by: 'name', down: false};
+
+  // What a row is sorted by. Nothing at all always goes last
+  function keyOf(row) {
+    if (sorted.by === 'name') return row.dataset.name.toLowerCase();
+    if (sorted.by !== 'km') return row.dataset[sorted.by] || '';
+    var length = parseFloat(row.dataset.distance);
+    return length ? length * (/mi$/.test(row.dataset.distance) ? 1.609344 : 1) : '';
+  }
+
+  function sort() {
+    heads.forEach(function (head) {
+      if (head.dataset.sort !== sorted.by) head.removeAttribute('aria-sort');
+      else head.setAttribute('aria-sort', sorted.down ? 'descending' : 'ascending');
+    });
+    // rows is always from A to Z, which settles any ties
+    rows.slice().sort(function (a, b) {
+      var x = keyOf(a), y = keyOf(b);
+      if (x === y) return 0;
+      if (x === '' || y === '') return x === '' ? 1 : -1;
+      return (x > y ? 1 : -1) * (sorted.down ? -1 : 1);
+    }).forEach(function (row) { row.parentNode.append(row); });
+  }
+
+  heads.forEach(function (head) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = head.textContent;
+    button.addEventListener('click', function () {
+      var by = head.dataset.sort;
+      // The latest race is the one to see first
+      sorted = {by: by, down: by === sorted.by ? !sorted.down : by === 'last'};
+      sort();
+    });
+    head.replaceChildren(button);
+  });
+  sort();
+
+  /* ── Each one's last race ── */
+
+  function show(row, day, link) {
+    row.dataset.last = day || '';
+    var text = !day ? 'No results yet' : day.length < 8 ? day.slice(0, 4)
+      : dayOf(day, {month: 'short', day: 'numeric', year: 'numeric'});
     row.querySelectorAll('.last').forEach(function (item) {
       item.textContent = item.tagName === 'SMALL' ? 'Last race: ' : '';
       var part = document.createElement(link ? 'a' : 'span');
@@ -26,7 +72,7 @@
     });
   }
 
-  // Curnow's and Voyageur's results have a year, but no day
+  // Curnow's and Voyageur's results have a year. july-dates.yml has the days
   var left = {};
   rows.forEach(function (row) {
     if (row.dataset.years === undefined) {
@@ -34,7 +80,8 @@
       return;
     }
     var year = Math.max.apply(null, row.dataset.years.split(' ').map(Number));
-    if (year) show(row, String(year), '/results/' + row.id + '?year=' + year);
+    var day = (JSON.parse(row.dataset.days) || {})[year] || year + '-07';
+    if (year) show(row, day, '/results/' + row.id + '?year=' + year);
   });
 
   /* A year of both series, starting with the newest, until every course has
@@ -61,9 +108,7 @@
         }
       });
       Object.keys(last).forEach(function (name) {
-        show(left[name], dayOf(last[name].date, {
-          month: 'short', day: 'numeric', year: 'numeric'
-        }), '/results/' + last[name].series + '?year=' + year + '&course='
+        show(left[name], last[name].date, '/results/' + last[name].series + '?year=' + year + '&course='
           + encodeURIComponent(name));
         delete left[name];
       });
@@ -82,7 +127,8 @@
       return years.indexOf(year) === i;
     }).sort(function (a, b) { return b - a; }));
   }).then(function () {
-    Object.keys(left).forEach(function (name) { show(left[name], 'No results yet'); });
+    Object.keys(left).forEach(function (name) { show(left[name], ''); });
+    if (sorted.by === 'last') sort();
   }).catch(function (error) {  // Each course's own page has its past races
     console.error('No last races', error);
   });

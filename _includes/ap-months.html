@@ -1,0 +1,2 @@
+{%- comment -%} Text with its long months shortened, AP style: "Sept. to Oct." March to July stay whole {%- endcomment -%}
+{{- include.text | replace: "January", "Jan." | replace: "February", "Feb." | replace: "August", "Aug." | replace: "September", "Sept." | replace: "October", "Oct." | replace: "November", "Nov." | replace: "December", "Dec." -}}

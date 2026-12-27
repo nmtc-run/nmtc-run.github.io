@@ -1,0 +1,3 @@
+{%- comment -%} Every race's elevation, since all of them share one scale {%- endcomment -%}
+// Each race's elevation, from start to finish
+  var HILLS = { {%- for shape in site.data.shapes -%}{% if shape[1].low %}{{ shape[0] | jsonify }}: {low: {{ shape[1].low }}, high: {{ shape[1].high }}, line: {{ shape[1].cover | default: shape[1].ridge | jsonify }}}, {% endif %}{%- endfor -%} };

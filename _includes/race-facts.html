@@ -1,12 +1,20 @@
 {%- comment -%}
   What the website works out about the race in `include.race`, from its file
   in _data: race_page (the file itself), race_day ("July 10, 2027"), and what
-  fills in the {words} in its text.
+  fills in the {words} in its text. If the race on that day is cancelled,
+  race_off is its line in july-cancelled.yml, a file that's there only once a
+  race has been cancelled.
 {%- endcomment -%}
 {%- assign race_file = "race-" | append: include.race -%}
 {%- assign race_page = site.data[race_file] -%}
 {%- assign race_event = site.data.event-data | where: "race", include.race | first -%}
 {%- assign race_day = race_page.date | date: "%B %-d, %Y" -%}
+{%- assign race_off = nil -%}
+{%- assign race_date = race_page.date | date: "%Y-%m-%d" -%}
+{%- for off in site.data.july-cancelled[include.race] -%}
+  {%- assign off_date = off[1].date | date: "%Y-%m-%d" -%}
+  {%- if off_date == race_date -%}{%- assign race_off = off[1] -%}{%- endif -%}
+{%- endfor -%}
 {%- assign race_short = include.race | capitalize -%}
 {%- assign race_first = race_page.aid_stations | first -%}
 {%- assign race_last = race_page.aid_stations | last -%}

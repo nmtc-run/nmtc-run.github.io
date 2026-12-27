@@ -8,7 +8,7 @@
     {% capture stops %}{% endcapture %}
     {% if event.series %}
       {% include series-facts.html season=event.series %}
-      {% assign event_date = facts_dates %}
+      {% assign event_date = facts_dates | replace: ",", "" %}
       {% assign event_distance = facts_distance %}
       {% assign event_description = event.description | replace: "{races}", facts_count %}
       {% capture drawn %}{% for race in facts_races %}{% unless race.cancelled or race.course == "rain-date" %}{{ race.course }}|{{ race.date | date: '%Y-%m-%d' }} {% endunless %}{% endfor %}{% endcapture %}
@@ -22,7 +22,8 @@
     {% endif %}
     <a href="{{ event.page }}" style="--color: {{ event.color }}" data-courses="{{ drawn | strip }}"{% if stops != "" %} data-stops="{{ stops }}"{% endif %}>
       <div>
-        <span>{{ event_date }}, {{ event_distance }}</span>
+        <span>{% include ap-months.html text=event_date %}, {{ event_distance | replace: " km", "&nbsp;km" | replace: " mi", "&nbsp;mi" }}</span>
+        {% if event.race and race_off %}<span class="off">{% include cancelled.html reason=race_off.reason %}</span>{% endif %}
         <h3>{{ event.name }}</h3>
       </div>
       <p>{{ event_description }}</p>

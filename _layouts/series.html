@@ -8,7 +8,7 @@ layout: default
 {% include series-facts.html season=page.season %}
 
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-<section class="hero" style="--color: {{ event.color }}">
+<section class="hero tall with-ridge series-map" style="--color: {{ event.color }}">
   <div class="map" id="series-map" role="region" aria-label="Map of the race courses"></div>
   <div class="words" data-covers-map>
     <h1>{{ event.slug }}</h1>
@@ -20,6 +20,9 @@ layout: default
       <div><dt>Cost</dt><dd>Free</dd></div>
     </dl>
   </div>
+  <div class="floor" data-map-floor data-covers-map>
+    <svg class="ridge live" aria-hidden="true"></svg>
+  </div>
 </section>
 {% include strip.html sections="schedule-and-race-results=Schedule;overall-standings=Results and standings;registration=Registration;details=Details;volunteer-opportunities=Volunteer;potluck--prizes=Potluck and prizes" %}
 
@@ -27,7 +30,7 @@ layout: default
   <h2 id="schedule-and-race-results" class="first">Schedule</h2>
   <table class="schedule series">
       <thead>
-        <tr><th scope="col">Date</th><th scope="col">Start</th><th scope="col">Course</th><th scope="col">Distance</th><th></th></tr>
+        <tr><th scope="col" aria-label="Distance">Dist</th><th scope="col">Course</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col">Map</th></tr>
       </thead>
       {% for race in races %}
         {% assign course = nil %}
@@ -52,11 +55,11 @@ layout: default
         {% capture results %}/results{{ page.url }}?course={{ course.name | url_encode }}{% endcapture %}
       <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ event.color }}" style="--color: {{ event.color }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
         <tr class="summary">
-          <td class="when"><b>{% include day.html date=race.date %}</b><span class="badge">Next race</span></td>
-          <td class="start">{% if race.cancelled %}<span class="off">Cancelled</span>{% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>
-          <th scope="row">{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}</th>
           <td class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</td>
-          <td class="go">{% if course %}{% include course-buttons.html course=course %}{% endif %}</td>
+          <th scope="row">{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}</th>
+          <td class="when"><b>{% include day.html date=race.date %}</b><span class="badge">Next race</span></td>
+          <td class="start">{% if race.cancelled %}<span class="off">{% include cancelled.html reason=race.cancel_reason %}</span>{% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>
+          <td class="go">{% include course-buttons.html gps=course.start_gps name=name %}</td>
         </tr>
         {% if race.note or course == nil %}
         <tr class="note"><td colspan="5">{% if race.note %}{{ race.note | markdownify }}{% else %}Details to come.{% endif %}</td></tr>
@@ -94,6 +97,11 @@ layout: default
 </div>
 
 {% assign built = site.time | date: "%s" %}
+<script>
+  {% include hills.html %}
+  var SEASON = {% include season.html event=event %};
+</script>
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/assets/js/route-map.js?v={{ built }}"></script>
+<script src="/assets/js/elevation.js?v={{ built }}"></script>
 <script src="/assets/js/series.js?v={{ built }}"></script>

@@ -1,0 +1,17 @@
+{%- comment -%} A series, or a July race and its aid stations, for the maps and elevations {%- endcomment -%}
+{name: {{ include.event.slug | jsonify }}, page: {{ include.event.page | jsonify }}, color: {{ include.event.color | jsonify }}, races: [
+{%- if include.event.race -%}
+  {%- include race-facts.html race=include.event.race -%}
+  {id: {{ include.event.race | jsonify }}, name: {{ include.event.slug | jsonify }}, page: {{ include.event.page | jsonify }}, date: '{{ race_page.date | date: "%Y-%m-%d" }}'}
+{%- else -%}
+  {%- assign series_file = "series-" | append: include.event.series -%}
+  {%- assign races = site.data[series_file].races | sort: "date" -%}
+  {%- for race in races -%}
+    {%- if race.course == "rain-date" or race.cancelled -%}{%- continue -%}{%- endif -%}
+    {%- assign course = site.data.courses | where: "id", race.course | first -%}
+    {%- unless course -%}{%- continue -%}{%- endunless -%}
+    {%- assign course_page = site.pages | where: "course", course.id | first -%}
+    {id: {{ course.id | jsonify }}, name: {{ course.name | jsonify }}, page: {{ course_page.url | default: include.event.page | jsonify }}, date: '{{ race.date | date: "%Y-%m-%d" }}', gps: {{ course.start_gps | jsonify }}, km: {{ course.distance_km | jsonify }}},
+  {%- endfor -%}
+{%- endif -%}
+], stops: [{% if include.event.race %}{% for station in race_page.aid_stations %}{miles: {{ station.miles }}, name: {{ station.name | jsonify }}}, {% endfor %}{% endif %}]}

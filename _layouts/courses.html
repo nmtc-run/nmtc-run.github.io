@@ -3,7 +3,8 @@ layout: default
 ---
 {%- comment -%}
   Every course, on a map like the home page's and in a table under it, with
-  this year's races marked. courses.js fills in when each was last run.
+  this year's races marked. courses.js fills in when each was last run, and
+  sorts the table.
 {%- endcomment -%}
 {%- capture all -%}
   {%- for course in site.data.courses -%}{{ course.name }}|{{ course.id }};{%- endfor -%}
@@ -27,7 +28,7 @@ layout: default
 <div class="page">
   <table class="schedule courses">
       <thead>
-        <tr><th scope="col">Course</th><th scope="col">Season</th><th scope="col">Last race</th><th scope="col">Distance</th><th></th></tr>
+        <tr><th scope="col" data-sort="name">Course</th><th scope="col" data-sort="next">Season</th><th scope="col" data-sort="last">Last race</th><th scope="col" data-sort="km">Distance</th><th></th></tr>
       </thead>
       {% for one in all %}
         {% assign parts = one | split: "|" %}
@@ -40,6 +41,7 @@ layout: default
           {% assign color = july.color %}
           {% assign gps = race_first.gps %}
           {% assign season = race_page.date | date: "%B %Y" %}
+          {% assign next = race_page.date %}
           {% assign distance = race_page.distance %}
           {% assign results = "results-" | append: id %}
         {% else %}
@@ -50,30 +52,27 @@ layout: default
           {% capture distance %}{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}{% endcapture %}
           {% assign color = "#747b79" %}
           {% assign season = "Not scheduled" %}
+          {% assign next = nil %}
           {% for event in site.data.event-data %}
             {% unless event.series %}{% continue %}{% endunless %}
             {% assign file = "series-" | append: event.series %}
             {% assign race = site.data[file].races | where: "course", id | first %}
             {% if race %}
+              {% assign next = race.date %}
               {% assign color = event.color %}
               {% capture season %}{{ event.series | capitalize }} {{ site.data[file].year }}{% endcapture %}
               {% break %}
             {% endif %}
           {% endfor %}
         {% endif %}
-      <tbody class="race" id="{{ id }}" data-name="{{ parts[0] | escape }}" data-gps="{{ gps }}" data-color="{{ color }}" data-line="{{ shape.line }}"{% if july %} data-years="{% for year in site.data[results] %}{{ year[0] }} {% endfor %}"{% endif %}>
+      <tbody class="race" id="{{ id }}" data-name="{{ parts[0] | escape }}" data-gps="{{ gps }}" data-color="{{ color }}" data-line="{{ shape.line }}" data-next="{{ next | date: "%Y-%m-%d" }}" data-distance="{{ distance }}"{% if july %} data-years="{% for year in site.data[results] %}{{ year[0] }} {% endfor %}" data-days="{{ site.data.july-dates[id] | jsonify | escape }}"{% endif %}>
         <tr class="summary">
           <th scope="row"><a class="open" href="{{ link }}">{{ parts[0] }}</a>
             <small class="short">{{ season }}</small><small class="short last"></small></th>
           <td class="start">{{ season }}</td>
           <td class="last"></td>
           <td class="dist">{{ distance }}</td>
-          <td class="go">
-            <div class="go-to">
-              {% if gps %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ gps | url_encode }}" target="_blank" rel="noopener" aria-label="Where {{ parts[0] }} starts, on Google Maps">Google Maps</a>{% endif %}
-              {% if link %}<a href="{{ link }}" aria-label="Details of {{ parts[0] }}">Details</a>{% endif %}
-            </div>
-          </td>
+          <td class="go">{% include course-buttons.html gps=gps name=parts.first %}</td>
         </tr>
       </tbody>
       {% endfor %}

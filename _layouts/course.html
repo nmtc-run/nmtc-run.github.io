@@ -26,17 +26,16 @@ layout: default
 <section class="hero with-ridge" style="--color: {{ color }}">
   <div class="map" id="course-map" role="region" aria-label="Map of the course" data-gps="{{ course.start_gps }}" data-color="{{ color }}" data-route="{{ route.path }}"></div>
   <div class="words" data-covers-map>
+    <p class="above">{% if event %}<a href="{{ event.page }}">{{ event.slug }}</a>{% else %}<a href="/courses">All courses</a>{% endif %}</p>
     <h1>{{ course.name }}</h1>
     <dl class="facts">
-      <div><dt>Next race</dt><dd id="next-date"{% if race and race.cancelled != true %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">{% include day.html date=race.date %}, {{ race.date | date: "%Y" }}{% if race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</dd></div>
+      <div><dt>Next race</dt><dd id="next-date"{% if race %}{% if race.cancelled %} data-cancelled="yes"{% endif %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">{% include day.html date=race.date %}, {{ race.date | date: "%Y" }}{% if race.cancelled %} <span class="off">{% include cancelled.html reason=race.cancel_reason %}</span>{% elsif race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</dd></div>
       {% if course.distance_km %}<div><dt>Distance</dt><dd>{% include km.html km=course.distance_km %} km</dd></div>{% endif %}
       {% if shape.low %}<div><dt>Elevation</dt><dd>{% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} ft</dd></div>{% endif %}
-      <div id="typical" hidden><dt>Middle finisher</dt><dd></dd></div>
     </dl>
-    <div class="buttons">
-      {% if course.start_gps %}<a class="button" href="https://www.google.com/maps/search/?api=1&amp;query={{ course.start_gps | url_encode }}" target="_blank" rel="noopener">Google Maps</a>{% endif %}
-      {% if event %}<a class="button light" href="{{ event.page }}">{{ event.slug }}</a>{% else %}<a class="button light" href="/courses">All courses</a>{% endif %}
-    </div>
+    {% if course.start_gps %}<div class="buttons">
+      <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ course.start_gps | url_encode }}&amp;travelmode=driving" target="_blank" rel="noopener">Driving directions</a>
+    </div>{% endif %}
   </div>
   <div class="floor" data-map-floor data-covers-map>
     {% if shape.cover %}<svg class="ridge" viewBox="0 0 1200 100" preserveAspectRatio="none" role="img" aria-label="Elevation along the course, from {% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} feet"><path d="{{ shape.cover }}"/></svg>{% endif %}
@@ -68,7 +67,7 @@ layout: default
   </div>
 
   <h2 id="fastest-times">Fastest times</h2>
-  <p class="muted" id="fastest-note">Each runner’s best, {% if change %}since the course changed in {{ change.since }}{% else %}in the results we have{% endif %}.</p>
+  <p class="muted" id="fastest-note"{% unless change %} hidden{% endunless %}>{% if change %}Since the course changed in {{ change.since }}.{% endif %}</p>
   <div id="fastest" class="fastest"></div>
 </div>
 

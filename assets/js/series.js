@@ -25,6 +25,17 @@
     row.classList.toggle('is-next', Boolean(next) && next.date === data.date);
   });
 
+  /* A click anywhere in a row opens the course's page. */
+  rows.forEach(function (row) {
+    var link = row.querySelector('a.open');
+    if (link) row.querySelector('.summary').addEventListener('click', function (e) {
+      // Other links work as they always do, and a name can still be selected
+      if (e.target.closest('a') || String(window.getSelection())) return;
+      if (e.metaKey || e.ctrlKey) window.open(link.href, '_blank');
+      else window.location.href = link.href;
+    });
+  });
+
   /* An address such as /fall-series#hartley points out that race. */
   function openLinked() {
     var id = decodeURIComponent(window.location.hash.slice(1));
@@ -43,6 +54,8 @@
     var map = routeMap(box);
     map.setView([46.75, -92.2], 11);
     var names = mapNames(map);
+    var ridge = window.SEASON && mapRidge(box.closest('.hero'), map, names);
+    if (ridge) ridge.show(SEASON);  // First, so that the map knows how tall it is
     placed.forEach(function (row) {
       var link = row.querySelector('.open');
       var at = row.dataset.gps.split(',').map(Number);
@@ -71,6 +84,9 @@
         }).then(function (text) { return readRoute(text).lines; })
       ).then(function (lines) {
         var route = drawRoute(map, lines, row.dataset.color, width);
+        if (ridge) {
+          SEASON.races.forEach(function (race) { if (race.id === row.id) race.lines = lines; });
+        }
         if (row.dataset.line) route.under.bringToBack();  // Or it'd hide Curnow
         names.lines = names.lines.concat(lines);
         route.line.on('click', function () {
@@ -89,6 +105,14 @@
     })).then(function () {
       map.showLines(names.lines, {many: true});  // With the routes to see, too
       names.place();
+    });
+    if (!ridge) return;
+    var wide = map.getSize().x;
+    map.on('resize', function () {
+      if (map.getSize().x === wide) return;  // A phone's address bar
+      wide = map.getSize().x;
+      ridge.draw();
+      map.showLines(names.lines, {many: true});
     });
   }
 

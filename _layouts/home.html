@@ -73,27 +73,11 @@ layout: default
 <script>
   // Each route, as latitudes and longitudes
   var ROUTES = { {%- for shape in site.data.shapes -%}{% if shape[1].line %}{{ shape[0] | jsonify }}: {{ shape[1].line | jsonify }}{% unless forloop.last %}, {% endunless %}{% endif %}{%- endfor -%} };
-  // Each race's elevation, from start to finish
-  var HILLS = { {%- for shape in site.data.shapes -%}{% if shape[1].low %}{{ shape[0] | jsonify }}: {low: {{ shape[1].low }}, high: {{ shape[1].high }}, line: {{ shape[1].cover | default: shape[1].ridge | jsonify }}}, {% endif %}{%- endfor -%} };
+  {% include hills.html %}
   // The races behind each button. Curnow and Voyageur have aid stations, too
   var SEASONS = {
     {%- for event in site.data.event-data %}
-    {{ event.series | default: event.race | jsonify }}: {name: {{ event.slug | jsonify }}, page: {{ event.page | jsonify }}, color: {{ event.color | jsonify }}, races: [
-      {%- if event.race -%}
-        {%- include race-facts.html race=event.race -%}
-        {id: {{ event.race | jsonify }}, name: {{ event.slug | jsonify }}, page: {{ event.page | jsonify }}, date: '{{ race_page.date | date: "%Y-%m-%d" }}'}
-      {%- else -%}
-        {%- assign series_file = "series-" | append: event.series -%}
-        {%- assign races = site.data[series_file].races | sort: "date" -%}
-        {%- for race in races -%}
-          {%- if race.course == "rain-date" or race.cancelled -%}{%- continue -%}{%- endif -%}
-          {%- assign course = site.data.courses | where: "id", race.course | first -%}
-          {%- unless course -%}{%- continue -%}{%- endunless -%}
-          {%- assign course_page = site.pages | where: "course", course.id | first -%}
-          {id: {{ course.id | jsonify }}, name: {{ course.name | jsonify }}, page: {{ course_page.url | default: event.page | jsonify }}, date: '{{ race.date | date: "%Y-%m-%d" }}', gps: {{ course.start_gps | jsonify }}, km: {{ course.distance_km | jsonify }}},
-        {%- endfor -%}
-      {%- endif -%}
-    ], stops: [{% if event.race %}{% for station in race_page.aid_stations %}{miles: {{ station.miles }}, name: {{ station.name | jsonify }}}, {% endfor %}{% endif %}]},
+    {{ event.series | default: event.race | jsonify }}: {% include season.html event=event %},
     {%- endfor %}
   };
   // The years with results for the July races

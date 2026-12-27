@@ -104,9 +104,10 @@ li { margin-bottom: 7px; }
 .hero h1 { font-size: clamp(28px, 3vw, 40px); }  /* "Waabizheshikana" just fits */
 .hero > .map { position: absolute; inset: 0; }
 .words { position: relative; z-index: 2; width: min(480px, 44vw); margin: 104px 0 34px calc(var(--edge) - 16px); padding: 14px 16px; border-radius: 10px; }
-.words { background-color: #fff0; transition: background-color .5s; }
+.words { background-color: rgb(255 255 255 / .6); transition: background-color .5s; }
 .hero.busy .words, .hero.zoomed .words { background-color: #fff; }
 .words p { margin: 14px 0 0; font-size: 18px; }
+.words .above { margin: 0 0 4px; }
 .words h1 { text-wrap: wrap; }
 .floor { position: relative; z-index: 2; margin-top: auto; }
 /* The map can be used in the gaps */
@@ -154,7 +155,7 @@ li { margin-bottom: 7px; }
 .ridge .hit { fill: none; stroke: none; }
 .ridge polyline.hit { stroke-width: 30; pointer-events: stroke; }
 .ridge circle.hit { pointer-events: all; cursor: pointer; }
-.home .ridge { cursor: pointer; }
+.home .ridge, .series-map .ridge { cursor: pointer; }
 /* A race's part of the elevation, while it's pointed at */
 .ridge.live .part { fill: none; pointer-events: none; }
 .ridge.live .part.on { fill: color-mix(in srgb, var(--color) 42%, #fff); }
@@ -205,6 +206,9 @@ li { margin-bottom: 7px; }
 .button img { width: 1em; height: 1em; filter: invert(1); }
 .button svg { width: 1em; height: 1em; fill: currentColor; }
 .button .arrow-blank { width: .72em; height: .72em; }
+/* Something to notice in a page's text */
+.notice { margin: 22px 0; padding: 16px 20px 18px; border: 1px solid var(--edge-line); border-radius: var(--round); background: var(--wash); }
+.notice strong { display: block; margin-bottom: 2px; font-size: 20px; }
 .buttons, .container { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
 .words .buttons, .band .buttons { margin-bottom: 0; }
 .container a { margin: 0 !important; text-decoration: none; }
@@ -228,14 +232,15 @@ li { margin-bottom: 7px; }
 /* A headline with its race or season beside it */
 .titled { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-bottom: 8px; }
 .titled h2, .titled p { margin: 0; }
-.titled a { text-decoration: none; }
-.titled a::after { content: " ›"; font-weight: 700; }
-.titled a:hover { text-decoration: underline; }
+:is(.titled, .above) a { text-decoration: none; }
+:is(.titled, .above) a::after { content: " ›"; font-weight: 700; }
+:is(.titled, .above) a:hover { text-decoration: underline; }
 .titled p { position: relative; top: -1px; }  /* Its small letters sit low beside capitals */
 .leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
 .leaders li { margin: 0; padding: 9px 0; }
 .leaders b { display: block; }
 .leaders span { white-space: nowrap; }
+.leaders .who { display: inline-block; max-width: 100%; vertical-align: bottom; }
 .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
 .news h2 { margin: 0 0 8px; font-size: 26px; }
 .news img { display: block; width: 100%; height: 230px; margin-bottom: 18px; border-radius: 8px; background: var(--land); object-fit: cover; object-position: 50% 35%; }
@@ -244,6 +249,7 @@ li { margin-bottom: 7px; }
 .podium td { padding: 7px 0; border-top: 1px solid var(--rule); }
 .podium td:not(:only-child):first-child { width: 28px; }
 .podium td:only-child { color: var(--muted); }
+.podium .who { width: 100%; max-width: 0; padding-right: 9px; }
 .podium td:not(:only-child):last-child { text-align: right; white-space: nowrap; }
 .about-club { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--rule); }
 .about-club h2 { margin-top: 0; }
@@ -262,6 +268,9 @@ li { margin-bottom: 7px; }
 .races a.drawn { box-shadow: none; }
 .races svg { grid-column: 1 / -1; display: block; width: 100%; height: 92px; overflow: visible; }
 .races .ground { fill: var(--land); }
+.races .drawn > div, .races .drawn p { background: none; }
+.races .part { fill: none; }
+.races .part.on { fill: color-mix(in srgb, var(--color) 22%, var(--land)); }
 .races polyline { fill: none; stroke: var(--color); stroke-width: 4; stroke-linejoin: round; }
 .races circle { fill: #fff; stroke: var(--color); stroke-width: 3; }
 .races h3 { margin: 4px 0 0; font: 800 24px/1.12 var(--head); text-transform: uppercase; }
@@ -331,19 +340,32 @@ li { margin-bottom: 7px; }
 .schedule a.open:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .schedule span.open { cursor: default; }
 .schedule .when, .schedule .start, .schedule .dist, .schedule .last, .schedule .go { white-space: nowrap; }
-.schedule .off { color: var(--red); font-weight: 600; }
+.off { color: var(--red); font-weight: 600; }
+.schedule .off { white-space: normal; }
+.facts .off, .calendar .off, .races .off { display: block; }
+.facts .off { font-weight: 700; }
+.calendar .off { font-size: 16px; overflow-wrap: anywhere; }
+.results tr:focus { outline: none; }
+.card .off { display: block; font: 600 15px/1.3 var(--sans); }
 .schedule small { display: none; color: var(--muted); font-size: 15px; font-weight: 400; }
 .badge { display: none; margin-left: 10px; padding: 3px 9px; border-radius: 5px; background: color-mix(in srgb, var(--color) 17%, #fff); font-size: 15px; font-weight: 700; }
 .race.is-next .badge { display: inline-block; }
-.schedule .note td { padding: 0 0 10px; color: var(--muted); }
+.series thead th:first-child { width: 90px; }
+.series :is(thead th, .go):last-child { width: 40px; }
+.schedule .note td { padding: 0 0 10px 90px; color: var(--muted); }
 .schedule .note p { margin: 0; }
 .after-table { margin-top: 18px; }
 .stations + .prose { margin-top: 30px; }
-.go-to { display: flex; justify-content: flex-end; gap: 8px; }
-.go-to a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 5px 13px; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; }
-.go-to a:hover { background: var(--land); }
-.go-to a:last-child { border-color: transparent; background: var(--tab); }
-.go-to a:last-child:hover { background: var(--tab-over); }
+.go-to { display: flex; justify-content: flex-end; }
+.go-to a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; }
+.go-to a:hover { background: var(--tab); }
+.go-to-line { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin-left: 5px; border: 1px solid var(--edge-line); border-radius: 5px; background: #fff; vertical-align: top; }
+.go-to-line:hover { background: var(--tab); }
+.go-to-line svg { width: 15px; height: 15px; fill: currentColor; }
+.go-to svg { width: 20px; height: 20px; fill: currentColor; }
+/* A row is the way to its course's page */
+.schedule .summary:has(a.open) { cursor: pointer; }
+.schedule .summary:hover a.open { text-decoration: underline; text-decoration-thickness: 2px; }
 
 .stations .summary { cursor: pointer; }
 .stations .summary > .miles { width: 90px; font-weight: 700; }
@@ -351,7 +373,8 @@ li { margin-bottom: 7px; }
 .stations .active .open::after { margin-bottom: 0; transform: rotate(-135deg); }
 .stations .more { display: none; font-weight: 400; }
 .stations .active .more { display: table-row; }
-.stations .more td { padding: 4px 16px 20px 0; }
+.stations .more td { padding: 4px 16px 18px 90px; }
+.stations .more td > :last-child { margin-bottom: 0; }
 .stations .more p { margin: 0 0 12px; }
 .stations .yes { font-weight: 700; }
 .stations .no { color: var(--muted); }
@@ -360,26 +383,15 @@ li { margin-bottom: 7px; }
 .figures dd { margin: 0; font-weight: 600; }
 .two .figures { margin-top: 22px; }
 
-#race-elevation { position: relative; min-height: 290px; }
-#race-elevation svg { display: block; touch-action: pan-y; }
-#race-elevation text { font-size: 14px; fill: var(--ink); }
-#race-elevation .grid { stroke: var(--rule); }
-#race-elevation .cross { stroke: var(--ink); stroke-width: 2; }
-#race-elevation .stop { cursor: pointer; }
-#race-elevation .stop line { stroke: var(--edge-line); }
-#race-elevation .stop circle { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
-#race-elevation .stop.active text { font-weight: 700; }
-.elevation-tip { position: absolute; bottom: 44px; padding: 4px 10px; border-radius: 5px; background: var(--ink); color: #fff; font-size: 15px; white-space: nowrap; pointer-events: none; }
-
 /* ── A course's page ── */
 
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
 .fastest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 48px; }
 .fastest h3 { margin: 12px 0 8px; }
-.fastest .results .name { width: 100%; min-width: 0; }
+.fastest .results:not(.wide) .name { width: 100%; min-width: 0; }
 .fastest .results th, .fastest .results td { padding-right: 9px; }
 .fastest .results .n:first-child { text-align: left; }
-.fastest .results th:first-child, .fastest .results td:first-child { min-width: 26px; }
+.fastest .results :is(th, td):first-child { min-width: 22px; }
 #fastest-note { margin: 0; }
 
 /* ── Text ── */
@@ -460,21 +472,31 @@ textarea { min-height: 180px; }
 .results th, .results td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; }
 .results th:last-child, .results td:last-child { padding-right: 2px; }
 .results thead th { padding-bottom: 8px; border-bottom: 3px solid var(--ink); vertical-align: bottom; white-space: nowrap; }
-.results th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.results th button:hover { text-decoration: underline; }
-.results th[aria-sort=ascending] button::after { content: " ↑"; }
-.results th[aria-sort=descending] button::after { content: " ↓"; }
+:is(.results, .courses) th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:is(.results, .courses) th button:hover { text-decoration: underline; }
+:is(.results, .courses) th[aria-sort=ascending] button::after { content: " ↑"; }
+:is(.results, .courses) th[aria-sort=descending] button::after { content: " ↓"; }
+/* So that the columns don't move */
+.courses th button { position: relative; }
+.courses th button::after { position: absolute; left: 100%; white-space: pre; }
 .results .n { text-align: right; white-space: nowrap; }
 .results .place { width: 70px; text-align: left; }
 .results .name { min-width: 150px; font-weight: 700; }
+/* A long name never wraps. With no width of its own, it gets what its column has */
+.results td.name, .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.results td.name { max-width: 0; }
+.results .name small { white-space: normal; }
 .results .name small { display: none; color: var(--muted); font-size: 15px; font-weight: 400; }
 .results:not(.wide) .name { width: 34%; }
-.results.wide td.name { white-space: nowrap; }
+.results.wide td.name { max-width: 240px; }
 .results.wide .place, .results.wide .name { position: sticky; background: #fff; }
 .results.wide .place { left: 0; min-width: 62px; }
 .results.wide .name { left: 62px; }
-#past .name { width: auto; min-width: 0; white-space: nowrap; }
+#past td.name { width: auto; max-width: none; min-width: 0; }
 .records td { vertical-align: top; }
+.records table { table-layout: fixed; }
+.records th:first-child { width: 14%; }
+.records :is([data-table=fiveHundred], [data-table=thousand]) th:first-child { width: 60%; }
 .records .table + p { margin-top: 14px; }
 .records small { display: block; color: var(--muted); font-size: 15px; }
 
@@ -484,14 +506,13 @@ textarea { min-height: 180px; }
   .top { gap: 8px; }
   .tab { padding: 0 12px; }
   .find .find-box input { width: 230px; }
-  .fastest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fastest { gap: 12px 26px; }
   .news { gap: 28px; }
   .text.with-photo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; }
 }
 
-@media (max-width: 1000px) {
-  /* The fastest is also under Fastest times */
-  #past :is(th, td):nth-child(3) { display: none; }
+@media (max-width: 940px) {
+  .fastest { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 860px) {
@@ -526,6 +547,9 @@ textarea { min-height: 180px; }
   .hero > .map { position: relative; height: min(430px, 58vh); }
   .words, .home .words { width: auto; margin: 0; padding: 20px var(--edge) 22px; border-radius: 0; background: #fff !important; }
   .hero.every-course { min-height: 0; }
+  /* A series' elevation is right under its map, which shows what's tapped */
+  .hero.series-map { display: flex; }
+  .series-map .words { order: 1; }
   .every-course .key { padding: 0; }
   .leaflet-control-zoom { display: none; }  /* Two fingers do it */
   .layers .layers-open, .map-all { width: 44px; height: 44px; }
@@ -559,7 +583,7 @@ textarea { min-height: 180px; }
   .card.next b { grid-row: 1; margin-bottom: 3px; font: 800 18px/1.15 var(--head); text-transform: uppercase; }
   .card.next .when { grid-row: 2; }
   .card.next .dist { grid-row: 1 / 3; grid-column: 2; }
-  .news, .about-club, .two, .races a, .podiums, .pages, .text.with-photo, .fastest, .leaders { grid-template-columns: minmax(0, 1fr); }
+  .news, .about-club, .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
   /* Only the winners, each on a line */
   .podium { display: flex; border-top: 1px solid var(--rule); }
   .podium caption { flex: 0 0 104px; padding: 9px 0; }
@@ -567,9 +591,10 @@ textarea { min-height: 180px; }
   .podium tr:first-child { display: flex; justify-content: space-between; gap: 10px; }
   .podium tr:not(:first-child), .podium td:not(:only-child):first-child { display: none; }
   .podium td { padding: 9px 0; border: 0; }
+  .podium .who { width: auto; max-width: none; padding-right: 0; }
   .leaders li { overflow: hidden; border-top: 1px solid var(--rule); font-size: 16px; }
   .leaders b { display: inline; }
-  .leaders span { float: right; margin-left: 12px; }
+  .leaders span:not(.who) { float: right; margin-left: 12px; }
   .news { gap: 38px; }
   .news img { height: 200px; }
   .about-club { gap: 34px; margin-top: 38px; padding-top: 32px; }
@@ -584,8 +609,6 @@ textarea { min-height: 180px; }
   .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 44px; padding-top: 30px; }
 
   .schedule .summary > *, .schedule thead th { padding-right: 9px; }
-  .go-to { gap: 6px; }
-  .go-to a { padding: 5px 9px; font-size: 15px; }
   .schedule .open { font-size: 17px; }
   .agenda div { grid-template-columns: 1fr; }
   .cards a { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
@@ -597,7 +620,6 @@ textarea { min-height: 180px; }
 }
 
 @media (max-width: 767px) {
-  .go-to { flex-direction: column; gap: 5px; }
   .race.is-next .badge { display: table; margin: 3px 0 0; }
 }
 
@@ -605,25 +627,25 @@ textarea { min-height: 180px; }
   .schedule .summary > *, .schedule thead th { padding-right: 8px; }
   .schedule .short { display: block; }
   /* The time goes under the date, and the distance under the course */
-  .series thead tr, .series .summary { display: grid; grid-template-columns: 106px minmax(0, 1fr) auto; grid-template-rows: auto 1fr; }
-  .series thead th:nth-child(2) { display: none; }
-  .series .summary .when { grid-area: 1 / 1; padding-bottom: 0; }
-  .series .summary .start { grid-area: 2 / 1; padding-top: 0; }
-  .series .summary th { grid-area: 1 / 2 / 3 / 3; }
+  .series thead tr, .series .summary { display: grid; grid-template-columns: minmax(0, 1fr) 120px 40px; grid-template-rows: auto 1fr; }
+  .series .summary .when { grid-area: 1 / 2; padding-bottom: 0; }
+  .series .summary .start { grid-area: 2 / 2; padding-top: 0; }
+  .series .summary th { grid-area: 1 / 1 / 3 / 2; }
+  .series [data-cancelled=yes] .start { grid-area: 3 / 1 / auto / -1; padding: 0 0 9px; }
   .series .summary .go { grid-area: 1 / 3 / 3 / 4; padding-right: 0; }
-  .series thead th:nth-child(4), .series .dist, .courses thead th:nth-child(2), .courses .start, .courses thead th:nth-child(3), .courses td.last, .courses thead th:nth-child(4), .courses .dist { display: none; }
+  .series thead th:is(:first-child, :nth-child(4)), .series .dist, .courses thead th:nth-child(2), .courses .start, .courses thead th:nth-child(3), .courses td.last, .courses thead th:nth-child(4), .courses .dist { display: none; }
   .schedule .when b { font-weight: 600; }
+  .schedule .note td { padding-left: 0; }
   .schedule .when, .schedule .start { font-size: 16px; }
   .schedule .open { font-size: 17px; }
-  .go-to a { min-height: 36px; padding: 4px 9px; font-size: 15px; }
   .stations .summary > .miles { width: 50px; }
-  .stations .more td:first-child:empty { display: none; }
+  .stations .more td { padding-left: 0; }
   .tools #search { width: 100%; }
   .tools #copy, .tools #print { display: none; }
   .season-races { gap: 6px; }
   .season-races a, .season-races span { padding: 7px 10px; font-size: 16px; }
   .season-races small { display: none; }
-  .results.wide td.name { white-space: normal; }
+  .results.wide td.name { max-width: 150px; }
   .results .minor { display: none; }
   .results .place { width: 48px; }
   .results .name { min-width: 0; }
@@ -631,19 +653,19 @@ textarea { min-height: 180px; }
   .results.wide .minor { display: table-cell; }
   .results.wide .name { min-width: 128px; }
   .results:not(.wide) .name { width: 100%; }
-  #past .name { width: auto; }
   .records :is(th, td) { padding-right: 8px; font-size: 15px; }
-  .records th:last-child { font-size: 14px; }
+  /* These scroll sideways, so that the names and times have room */
+  .records :is([data-table=records], [data-table=champions]) { min-width: 460px; }
+  .records :is([data-table=records], [data-table=champions]) th:first-child { width: 17%; }
   #past th, #past td { padding-right: 6px; font-size: 15px; }
 }
 
 @media (max-width: 440px) {
-  /* Leaves room for "Waabizheshikana" beside the buttons */
-  .series thead tr, .series .summary { grid-template-columns: 96px minmax(0, 1fr) auto; }
+  /* Leaves room for "Waabizheshikana" beside the button */
+  .series thead tr, .series .summary { grid-template-columns: minmax(0, 1fr) 110px 40px; }
   .schedule .when, .schedule .start, .schedule .open { font-size: 15px; }
   .schedule .open { line-height: 1.35; overflow-wrap: anywhere; }
   .schedule .summary > *, .schedule thead th { padding-right: 6px; }
-  .go-to a { padding: 4px 7px; font-size: 14px; }
   .card { grid-template-columns: 98px minmax(0, 1fr) auto; }
   .card b { font-size: 17px; }
 }

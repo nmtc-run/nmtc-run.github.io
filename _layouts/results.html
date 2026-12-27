@@ -47,7 +47,7 @@ layout: default
     <button type="button" class="button plain" id="print">Print</button>
   </div>
   <div class="table"><table class="results" id="results"></table></div>
-  <div class="buttons"><button type="button" class="button plain" id="more" hidden></button></div>
+  <div class="buttons"><button type="button" class="button plain" id="more" hidden></button><button type="button" class="button plain" id="all" hidden></button></div>
   <noscript><p>Results need JavaScript, which is turned off in your browser.</p></noscript>
 
   {% if page.fiveHundredMiles %}
@@ -72,6 +72,8 @@ layout: default
 <script>
   const RESULTS = {
     race: {{ page.race | jsonify }}, view: {{ page.view | jsonify }}, built: '{{ built }}',
+    // Years without results, such as {curnow: {2025: {date: '2025-07-12', reason: 'wildfire smoke'}}}
+    cancelled: {{ site.data.july-cancelled | jsonify }} || {},
     recordsSince: {{ page.recordsSince | default: 0 }},
     clubs: [{{ page.fiveHundredMiles | default: 0 }}, {{ page.thousandMiles | default: "Infinity" }}]
   };

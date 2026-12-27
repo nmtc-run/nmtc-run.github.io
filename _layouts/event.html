@@ -6,13 +6,13 @@ layout: default
 {% assign race_route = site.static_files | where: "path", race_route | first %}
 
 <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
-<section class="hero tall with-ridge" style="--color: {{ race_event.color }}">
+<section class="hero tall with-ridge" id="elevation-profile" style="--color: {{ race_event.color }}">
   <div class="map" id="race-map" role="region" aria-label="Map of the course and its aid stations" data-color="{{ race_event.color }}" data-route="{{ race_route.path }}?v={{ race_route.modified_time | date: '%s' }}"></div>
   <div class="words" data-covers-map>
     <h1>{{ race_event.name }}</h1>
     {% if race_page.summary %}<p>{{ race_page.summary }}</p>{% endif %}
     <dl class="facts">
-      <div><dt>Date</dt><dd>{{ race_page.date | date: "%B %-d, %Y" }}</dd></div>
+      <div><dt>Date</dt><dd>{{ race_day }}{% if race_off %} <span class="off">{% include cancelled.html reason=race_off.reason %}</span>{% endif %}</dd></div>
       <div><dt>Distance</dt><dd>{{ race_page.distance }}</dd></div>
       {% if race_page.ascent %}<div><dt>Elevation</dt><dd>{{ race_page.ascent }} up{% if race_page.descent %}, {{ race_page.descent }} down{% endif %}</dd></div>{% endif %}
       {% if race_page.finish %}
@@ -24,7 +24,8 @@ layout: default
       {% endif %}
     </dl>
     <div class="buttons">
-      {% if race_page.register_url %}
+      {% if race_off %}
+      {% elsif race_page.register_url %}
       <a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>Register on Ultrasignup</a>
       {% elsif race_page.register_note %}
       <a class="button" href="#registration">{{ race_page.register_note }}</a>
@@ -38,21 +39,11 @@ layout: default
   </div>
   {% endif %}
 </section>
-{% include strip.html sections="elevation-profile=Elevation;aid-stations=Aid stations;getting-to-the-start=Getting to the start;runner-support-during-the-race=Runner support;schedule=Schedule;race-rules=Rules;registration=Registration;results=Results;volunteer=Volunteer" %}
+{% include strip.html sections="aid-stations=Aid stations;getting-to-the-start=Getting to the start;runner-support-during-the-race=Runner support;schedule=Schedule;race-rules=Rules;registration=Registration;results=Results;volunteer=Volunteer" %}
 
 <div class="page">
-  {% if race_route %}
-  <h2 id="elevation-profile" class="first">Elevation</h2>
-  <div id="race-elevation" role="img" aria-label="Elevation along the course, with its aid stations"></div>
-  {% endif %}
-
   <div class="text with-photo">
   <div class="prose">
-    {% include race-section.html race=page.race id="t-shirts" %}
-    {% if section_html != "" %}
-      <h2>{{ section_title }}</h2>
-      {{ section_html }}
-    {% endif %}
     {% if race_page.overview %}
       <h2>Overview</h2>
       {% include race-text.html race=page.race text=race_page.overview %}
@@ -82,8 +73,7 @@ layout: default
         <td class="{% if station.drop_bags %}yes{% else %}no{% endif %}">{% if station.drop_bags %}Yes{% else %}No{% endif %}</td>
       </tr>
       <tr class="more" id="aid-{{ forloop.index }}-details">
-        <td></td>
-        <td colspan="4">
+        <td colspan="5">
           <dl class="figures">
             <div><dt>From last</dt><dd>{% if forloop.first %}None{% else %}{{ station.miles | minus: before | round: 1 }} mi{% endif %}</dd></div>
             <div><dt>To next</dt><dd>{% if following %}{{ following.miles | minus: station.miles | round: 1 }} mi{% else %}None{% endif %}</dd></div>
@@ -92,9 +82,8 @@ layout: default
               {%- if station.drop_bags and forloop.first %} – deposit bags here{% endif -%}
               {%- if station.drop_bags and forloop.last %} — collect bags here{% endif -%}</dd></div>
           </dl>
-          {% if station.gps %}<p><strong>GPS:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener">{{ station.gps }}</a></p>{% endif %}
+          {% if station.gps %}<p><strong>GPS:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener">{{ station.gps }}</a> <a class="go-to-line" href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener" aria-label="{{ station.name | escape }} on Google Maps" title="Google Maps">{% include icon-google-maps.html %}</a></p>{% endif %}
           {% if station.parking %}<p><strong>Parking:</strong> {{ station.parking | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
-          {% if station.gps %}<button type="button" class="button light show-on-map">Show it on the map</button>{% endif %}
         </td>
       </tr>
     </tbody>
@@ -141,8 +130,11 @@ layout: default
 
     {% include race-section.html race=page.race id="registration" %}
     <h2 id="registration">{{ section_title | default: "Registration" }}</h2>{{ section_html }}
+    {% unless race_off %}{% include race-section.html race=page.race id="t-shirts" %}{{ section_html }}{% endunless %}
     <a id="register-results"></a>
-    {% if race_page.register_url %}
+    {% if race_off %}
+    <p class="off">{% include cancelled.html reason=race_off.reason %}</p>
+    {% elsif race_page.register_url %}
     <div class="buttons"><a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>Ultrasignup</a></div>
     {% elsif race_page.register_note %}
     <p><strong>{{ race_page.register_note }}</strong></p>
