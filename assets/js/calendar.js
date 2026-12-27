@@ -73,8 +73,9 @@ function isNext(race) {
 
 /* A name too long for its table ends in "...". Pointing at it shows all of it. */
 document.addEventListener('mouseover', function (event) {
-  var cell = event.target.closest && event.target.closest('td.name, .who');
+  var cell = event.target.closest && event.target.closest('td.name, .who, .calendar th[scope=row]');
   if (!cell) return;
-  if (cell.scrollWidth > cell.clientWidth) cell.title = cell.firstChild.textContent;
-  else cell.removeAttribute('title');
+  if (cell.scrollWidth > cell.clientWidth) {
+    cell.title = (cell.querySelector('.open') || cell.firstChild).textContent;
+  } else cell.removeAttribute('title');
 });

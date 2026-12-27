@@ -270,8 +270,9 @@ li { margin-bottom: 7px; }
 .podium td:only-child { color: var(--muted); }
 .podium .who { width: 100%; max-width: 0; padding-right: 9px; }
 .podium td:not(:only-child):last-child { text-align: right; white-space: nowrap; }
-.about-club { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--rule); }
-.about-club h2 { margin-top: 0; }
+.about-club { columns: 2; column-gap: 40px; margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--rule); }
+.about-club h2 { margin-top: 0; column-span: all; }
+.about-club p, .about-club ul { margin-top: 0; break-inside: avoid; }
 
 #alert { position: relative; padding: 14px var(--edge); background: var(--red); color: #fff; }
 #alert.dark-blue { background: #002e5d; }
@@ -302,6 +303,8 @@ li { margin-bottom: 7px; }
 .calendar .summary { position: relative; border-top: 1px solid var(--rule); }
 .calendar .open::after { position: absolute; inset: 0; content: ""; }
 .schedule.calendar tbody th { padding-left: 22px; }
+/* Every name keeps to one line. One too long for the room left ends in "…" */
+.calendar tbody th { width: 56%; max-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .calendar i { display: inline-block; width: 11px; height: 11px; margin: 0 11px 0 -22px; border-radius: 50%; }
 .calendar th:nth-child(2) { width: 26%; }
 .calendar th:nth-child(3) { width: 18%; }
@@ -641,7 +644,7 @@ textarea { min-height: 180px; }
   .season-panel:active { background: color-mix(in srgb, var(--color) 68%, #000); }
   .season-panel:focus-visible { outline-color: #fff; outline-offset: -4px; }
   .home h1 { max-width: none; text-wrap: balance; }
-  .news, .about-club, .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
+  .news, .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
   /* Only the winners, each on a line */
   .podium { display: flex; border-top: 1px solid var(--rule); }
   .podium caption { flex: 0 0 104px; padding: 9px 0; }
@@ -654,7 +657,7 @@ textarea { min-height: 180px; }
   .leaders span:not(.who) { float: right; margin-left: 12px; }
   .news { gap: 38px; }
   .news img { height: 200px; }
-  .about-club { gap: 34px; margin-top: 38px; padding-top: 32px; }
+  .about-club { columns: 1; margin-top: 38px; padding-top: 32px; }
   .two { gap: 34px; }
   .text.with-photo { gap: 26px; }
   .races a > div { padding: 12px 18px 0; }
@@ -720,9 +723,10 @@ textarea { min-height: 180px; }
 @media (max-width: 440px) {
   /* Leaves room for "Waabizheshikana" beside the button */
   .series thead tr, .series .summary { grid-template-columns: minmax(0, 1fr) 110px 40px; }
-  .schedule .when, .schedule .start, .schedule .open { font-size: 15px; }
+  .schedule .when, .schedule .start, .schedule .open, .calendar :is(td, thead th) { font-size: 15px; }
   .schedule .open { line-height: 1.35; overflow-wrap: anywhere; }
   .schedule .summary > *, .schedule thead th { padding-right: 6px; }
+  .schedule.calendar tbody th { padding-right: 3px; }  /* "Curnow Marathon" just fits at 360 pixels wide */
 }
 
 @media (max-width: 370px) {

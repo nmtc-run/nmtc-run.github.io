@@ -50,27 +50,29 @@ layout: default
           Object.assign(document.getElementById('home-photo'), photos[Math.floor(Math.random() * photos.length)]);
         })();
       </script>
-      <h2 id="events">Our races</h2>
-      <p>Two free series of short races, in the spring and fall, and a marathon and an ultra in July.</p>
+      {%- comment -%} The number of races comes from the two schedules {%- endcomment -%}
+      {%- include series-facts.html season="spring" -%}
+      {%- assign series_races = facts_number -%}
+      {%- include series-facts.html season="fall" -%}
+      {%- assign series_races = series_races | plus: facts_number %}
+      <h2 id="events">Three seasons of trail racing</h2>
+      <p>{{ series_races }} shorter routes in Spring and Fall. Two big events in July: the marathon and one of the longest-running trail ultras in the USA.</p>
       <p><a class="more" href="/race">About our races</a></p>
     </section>
     <section>
       <img src="/img/aid-station.jpeg" alt="Volunteers at an aid station table" loading="lazy">
-      <h2>YOU make Voyageur and Curnow possible</h2>
-      <p>Well-marked courses. Well-stocked aid stations. This stuff just doesn’t happen without volunteers!</p>
+      <h2>100% volunteer-run</h2>
+      <p>NMTC is a nonprofit run entirely by volunteers like you. Join us!</p>
       <p><a class="more" href="/volunteer">Volunteer</a></p>
     </section>
   </div>
 
+  {% if page.display-this-content %}
   <div class="about-club">
-    {% if page.display-this-content %}
-    <div class="prose">
-      {% if page.subtitle %}<h2>{{ page.subtitle }}</h2>{% endif %}
-      {% include page-text.html %}
-    </div>
-    {% endif %}
-    <div class="prose">{% include news-feed-2.html %}</div>
+    {% if page.subtitle %}<h2>{{ page.subtitle }}</h2>{% endif %}
+    {% include page-text.html %}
   </div>
+  {% endif %}
 </div>
 
 {% assign built = site.time | date: "%s" %}
