@@ -10,8 +10,8 @@ layout: default
   <div class="map" id="home-map" role="region" aria-label="Map of the race courses" data-topo-only></div>
   <div class="words" data-covers-map>
     <div class="shortcuts">
-      <div id="to-next"><a href="/race"><small>Next race</small><strong>Schedule to come</strong><span>See our races</span></a></div>
-      <div id="to-latest"><a href="/results"><small>Latest results</small><strong>Every race</strong><span></span></a></div>
+      <div id="to-next"><a href="/race"><small>Next race</small><strong>Schedule to come</strong></a></div>
+      <div id="to-latest"><a href="/results"><small>Latest results</small><strong>Every race</strong></a></div>
     </div>
     <h1>{{ page.article-title | default: page.title }}</h1>
     <div class="seg" role="group" aria-label="Which race to show" data-under-bar hidden>
@@ -19,12 +19,12 @@ layout: default
       <button type="button" data-season="{{ event.series | default: event.race }}" style="--color: {{ event.color }}">{{ event.slug | replace: " 50", " 50 mi" | replace_first: " ", " <small>" }}</small></button>
       {% endfor %}
     </div>
-    <div class="next-race" hidden></div>
+    <a class="season-link" hidden>See the <span></span> page</a>
   </div>
   <div class="floor" data-map-floor data-covers-map>
     <svg class="ridge live" aria-hidden="true"></svg>
   </div>
-  <div class="race-list"></div>
+  <a class="season-panel" hidden><strong></strong><span>Schedule, registration, and results</span></a>
 </section>
 
 <div class="page">

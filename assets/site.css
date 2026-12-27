@@ -65,7 +65,7 @@ li { margin-bottom: 7px; }
 .skip:focus { left: 8px; top: 8px; }
 .short { display: none; }
 
-/* ── The bar at the top, and the tabs along the bottom of a phone ── */
+/* ── The bar at the top, and a phone's menu ── */
 
 .frame { position: relative; }
 .top { position: absolute; z-index: 20; top: 20px; right: calc(var(--edge) - 16px); left: calc(var(--edge) - 16px); display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 10px 8px 16px; border-radius: var(--round-big); background: #fff; box-shadow: var(--soft-edge); }
@@ -75,7 +75,6 @@ li { margin-bottom: 7px; }
 .main li { position: relative; margin: 0; }
 .main > ul { display: flex; gap: 2px; }
 .tab { display: flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: var(--round); font-size: 18px; font-weight: 600; text-decoration: none; }
-.tab svg { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 /* The page you're on has a thick line under its name */
 .tab, .strip a, .main li li a { position: relative; }
 .tab.on::after, .strip a[aria-current]::after, .main li li a[aria-current]::after { position: absolute; right: 12px; bottom: 0; left: 12px; height: 4px; background: var(--ink); content: ""; }
@@ -88,10 +87,9 @@ li { margin-bottom: 7px; }
 .main li li a:hover { background: var(--land); }
 .main li li a[aria-current] { font-weight: 700; }
 :is(.main, .foot) small { color: var(--muted); font-size: 15px; font-weight: 400; }
-.tabs { display: none; }
 
 .find { margin-left: auto; }
-.find-open { display: none; }
+.find-open, .menu-links { display: none; }
 .find-box { position: relative; }
 .find svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 .find-box > svg { position: absolute; top: 14px; left: 14px; pointer-events: none; }
@@ -126,22 +124,30 @@ li { margin-bottom: 7px; }
 .home h1 { max-width: 11.5em; font-size: clamp(32px, 3.5vw, 48px); }
 .home .seg { display: flex; width: var(--headline, 100%); margin-top: 18px; border: 0; border-radius: var(--round-big); box-shadow: var(--soft-edge); }
 .home .seg[hidden] { display: none; }
-.shortcuts { display: none; }  /* Only on a phone */
+/* The next race, with its series beside it, and the latest results. They're as
+   wide, and as tall, as the races' buttons, and look like them. They're side by side if
+   there's room, as on an upright tablet */
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 324px), 1fr)); gap: 8px; width: var(--headline, 100%); }
+.shortcuts > div { display: flex; min-height: 58px; overflow: hidden; border-radius: var(--round-big); background: #fff; box-shadow: var(--soft-edge); }
+.shortcuts a { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; padding: 6px 14px; line-height: 1.25; text-decoration: none; }
+.shortcuts a:hover { background: var(--land); }
+.shortcuts a:active { background: var(--tab); }
+.shortcuts a:focus-visible { outline-offset: -4px; }
+.shortcuts small { font-size: 15px; font-weight: 500; }
+.shortcuts strong, .shortcuts small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shortcuts strong { font: 800 18px/1.2 var(--head); text-transform: uppercase; }
+.shortcuts .series { flex: none; width: 104px; padding-inline: 8px; font-weight: 500; text-align: center; }
+.home .shortcuts + h1 { margin-top: 20px; }
 .home .seg > * { position: relative; flex: 1 1 auto; flex-direction: column; justify-content: center; min-height: 58px; padding: 0 3px; font: 600 18px/1.2 var(--sans); text-transform: uppercase; }
 .home .seg > * + *::before, .shortcuts .series::before { position: absolute; top: 12px; bottom: 12px; left: 0; width: 1px; background: var(--line); content: ""; }
 .home .seg > .on::before, .home .seg > .on + *::before { display: none; }
 .home .seg small { color: var(--muted); font: 500 14px/1.3 var(--sans); text-transform: none; }
 .home .seg .on small { color: inherit; }
-/* The next race, under the buttons */
-.next-race { width: var(--headline, 100%); margin-top: 10px; padding: 12px 16px 14px; border-radius: var(--round-big); background: #fff; box-shadow: var(--soft-edge); line-height: 1.35; }
-.next-race[hidden] { display: none; }
-.next-race p { display: flex; justify-content: space-between; gap: 14px; margin: 0; font-size: 16px; }
-.next-race p b { font: 800 15px/1.45 var(--head); text-transform: uppercase; }
-.next-race .which { display: block; margin-top: 6px; text-decoration: none; }
-.next-race strong { display: block; font: 800 24px/1.15 var(--head); text-transform: uppercase; }
-.next-race a.which:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.next-race span { display: block; margin-top: 3px; }
-.race-list { display: none; }
+/* To the page of the races shown. On a phone, it's a panel under the map */
+.season-link { display: block; width: fit-content; margin-top: 10px; font-size: 16px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.season-link::after, .season-panel::after { content: " ›"; font-weight: 700; }
+.season-link:hover { text-decoration-thickness: 2px; }
+.season-panel { display: none; }
 /* A race's facts: plain words, so that only buttons look like buttons */
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 18px; margin: 18px 0 0; line-height: 1.4; }
 .facts div { display: contents; }
@@ -164,6 +170,8 @@ li { margin-bottom: 7px; }
 .ridge polyline.hit { stroke-width: 30; pointer-events: stroke; }
 .ridge circle.hit { pointer-events: all; cursor: pointer; }
 .home .ridge, .series-map .ridge { cursor: pointer; }
+/* Swiping along it isn't for scrolling the page, but swiping up or down is */
+.ridge.live { touch-action: pan-y pinch-zoom; }
 /* A race's part of the elevation, while it's pointed at */
 .ridge.live .part { fill: none; pointer-events: none; }
 .ridge.live .part.on { fill: color-mix(in srgb, var(--color) 42%, #fff); }
@@ -191,13 +199,13 @@ li { margin-bottom: 7px; }
 .page { padding: 40px var(--edge) 0; }
 
 .foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; margin-top: 60px; padding: 40px var(--edge) 48px; background: var(--foot); }
-.foot h2 { margin: 0 0 8px; font: 700 19px/1.3 var(--sans); text-transform: none; }
-.foot ul { margin: 0; padding: 0; list-style: none; }
-.foot li { margin: 0; }
-.foot li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 0; text-decoration: none; }
-.foot li a:hover { text-decoration: underline; }
-.foot small { white-space: nowrap; }
-.foot p { margin: 0; color: var(--muted); }
+:is(.foot, .menu-links) h2 { margin: 0 0 8px; font: 700 19px/1.3 var(--sans); text-transform: none; }
+:is(.foot, .menu-links) ul { margin: 0; padding: 0; list-style: none; }
+:is(.foot, .menu-links) li { margin: 0; }
+:is(.foot, .menu-links) li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 0; text-decoration: none; }
+:is(.foot, .menu-links) li a:hover { text-decoration: underline; }
+:is(.foot, .menu-links) small { white-space: nowrap; }
+:is(.foot, .menu-links) p { margin: 0; color: var(--muted); }
 .foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; grid-column: 1 / -1; }
 .foot-end .buttons { margin: 0; }
 .foot-end .button { justify-content: center; width: 12em; padding: 6px 10px; border: 1px solid var(--edge-line); background: none; color: var(--muted); font-size: 15px; font-weight: 400; }
@@ -356,7 +364,6 @@ li { margin-bottom: 7px; }
 .facts .off { font-weight: 700; }
 .calendar .off { font-size: 16px; overflow-wrap: anywhere; }
 .results tr:focus { outline: none; }
-.card .off { display: block; font: 600 15px/1.3 var(--sans); }
 .schedule small { display: none; color: var(--muted); font-size: 15px; font-weight: 400; }
 .badge { display: none; margin-left: 10px; padding: 3px 9px; border-radius: var(--round-small); background: color-mix(in srgb, var(--color) 17%, #fff); font-size: 15px; font-weight: 700; }
 .race.is-next .badge { display: inline-block; }
@@ -530,29 +537,48 @@ textarea { min-height: 180px; }
   html { scroll-padding-top: 70px; }
   /* An iPhone colors the space behind its clock like the body, so that's the
      land's color, as in the maps under it. The page itself stays white */
-  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); background: var(--land); }
+  body { background: var(--land); }
   .frame { padding-bottom: 44px; background: #fff; }
   /* A page's own menu, too, so that it matches when it's held at the top */
   .strip { background: var(--land); }
   .short { display: inline; }
 
-  .top { top: 12px; right: 12px; left: 12px; min-height: 54px; padding: 5px 6px 5px 13px; }
+  .top { top: 12px; right: 12px; left: 12px; min-height: 54px; touch-action: manipulation; padding: 5px 6px 5px 13px; }
   .top .mark img { width: 126px; }
+  /* Partway down a page, the bar comes back with any scrolling up. It has the
+     land's color around it, and a page's own menu moves down to make room */
+  .bar-off .top { position: fixed; z-index: 1500; background: var(--land); transform: translateY(-90px); transition: transform .2s; }
+  .bar-off.bar-back .top, .bar-off .top:has(:focus-visible) { transform: none; }
+  .bar-off .top::before { position: absolute; z-index: -1; inset: -12px -12px -8px; background: var(--land); content: ""; }
+  .bar-off .top::after { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #fff; box-shadow: inherit; content: ""; }
+  .strip { transition: top .2s; }
+  .bar-back .strip { top: 74px; }
   .main { display: none; }
-  .tabs { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: #fff; }
-  .tabs .tab { flex-direction: column; gap: 2px; min-height: 54px; padding: 3px 0; background: none; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.3; }
-  .tabs .tab svg { display: block; width: 58px; height: 30px; padding: 3px 0; }
-  .tabs .tab.on { color: var(--ink); font-weight: 800; }
-  .tabs .tab.on::after { right: 26%; left: 26%; }
-
-  .find-open { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
-  .find-open svg { width: 22px; height: 22px; }
-  .find-box { position: absolute; top: calc(100% + 6px); right: 0; left: 0; display: none; padding: 8px; border-radius: var(--round-big); background: #fff; box-shadow: 0 14px 28px #1f242533; }
-  .find.open .find-box { display: block; }
-  .find-box > svg { top: 22px; left: 22px; }
-  .find .find-box input { width: 100%; }
-  #find-list, .find-none { position: static; width: 100%; padding: 8px 0 0; box-shadow: none; }
-  .find-none { padding: 12px 4px 6px; }
+  /* The menu covers the page, under the bar, which stays where it is. Its
+     button's three lines turn into an X */
+  .find-open { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .find .find-open svg { width: 26px; height: 26px; stroke-width: 2.5; }
+  .find-open path { transform-origin: 12px 12px; transition: transform .2s, opacity .1s; }
+  .open .find-open path:nth-child(1) { transform: rotate(45deg) translateY(6px) scaleX(1.25); }
+  .open .find-open path:nth-child(2) { opacity: 0; }
+  .open .find-open path:nth-child(3) { transform: rotate(-45deg) translateY(-6px) scaleX(1.25); }
+  .find-box { position: fixed; z-index: -2; inset: 0; display: none; flex-direction: column; padding: 82px var(--edge) 0; background: var(--land); }
+  .open .find-box { display: flex; animation: show .15s; }
+  @keyframes show { from { opacity: 0; } }
+  .menu-open, .menu-open body { overflow: hidden; }
+  /* The page would show behind an iPhone's buttons */
+  .menu-open :is(main, .foot) { visibility: hidden; }
+  .menu-open .frame { background: none; }
+  .menu-open .top { z-index: 2000; background: none; }
+  .menu-open .top::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #fff; box-shadow: inherit; content: ""; }
+  .find-box > svg { top: 97px; left: calc(var(--edge) + 14px); }
+  .find .find-box input { flex: none; width: 100%; height: 48px; background: #fff; }
+  .find .find-box input:focus { outline: 2px solid var(--ink); outline-offset: -1px; border-radius: var(--round); }
+  .menu-links, #find-list, .find-none { position: static; flex: 1; width: auto; margin: 0 calc(var(--edge) * -1); padding: 22px var(--edge) calc(30px + env(safe-area-inset-bottom)); overflow-y: auto; border-radius: 0; background: none; box-shadow: none; overscroll-behavior: contain; }
+  .menu-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 26px 24px; }
+  .menu-links li a { padding: 7px 0; }
+  .menu-links [aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+  :is(#find-list, .find-none):not([hidden]) ~ .menu-links { display: none; }
   #find-list a { padding: 11px 10px; }
 
   h1, .band h1 { font-size: 28px; }
@@ -562,14 +588,15 @@ textarea { min-height: 180px; }
   .hero > .map { position: relative; height: min(430px, 58vh); }
   .words, .home .words { width: auto; margin: 0; padding: 20px var(--edge) 22px; border-radius: 0; background: #fff !important; }
   .hero.every-course { min-height: 0; }
-  /* A series' elevation is right under its map, which shows what's tapped */
-  .hero.series-map { display: flex; }
-  .series-map .words { order: 1; }
+  /* The elevation is along the bottom of the map, as on a computer */
+  .hero.with-ridge { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .with-ridge > .map { grid-area: 1 / 1; height: min(490px, 64vh); }
+  .with-ridge .words { grid-row: 2; }
+  .with-ridge .floor { grid-area: 1 / 1; align-self: end; }
   .every-course .key { padding: 0 var(--edge); }
   .leaflet-control-zoom { display: none; }  /* Two fingers do it */
   .layers .layers-open, .map-all { width: 44px; height: 44px; }
-  .with-ridge .floor { padding-top: 6px; background: #fff; }
-  .ridge { height: 64px; }
+  .ridge { height: 88px; }
   .map-name > * { font-size: 16px; }
   .town span { font-size: 18px; }
   .town.lake span { font-size: 19px; }
@@ -578,40 +605,27 @@ textarea { min-height: 180px; }
   .page { padding-top: 26px; }
 
   /* The home page: two buttons, the headline, the races' buttons on the map,
-     the elevation, and the list of races. The map runs up behind the headline.
-     The list marks the next race, so its box isn't needed */
-  .hero.home { display: grid; grid-template-rows: auto min(360px, 43vh) auto auto; grid-template-columns: minmax(0, 1fr); background: #fff; }
+     and the elevation along its bottom. The map runs up behind the headline */
+  .hero.home { display: grid; grid-template-rows: auto min(420px, 51vh) auto; grid-template-columns: minmax(0, 1fr); background: #fff; }
   .home > .map { grid-row: 1 / 3; grid-column: 1; height: auto; }
+  .home.with-ridge .floor { grid-row: 2; }
   .home .words { z-index: 1100; grid-row: 1; grid-column: 1; padding: 76px 12px 0; background: none !important; }
   .home.zoomed .words { background: var(--land) !important; }
-  .home h1 { margin: 20px calc(var(--edge) - 12px) 0; }
+  .shortcuts { width: auto; }
+  .home h1, .home .shortcuts + h1 { margin: 20px calc(var(--edge) - 12px) 0; }
+  .hero.every-course { grid-template-rows: auto min(360px, 43vh) auto; }  /* It has no elevation */
   .every-course .words { padding-bottom: 22px; }
   .every-course .words p { margin: 10px calc(var(--edge) - 12px) 0; }
   .home .seg { width: auto; margin-top: 18px; }
-  /* The next race, with its series beside it, and the latest results. They're
-     as wide as the bar and the races' buttons, and look like them */
-  .shortcuts { display: grid; gap: 8px; }
-  .shortcuts > div { display: flex; min-height: 76px; overflow: hidden; border-radius: var(--round-big); background: #fff; box-shadow: var(--soft-edge); }
-  .shortcuts a { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; padding: 8px 14px; line-height: 1.25; text-decoration: none; }
-  .shortcuts a:active { background: var(--tab); }
-  .shortcuts a:focus-visible { outline-offset: -4px; }
-  .shortcuts small, .shortcuts span { font-size: 15px; font-weight: 500; }
-  .shortcuts strong, .shortcuts span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .shortcuts strong { font: 800 18px/1.2 var(--head); text-transform: uppercase; }
-  .shortcuts .series { flex: none; width: 104px; padding-inline: 8px; font-weight: 700; text-align: center; }
   .home .seg > * { min-height: 52px; font-size: 17px; }
-  .race-list { display: block; padding: 14px var(--edge) 0; }
+  .season-link { display: none; }
+  .season-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 13px var(--edge) 14px; background: color-mix(in srgb, var(--color) 82%, #000); color: #fff; text-decoration: none; }
+  .season-panel strong { font: 800 20px/1.2 var(--head); text-transform: uppercase; }
+  .season-panel span { grid-row: 2; font-size: 16px; font-weight: 500; line-height: 1.35; }
+  .season-panel::after { grid-row: 1 / 3; grid-column: 2; font-size: 26px; line-height: 1; }
+  .season-panel:active { background: color-mix(in srgb, var(--color) 68%, #000); }
+  .season-panel:focus-visible { outline-color: #fff; outline-offset: -4px; }
   .home h1 { max-width: none; text-wrap: balance; }
-  .next-race { display: none; }
-  .card { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--rule); line-height: 1.35; text-decoration: none; }
-  .card b { font-size: 18px; line-height: 1.2; }
-  .card span { font-size: 16px; }
-  .card i { font-style: normal; font-weight: 700; }
-  .card.past { color: var(--muted); }
-  .card.next { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 6px; padding: 12px 15px; border: 0; border-radius: var(--round-big); background: color-mix(in srgb, var(--color) 17%, #fff); }
-  .card.next b { grid-row: 1; margin-bottom: 3px; font: 800 18px/1.15 var(--head); text-transform: uppercase; }
-  .card.next .when { grid-row: 2; }
-  .card.next .dist { grid-row: 1 / 3; grid-column: 2; }
   .news, .about-club, .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
   /* Only the winners, each on a line */
   .podium { display: flex; border-top: 1px solid var(--rule); }
@@ -622,7 +636,6 @@ textarea { min-height: 180px; }
   .podium td { padding: 9px 0; border: 0; }
   .podium .who { width: auto; max-width: none; padding-right: 0; }
   .leaders li { overflow: hidden; border-top: 1px solid var(--rule); font-size: 16px; }
-  .leaders b { display: inline; }
   .leaders span:not(.who) { float: right; margin-left: 12px; }
   .news { gap: 38px; }
   .news img { height: 200px; }
@@ -635,7 +648,7 @@ textarea { min-height: 180px; }
   .group-photo { height: 170px; }
   .pages a { min-height: 68px; }
   .pages b { font-size: 19px; }
-  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; padding-top: 30px; }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; padding-top: 30px; background: var(--land); }
 
   .schedule .summary > *, .schedule thead th { padding-right: 9px; }
   .schedule .open { font-size: 17px; }
@@ -695,14 +708,12 @@ textarea { min-height: 180px; }
   .schedule .when, .schedule .start, .schedule .open { font-size: 15px; }
   .schedule .open { line-height: 1.35; overflow-wrap: anywhere; }
   .schedule .summary > *, .schedule thead th { padding-right: 6px; }
-  .card { grid-template-columns: 98px minmax(0, 1fr) auto; }
-  .card b { font-size: 17px; }
 }
 
 @media (max-width: 370px) {
-  .shortcuts a { padding: 8px 10px; }
+  .shortcuts a { padding: 6px 10px; }
   .shortcuts .series { width: 90px; }
-  .shortcuts small, .shortcuts span, .shortcuts .series { font-size: 14px; }
+  .shortcuts small, .shortcuts .series { font-size: 14px; }
   .shortcuts strong { font-size: 16px; }
   h1, .hero h1, .band h1 { font-size: 25px; }
   .top .mark img { width: 112px; }
@@ -710,17 +721,14 @@ textarea { min-height: 180px; }
   .seg > * { padding: 0 8px; font-size: 15px; }
   .home .seg > * { font-size: 15px; }
   .home .seg small { font-size: 13px; }
-  .card { grid-template-columns: 86px minmax(0, 1fr) auto; gap: 0 6px; }
-  .card b { font-size: 15px; overflow-wrap: anywhere; }
-  .card span { font-size: 15px; }
   .g-recaptcha { transform: scale(.9); transform-origin: 0 0; }
   .captcha-wrapper { overflow: hidden; }
 }
 
-@media (prefers-reduced-motion: reduce) { .main li > ul { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .main li > ul, .find-open path, .bar-off .top, .strip { transition: none; } .open .find-box { animation: none; } }
 
 @media print {
-  .top, .tabs, .strip, .foot, .filters, .this-season, .tools, .buttons, .map { display: none !important; }
+  .top, .strip, .foot, .filters, .this-season, .tools, .buttons, .map { display: none !important; }
   .band { background: none; }
   .band > div, .page { padding: 0 0 12px; }
   body { font-size: 12px; }

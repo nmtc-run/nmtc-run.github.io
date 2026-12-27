@@ -1,24 +1,4 @@
 {%- comment -%} The menu again, at the foot of every page, with a few more links {%- endcomment -%}
 <footer class="foot">
-  <div>
-    <h2>Race</h2>
-    <ul>
-      {% include race-links.html dates=false %}
-      <li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>
-    </ul>
-  </div>
-  {%- for group in site.data.menu %}
-  <div>
-    <h2>{{ group.heading }}</h2>
-    <ul>
-      {%- for item in group.items %}
-      <li><a href="{{ item.page }}">{{ item.name }}</a></li>
-      {%- endfor %}
-    </ul>
-  </div>
-  {%- endfor %}
-  <div class="foot-end">
-    <p>Northern Minnesota Track Club</p>
-    {% include facebook-buttons.html %}
-  </div>
+{% include menu-links.html %}
 </footer>

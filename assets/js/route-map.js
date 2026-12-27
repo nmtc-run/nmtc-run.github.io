@@ -395,6 +395,20 @@ function drawRoute(map, lines, color, weight) {
   return route;
 }
 
+/* Whether a finger's move is a swipe along the elevation, rather than the start
+ * of scrolling the page. Once it is, it stays one until the finger lifts.
+ */
+function swipesOn(ridge) {
+  var from = null, swiping = false;
+  ridge.addEventListener('pointerdown', function (event) { from = event; swiping = false; });
+  return function (event) {
+    if (!from) return false;
+    var x = Math.abs(event.clientX - from.clientX), y = Math.abs(event.clientY - from.clientY);
+    swiping = swiping || (x > 6 && x > y);
+    return swiping;
+  };
+}
+
 /* A course's elevation, along the bottom of its map. Each point of climb is how
  * far along the course it is, and how high, both from 0 to 1. It returns a
  * function that says where a distance along the course is in the drawing.
@@ -406,11 +420,14 @@ function drawRoute(map, lines, color, weight) {
  */
 function drawRidge(mapBox, ridge, climb, inset) {
   var width = ridge.parentNode.clientWidth;
-  var over = !window.matchMedia('(max-width: 860px)').matches;  // On the map
-  var tall = over ? 110 : 64, raise = 0, start = inset || 0, end = width - start;
+  var phone = window.matchMedia('(max-width: 860px)').matches;
+  var tall = phone ? 88 : 110, raise = 0, start = inset || 0, end = width - start;
   var frame = mapBox.getBoundingClientRect();
-  if (over) {
-    end = mapBox.querySelector('.leaflet-control-zoom').getBoundingClientRect().left - frame.left
+  var buttons = Array.from(mapBox.querySelectorAll('.leaflet-control-zoom, .layers-open, .map-all'))
+    .map(function (button) { return button.getBoundingClientRect(); })
+    .filter(function (box) { return box.width; });
+  if (buttons.length) {
+    end = Math.min.apply(null, buttons.map(function (box) { return box.left; })) - frame.left
       - (inset ? 18 : 0);  // A dot at the finish needs room
   }
   var course = climb.map(function (point) {
@@ -419,17 +436,15 @@ function drawRidge(mapBox, ridge, climb, inset) {
   var line = [[-20, course[0][1]]].concat(
     course, [[width + 20, course[course.length - 1][1]]]
   );
-  if (over) {
-    var credit = mapBox.querySelector('.leaflet-control-attribution').getBoundingClientRect();
-    var left = credit.left - frame.left - 8;
-    var lowest = line.reduce(function (low, point, i) {
-      var next = line[i + 1];
-      if (!next || next[0] < left) return low;
-      var part = Math.max(0, (left - point[0]) / (next[0] - point[0]));
-      return Math.min(low, point[1] + (next[1] - point[1]) * part, next[1]);
-    }, tall);
-    raise = Math.max(0, credit.height + 9 - lowest);
-  }
+  var credit = mapBox.querySelector('.leaflet-control-attribution').getBoundingClientRect();
+  var left = credit.left - frame.left - 8;
+  var lowest = line.reduce(function (low, point, i) {
+    var next = line[i + 1];
+    if (!next || next[0] < left) return low;
+    var part = Math.max(0, (left - point[0]) / (next[0] - point[0]));
+    return Math.min(low, point[1] + (next[1] - point[1]) * part, next[1]);
+  }, tall);
+  raise = Math.max(0, credit.height + 9 - lowest);
   var height = Math.ceil(tall + raise);
   var points = line.map(function (point) {
     return point[0].toFixed(1) + ',' + (height - raise - point[1]).toFixed(1);

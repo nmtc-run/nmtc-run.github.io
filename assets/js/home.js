@@ -20,19 +20,19 @@
   fitButtons();
   document.fonts.ready.then(function () {
     fitButtons();
-    if (!map) return;  // On a phone, the title's height sets the map's
+    if (!map) return;  // The title's height can change, and a phone's sets the map's
     map.invalidateSize({animate: false});
     map.showLines(names.lines, {many: routes.length > 1});
   });
   window.addEventListener('resize', fitButtons);
 
-  /* A phone's two buttons over the headline. Until there's a next race, or
+  /* The two buttons over the headline. Until there's a next race, or
      the results are read, they go to all of them. */
-  function fillShortcut(id, page, name, about) {
+  function fillShortcut(id, page, name, day) {
     var link = document.querySelector('#' + id + ' a');
     link.href = page;
     link.querySelector('strong').textContent = name;
-    link.querySelector('span').textContent = about;
+    link.querySelector('small').append(': ' + day);
   }
   /* A series race's button has a right part, for its series. */
   function addSeries(id, page, text) {
@@ -41,9 +41,7 @@
     document.getElementById(id).append(link);
   }
   if (next) {
-    fillShortcut('to-next', next.page, next.name,
-                 [next.distance, dayOf(next.date)].filter(Boolean).join(', '));
-    if (next.date === today) document.querySelector('#to-next small').textContent = 'Today';
+    fillShortcut('to-next', next.page, next.name, next.date === today ? 'Today' : dayOf(next.date));
     if (next.series) addSeries('to-next', SEASONS[next.season].page, SEASONS[next.season].name);
   }
 
@@ -55,8 +53,13 @@
       button.classList.toggle('on', on);
       button.setAttribute('aria-pressed', on);
     });
-    fillNext(season);
-    fillList(season);
+    // The way to its page: a link under the buttons, or a phone's panel
+    ['.season-link', '.season-panel'].forEach(function (one) {
+      var link = hero.querySelector(one);
+      link.href = SEASONS[season].page;
+      link.firstElementChild.textContent = SEASONS[season].name;
+      link.hidden = false;
+    });
     if (map) drawSeason(season);
   }
 
@@ -65,65 +68,6 @@
     if (text) item.textContent = text;
     if (name) item.className = name;
     return item;
-  }
-
-  /* The box under the buttons: the next race of the ones they show. */
-  function fillNext(season) {
-    var box = hero.querySelector('.next-race');
-    var day = CALENDAR.find(function (one) {
-      return one.season === season && one.date >= today && isOn(one);
-    });
-    // A July race that's cancelled still shows, until its day is past
-    var off = !day && CALENDAR.find(function (one) {
-      return one.season === season && !one.series && one.date >= today && one.cancelled;
-    });
-    var top = make('p');
-    top.append(off ? make('b', cancelledText(off.reason), 'off') : make('b', !day || day !== next ? 'Coming up'
-      : day.date === today ? 'Today' : 'Next race'));
-    if (!off && (!day || day.series)) {
-      var about = make('a', SEASONS[season].name);
-      about.href = SEASONS[season].page;
-      top.append(about);
-    }
-    box.replaceChildren(top);
-    day = day || off;
-    if (day) {
-      var race = make('a', '', 'which');
-      race.href = day.page;
-      race.append(make('strong', day.name), make('span', dayOf(day.date)
-        + (day.distance ? ', ' + day.distance : '')));
-      box.append(race);
-    } else {
-      var later = make('div', '', 'which');
-      later.append(make('strong', nextYear(season)), make('span', 'Schedule to come'));
-      box.append(later);
-    }
-    box.hidden = false;
-  }
-
-  /* "Spring 2028" or "July 2028", the year after a category's last race. */
-  function nextYear(season) {
-    var last = CALENDAR.filter(function (one) { return one.season === season && one.date; }).pop();
-    var year = last ? Number(last.date.slice(0, 4)) + 1 : today.slice(0, 4);
-    return (last && last.series ? SEASONS[season].name.split(' ')[0] : 'July') + ' ' + year;
-  }
-
-  /* On a phone, the same races as a list. */
-  function fillList(season) {
-    hero.querySelector('.race-list').replaceChildren.apply(
-      hero.querySelector('.race-list'), CALENDAR.filter(function (day) {
-        return day.season === season && (isOn(day) || day.cancelled);
-      }).map(function (day) {
-        var row = make('a', '', 'card' + (day === next ? ' next' : day.date < today ? ' past' : ''));
-        row.href = day.page;
-        var when = make('span', '', 'when');
-        if (day === next) when.append(make('i', day.date === today ? 'Today: ' : 'Next: '));
-        when.append(dayOf(day.date) + (day === next && day.clock ? ', ' + day.clock : ''));
-        var name = make('b', day.name);
-        if (day.cancelled) name.append(make('small', cancelledText(day.reason), 'off'));
-        row.append(when, name, make('span', day.distance, 'dist'));
-        return row;
-      }));
   }
 
   function drawSeason(season) {
@@ -209,7 +153,7 @@
         if (!series) {
           return {
             title: (one.race === 'curnow' ? 'Curnow ' : 'Voyageur ') + one.year,
-            name: SEASONS[one.race].name, about: 'July ' + one.year,
+            name: SEASONS[one.race].name, day: 'July ' + one.year,
             page: page,
             rows: all[one.year].slice().sort(function (a, b) {
               return a.place - b.place;
@@ -231,7 +175,7 @@
             month: 'long', day: 'numeric', year: 'numeric'
           }),
           name: rows[0].course,
-          about: SEASONS[one.race.replace('-series', '')].name + ', ' + dayOf(day.slice(0, 10), {
+          day: dayOf(day.slice(0, 10), {
             month: 'short', day: 'numeric', year: 'numeric'
           }),
           page: page + '&course=' + encodeURIComponent(rows[0].course),
@@ -324,7 +268,7 @@
 
   newest().then(finishesOf).then(function (race) {
     var boxes = document.querySelectorAll('#latest > div');
-    fillShortcut('to-latest', race.page, race.name, race.about);
+    fillShortcut('to-latest', race.page, race.name, race.day);
     if (race.standings) addSeries('to-latest', race.standings.page, 'Overall standings');
     fillResults(boxes[0], race);
     if (race.standings && race.standings.rows.length) fillStandings(boxes[1], race.standings);

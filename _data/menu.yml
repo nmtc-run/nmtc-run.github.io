@@ -1,12 +1,11 @@
-# The site's menu: across the top, along the bottom of a phone, and at the
+# The site's menu: across the top, behind the button on a phone, and at the
 # foot of every page. The races come first, from event-data.yml, followed by
 # these groups. page is where a group's own name leads. A group without one is
-# only at the foot of the page. strip: false leaves a group or a page out
+# only at the foot of the page and in a phone's menu. strip: false leaves a group or a page out
 # of the bar under the titles of a group's pages, and the page has no bar.
 
 - heading: Results
   page: /results
-  icon: M5 21V10h4v11M10 21V4h4v17M15 21v-8h4v8
   items:
     - name: Race results
       page: /results
@@ -25,7 +24,6 @@
 - heading: Crew
   page: /crew
   strip: false
-  icon: M3 20c0-4 2.5-6 6-6s6 2 6 6M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7zM15.5 4.3a3.5 3.5 0 0 1 0 6.4M17.5 14.3c2.3.7 3.5 2.6 3.5 5.7
   items:
     - name: Volunteer
       page: /volunteer

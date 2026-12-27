@@ -1,5 +1,6 @@
 /* The search box at the top of every page. It looks through /find.json, which
- * it reads the first time someone uses it.
+ * it reads the first time someone uses it. On a phone, it's at the top of the
+ * menu, which this opens and closes.
  */
 (function () {
   var box = document.getElementById('find');
@@ -93,11 +94,54 @@
     words.setAttribute('aria-activedescendant', items[at].id);
   }
 
-  function showBox(on) {  // On a phone, it's behind the button
+  // The menu on a phone. Nothing under it can be reached while it's open
+  var phone = window.matchMedia('(max-width: 860px)');
+  var before = 0;  // How far down the page was
+  function showMenu(on) {
+    if (on === box.classList.contains('open')) return;
+    if (on) { before = window.scrollY; barWas = barIs; showBar(''); window.scrollTo(0, 0); }
     box.classList.toggle('open', on);
+    document.documentElement.classList.toggle('menu-open', on);
     open.setAttribute('aria-expanded', on);
-    if (on) words.focus(); else shut();
+    document.querySelectorAll('.skip, main, .foot').forEach(function (part) {
+      part.inert = on;
+    });
+    if (!on) {
+      words.value = '';
+      shut();
+      window.scrollTo(0, before);
+      showBar(barWas);
+      last = before;
+    }
   }
+
+  /* Partway down a page, a phone's bar is off the screen, and scrolling up
+     brings it back. It's '' at the top of the page, 'off', or 'back'. */
+  var barIs = '', barWas = '', last = window.scrollY, jumping = 0;
+  function showBar(how) {
+    barIs = how;
+    document.documentElement.classList.toggle('bar-off', how !== '');
+    document.documentElement.classList.toggle('bar-back', how === 'back');
+  }
+  function moveBar() {
+    if (box.classList.contains('open')) return;
+    // An iPhone's page bounces past its ends, which isn't scrolling up
+    var end = document.documentElement.scrollHeight - window.innerHeight;
+    var y = Math.max(0, Math.min(window.scrollY, end)), moved = y - last;
+    if (!phone.matches || !y) { last = y; showBar(''); return; }
+    if (barIs === '' && y < 90) { last = y; return; }  // It's still in view
+    if (Date.now() < jumping) { last = y; showBar('off'); return; }
+    if (barIs === '') showBar('off');
+    if (Math.abs(moved) < 6) return;
+    last = y;
+    showBar(moved < 0 ? 'back' : 'off');
+  }
+  window.addEventListener('scroll', moveBar, {passive: true});
+  // Going to a section isn't scrolling up, and the bar would cover its heading
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href*="#"]');
+    if (link && link.pathname === window.location.pathname) jumping = Date.now() + 800;
+  });
 
   words.addEventListener('focus', function () { read(); look(); });
   words.addEventListener('input', function () { read(); look(); });
@@ -109,12 +153,11 @@
       if (item && !list.hidden) item.firstChild.click();
     }
     if (e.key === 'Escape') {
-      if (list.hidden && none.hidden) { showBox(false); open.focus(); }
-      shut();
+      if (!list.hidden || !none.hidden) { e.stopPropagation(); shut(); }
     }
   });
   open.addEventListener('click', function () {
-    showBox(!box.classList.contains('open'));
+    showMenu(!box.classList.contains('open'));
   });
   // Command+K on a Mac, Ctrl+K elsewhere. A shortcut that someone has set up
   // for their computer or browser gets the keys first, so it still works.
@@ -123,12 +166,16 @@
     var held = mac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
     if (e.defaultPrevented || !held || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'k') return;
     e.preventDefault();
-    showBox(true);
+    if (phone.matches) showMenu(true);
+    words.focus();
     words.select();
   });
   document.addEventListener('click', function (e) {
-    if (!box.contains(e.target)) showBox(false);
+    if (!box.contains(e.target)) shut();
   });
+  // It's shut when someone comes back to the page, or turns the phone
+  window.addEventListener('pagehide', function () { showMenu(false); });
+  phone.addEventListener('change', function () { showMenu(false); });
   box.addEventListener('focusout', function (e) {
     if (e.relatedTarget && !box.contains(e.relatedTarget)) shut();
   });
@@ -144,7 +191,9 @@
   // Escape closes a menu that the mouse or keyboard opened
   document.addEventListener('keydown', function (e) {
     var menu = document.querySelector('.main');
-    if (e.key === 'Escape') menu.classList.add('closed');
+    if (e.key !== 'Escape') return;
+    menu.classList.add('closed');
+    if (box.classList.contains('open')) { showMenu(false); open.focus(); }
   });
   ['pointermove', 'focusin'].forEach(function (kind) {
     document.querySelector('.main').addEventListener(kind, function (e) {

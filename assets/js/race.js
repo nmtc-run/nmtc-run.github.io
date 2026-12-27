@@ -287,23 +287,18 @@
   }
 
   if (ridge) {
+    var swipes = swipesOn(ridge);  // What it says stays until it says something else
     ridge.addEventListener('pointermove', function (event) {
-      if (event.pointerType === 'touch' || !lineAt) return;
+      if (!lineAt || (event.pointerType === 'touch' && !swipes(event))) return;
       tell(spotNear(event, REACH) || spotAlong(event));
-    });
-    ridge.addEventListener('pointerleave', function (event) {
-      if (event.pointerType !== 'touch') tell(null);
     });
     // Choosing an aid station goes there
     ridge.addEventListener('pointerup', function (event) {
-      if (!lineAt) return;
+      if (!lineAt || (event.pointerType === 'touch' && swipes(event))) return;
       var touch = event.pointerType === 'touch';
       var spot = spotNear(event, touch ? TAP_REACH : REACH);
       if (touch) tell(spot || spotAlong(event));
       if (spot && !event.button) showOnMap(spot.station.row);
-    });
-    document.addEventListener('pointerdown', function (event) {
-      if (event.pointerType === 'touch' && !ridge.contains(event.target)) tell(null);
     });
   }
 
