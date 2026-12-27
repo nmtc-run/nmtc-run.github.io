@@ -9,6 +9,10 @@ layout: default
 <section class="hero home with-ridge">
   <div class="map" id="home-map" role="region" aria-label="Map of the race courses" data-topo-only></div>
   <div class="words" data-covers-map>
+    <div class="shortcuts">
+      <div id="to-next"><a href="/race"><small>Next race</small><strong>Schedule to come</strong><span>See our races</span></a></div>
+      <div id="to-latest"><a href="/results"><small>Latest results</small><strong>Every race</strong><span></span></a></div>
+    </div>
     <h1>{{ page.article-title | default: page.title }}</h1>
     <div class="seg" role="group" aria-label="Which race to show" data-under-bar hidden>
       {% for event in site.data.event-data %}

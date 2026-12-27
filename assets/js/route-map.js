@@ -608,9 +608,11 @@ function mapNames(map) {
         + Math.round(me.box[0] - me.at.x) + 'px,'
         + Math.round(me.box[1] - me.at.y) + 'px)';
     });
-    // A town's name gives way to a race's
-    towns.forEach(function (town) {
-      town.item.classList.toggle('under', items.some(function (me) {
+    // A town's name gives way to a race's, and the lake's to a town's
+    towns.forEach(function (town, i) {
+      town.item.classList.toggle('under', towns.slice(0, i).some(function (other) {
+        return !other.item.classList.contains('under') && overlap(other.box, town.box) > 0;
+      }) || items.some(function (me) {
         return (!me.hidden && overlap(me.box, town.box) > 0) || overlap(
           [me.at.x - 9, me.at.y - 9, me.at.x + 9, me.at.y + 9], town.box
         ) > 0;

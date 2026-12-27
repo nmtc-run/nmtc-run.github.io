@@ -18,8 +18,34 @@
     hero.style.setProperty('--headline', Math.ceil(width) + 'px');
   }
   fitButtons();
-  document.fonts.ready.then(fitButtons);
+  document.fonts.ready.then(function () {
+    fitButtons();
+    if (!map) return;  // On a phone, the title's height sets the map's
+    map.invalidateSize({animate: false});
+    map.showLines(names.lines, {many: routes.length > 1});
+  });
   window.addEventListener('resize', fitButtons);
+
+  /* A phone's two buttons over the headline. Until there's a next race, or
+     the results are read, they go to all of them. */
+  function fillShortcut(id, page, name, about) {
+    var link = document.querySelector('#' + id + ' a');
+    link.href = page;
+    link.querySelector('strong').textContent = name;
+    link.querySelector('span').textContent = about;
+  }
+  /* A series race's button has a right part, for its series. */
+  function addSeries(id, page, text) {
+    var link = make('a', text, 'series');
+    link.href = page;
+    document.getElementById(id).append(link);
+  }
+  if (next) {
+    fillShortcut('to-next', next.page, next.name,
+                 [next.distance, dayOf(next.date)].filter(Boolean).join(', '));
+    if (next.date === today) document.querySelector('#to-next small').textContent = 'Today';
+    if (next.series) addSeries('to-next', SEASONS[next.season].page, SEASONS[next.season].name);
+  }
 
   /* ── The season ── */
 
@@ -183,6 +209,7 @@
         if (!series) {
           return {
             title: (one.race === 'curnow' ? 'Curnow ' : 'Voyageur ') + one.year,
+            name: SEASONS[one.race].name, about: 'July ' + one.year,
             page: page,
             rows: all[one.year].slice().sort(function (a, b) {
               return a.place - b.place;
@@ -202,6 +229,10 @@
           standings: standingsOf(one, all),
           title: rows[0].course + ', ' + dayOf(day.slice(0, 10), {
             month: 'long', day: 'numeric', year: 'numeric'
+          }),
+          name: rows[0].course,
+          about: SEASONS[one.race.replace('-series', '')].name + ', ' + dayOf(day.slice(0, 10), {
+            month: 'short', day: 'numeric', year: 'numeric'
           }),
           page: page + '&course=' + encodeURIComponent(rows[0].course),
           rows: rows.map(function (row) {
@@ -293,6 +324,8 @@
 
   newest().then(finishesOf).then(function (race) {
     var boxes = document.querySelectorAll('#latest > div');
+    fillShortcut('to-latest', race.page, race.name, race.about);
+    if (race.standings) addSeries('to-latest', race.standings.page, 'Overall standings');
     fillResults(boxes[0], race);
     if (race.standings && race.standings.rows.length) fillStandings(boxes[1], race.standings);
   }).catch(function (error) {  // The link to every result still shows

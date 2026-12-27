@@ -21,6 +21,7 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 ## Design decisions already made
 
 - Flat color, no gradients, no runner silhouettes, no western themes, and no state outlines. Rubik for the headings, always in capitals, and Libre Franklin for the rest. (Bowlby One was too cute, and National Park had rounded ends.)
+- Three corner sizes, named at the top of `site.css`. `--round-big` (10px) is for anything that holds other things: the bar, the home page's race buttons, a phone's Next race and Latest results buttons, menus, cards, and photos. `--round` (7px) is for anything pressed or typed in. `--round-small` (4px) is for little things in a line of text. The home page's race buttons and next race box also share the bar's faint edge.
 - Birch: pale land and pale water, so that the routes, the dark headings, and the next race stand out. The colors are at the top of `site.css`.
 - Each race has one color, for its cards and its routes, set in `_data/event-data.yml`: turquoise for Spring, orange for Curnow, wine for Voyageur, and aster purple for Fall. The first three come from a woodcut of a sunset over the lake. July's two races are warm, and the two series are cool. Courses without a race are gray.
 - Black is for the most important buttons, and other buttons are gray or white. A race's facts are plain words in two columns (`.facts`), so that only buttons look like buttons. The next race is a pale tint of its race's color.
@@ -42,7 +43,8 @@ Written December 26, 2026, for a new Claude session on another computer. Read al
 - Every dot on a map is the same size, and matches the elevation's dots. Once a map with routes is zoomed, a button with a route on it shows all of them again, and the title's card, 60% white until then, turns solid white and stays that way. `routeMap()` in `route-map.js` does both.
 - The series pages have the home page's elevation, too, under their maps on a phone. `mapRidge()` in `elevation.js` draws it for both, from `_includes/season.html` and `_includes/hills.html`.
 - The home page's map shows Spring, Curnow, Voyageur, or Fall, one at a time, and opens on whichever has the next race. The four buttons are under the headline, and `home.js` makes them as wide as it. Along the bottom is the elevation of the races shown, with a dot for each race or aid station, as on `/race`. Both pages draw it with `elevation.js`. Point anywhere on a series race's part, or just above it, for its name and date, which stay at its first dot, or at an aid station's dot for its name. The map marks the same spot. A click opens the race's page. The box under the buttons is the next of the races shown. Once they're over, it says "Spring 2028" and "Schedule to come", or the like. On a phone, the next race's dot has its tooltip open.
-- On a phone, the menus are three tabs at the bottom, and the home page goes map, elevation, list of races, headline, and then next race. The four buttons float on the map, under the bar. The owner is still deciding whether to keep the list.
+- On an iPhone, the space behind the clock is the land's color, like the maps under it. Safari takes it from the body, so on a phone the body is `--land` and `.frame` is white. A page's own menu is `--land` on a phone, too, because Safari takes its color instead while it's held at the top.
+- On a phone, the menus are three tabs at the bottom, and the home page goes Next race and Latest results buttons, headline, map, elevation, and then list of races. The two buttons are as wide as the bar, and name the race. For a series race, each has a right part, which goes to its series or its series' standings. The four buttons float on the map, which runs up behind the headline. The next race box is only on wider screens, because the list marks the next race. The owner is still deciding whether to keep the list.
 - It all goes live at once.
 
 ## Run the preview
@@ -92,7 +94,7 @@ An `exclude:` list in `_config.yml` replaces the defaults and publishes `node_mo
 - Compared with the `redesign` branch, no page, section link, or paragraph is missing, and there are no broken links. Only labels such as "Distance" went, where the fact now stands alone.
 - Fastest times and past races on all 17 course pages match `expect.py`. Results row counts match for the years sampled: 2026, 2025, and 2019.
 - No sideways scrolling at 320, 375, 390, 768, 861, 1024, 1360, and 1920 pixels wide.
-- Not tested: sending the Contact form, because it sends a real message. Real phones, and Safari.
+- Not tested: sending the Contact form, because it sends a real message. Android phones, and Safari on a Mac. Safari was tried only in Xcode's iPhone simulator.
 
 ## Known and already told to the owner
 
