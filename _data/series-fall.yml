@@ -3,7 +3,8 @@
 #
 # Each race's course is an id from courses.yml. Use tbd if it isn't decided,
 # and rain-date for a rain date. A race can also have a note for runners, or
-# cancelled: true. The website works out sunset and minimum pace by itself.
+# cancelled: true, with a cancel_reason of a few words, such as wildfire
+# smoke. The website works out sunset and minimum pace by itself.
 # The fall series shown on the website is this one.
 
 year: 2027
@@ -41,3 +42,4 @@ races:
   - course: hawk-ridge
     date: 2027-10-31
     time: 2:00 PM
+    note: 'Post-race potluck: bring a dish to share!'
