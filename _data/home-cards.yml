@@ -1,0 +1,27 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# The cards on the home page. Don't change, add, or remove an id: the website
+# chooses each card's photo by it. In a card's text, {series_races}
+# becomes how many Spring and Fall races there are, such as Fifteen.
+
+- id: races
+  title: Three seasons of trail racing
+  text: '{series_races} shorter routes in Spring and Fall. Two big events in July: the marathon and one of the longest-running trail ultras in the USA.'
+  button_text: Our races
+  button_url: /race
+- id: volunteer
+  title: 100% volunteer-run
+  text: NMTC is a nonprofit run entirely by volunteers like you. Join us!
+  button_text: Volunteer
+  button_url: /volunteer
+- id: about
+  title: Since 1981
+  text: Community and competition. Fun and challenging courses for all. Play in the woods with old friends—and make new ones.
+  button_text: About NMTC
+  button_url: /about
+- id: donate
+  title: Free Spring and Fall races
+  text: Your donation keeps them that way. Every dollar supports local trail running and racing.
+  button_text: Donate
+  button_url: /donate

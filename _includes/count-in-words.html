@@ -1,0 +1,9 @@
+{%- comment -%}
+  include.text with a count in place of include.word, such as {races}: "Nine"
+  where a sentence starts, or "nine". include.count is the word, capitalized.
+{%- endcomment -%}
+{%- capture count_first %}. {{ include.count }}{% endcapture -%}
+{%- assign count_later = include.count | append: "" | downcase -%}
+{%- assign count_start = ". " | append: include.word -%}
+{%- assign count_text = include.text | prepend: ". " | replace: count_start, count_first | replace: include.word, count_later | remove_first: ". " -%}
+{{ count_text | markdownify }}

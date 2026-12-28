@@ -12,7 +12,7 @@ layout: default
   <div class="map" id="series-map" role="region" aria-label="Map of the race courses"></div>
   <div class="words" data-covers-map>
     <h1>{{ event.slug }}</h1>
-    {{ series.intro | markdownify }}
+    {% include series-intro.html season=page.season %}
     <dl class="facts">
       <div><dt>Dates</dt><dd>{{ facts_dates }}</dd></div>
       <div><dt>Races</dt><dd>{{ facts_count }}</dd></div>

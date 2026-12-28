@@ -1,0 +1,8 @@
+{%- comment -%}
+  The introduction to the series in `include.season`, from Racertron. {races}
+  in it becomes the number of races. It uses facts_count, so
+  series-facts.html goes first.
+{%- endcomment -%}
+{%- assign intro_file = "series-" | append: include.season -%}
+{%- assign intro_text = site.data[intro_file].intro -%}
+{%- include count-in-words.html text=intro_text word="{races}" count=facts_count -%}

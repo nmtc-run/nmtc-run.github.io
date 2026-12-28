@@ -8,7 +8,7 @@
 # The fall series shown on the website is this one.
 
 year: 2027
-intro: Nine short-distance races over rugged woodland singletrack, held across the Twin Ports starting on Wednesday evenings before switching to Sunday afternoons to maintain daylight.
+intro: '{races} short-distance races over rugged woodland singletrack, held across the Twin Ports starting on Wednesday evenings before switching to Sunday afternoons to maintain daylight.'
 whats_new:
 potluck: the Lester Amity Chalet
 races:

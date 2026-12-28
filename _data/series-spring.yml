@@ -8,7 +8,7 @@
 # The spring series shown on the website is this one.
 
 year: 2027
-intro: Six short-distance races on a mix of surfaces—from creekside paths to gravel roads to sandy stretches along Lake Superior. Races are held across the Twin Ports—most on Wednesday evenings and one on a Sunday morning.
+intro: '{races} short-distance races on a mix of surfaces—from creekside paths to gravel roads to sandy stretches along Lake Superior. Races are held across the Twin Ports—most on Wednesday evenings and one on a Sunday morning.'
 whats_new:
 potluck: the Chester Bowl chalet
 races:

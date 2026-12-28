@@ -230,7 +230,6 @@ li { margin-bottom: 7px; }
 .buttons, .container { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
 .words .buttons, .band .buttons { margin-bottom: 0; }
 .container a { margin: 0 !important; text-decoration: none; }
-.more { font-weight: 700; }
 
 .seg { display: inline-flex; border: 1px solid var(--edge-line); border-radius: var(--round); background: #fff; overflow: hidden; }
 .seg > * { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 15px; border: 0; background: #fff; color: var(--ink); font: 600 17px/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
@@ -259,9 +258,12 @@ li { margin-bottom: 7px; }
 .leaders b { display: block; }
 .leaders span { white-space: nowrap; }
 .leaders .who { display: inline-block; max-width: 100%; vertical-align: bottom; }
-.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
+.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 40px; margin-top: 44px; }
+/* The buttons line up, whichever card has more words */
+.news section { display: flex; flex-direction: column; align-items: flex-start; }
 .news h2 { margin: 0 0 8px; font-size: 26px; }
-.news img { display: block; width: 100%; height: 230px; margin-bottom: 18px; border-radius: var(--round-big); background: var(--land); object-fit: cover; object-position: 50% 35%; }
+.news .buttons { margin: auto 0 0; padding-top: 4px; }
+.news img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 18px; border-radius: var(--round-big); background: var(--land); object-fit: cover; object-position: 50% 35%; }
 .podium { align-self: start; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .podium caption { padding: 9px 0 6px; font-weight: 700; text-align: left; }
 .podium td { padding: 7px 0; border-top: 1px solid var(--rule); }
@@ -269,9 +271,6 @@ li { margin-bottom: 7px; }
 .podium td:only-child { color: var(--muted); }
 .podium .who { width: 100%; max-width: 0; padding-right: 9px; }
 .podium td:not(:only-child):last-child { text-align: right; white-space: nowrap; }
-.about-club { columns: 2; column-gap: 40px; margin-top: 52px; padding-top: 44px; border-top: 1px solid var(--rule); }
-.about-club h2 { margin-top: 0; column-span: all; }
-.about-club p, .about-club ul { margin-top: 0; break-inside: avoid; }
 
 #alert { position: relative; padding: 14px var(--edge); background: var(--red); color: #fff; }
 #alert.dark-blue { background: #002e5d; }
@@ -563,7 +562,7 @@ textarea { min-height: 180px; }
   .tab { padding: 0 12px; }
   .find .find-box input { width: 230px; }
   .fastest { gap: 12px 26px; }
-  .news { gap: 28px; }
+  .news { column-gap: 28px; }
   .text.with-photo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; }
 }
 
@@ -680,7 +679,7 @@ textarea { min-height: 180px; }
   .season-panel:active { background: color-mix(in srgb, var(--color) 68%, #000); }
   .season-panel:focus-visible { outline-color: #fff; outline-offset: -4px; }
   .home h1 { max-width: none; text-wrap: balance; }
-  .news, .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
+  .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
   /* Only the winners, each on a line */
   .podium { display: flex; border-top: 1px solid var(--rule); }
   .podium caption { flex: 0 0 104px; padding: 9px 0; }
@@ -691,9 +690,6 @@ textarea { min-height: 180px; }
   .podium .who { width: auto; max-width: none; padding-right: 0; }
   .leaders li { overflow: hidden; border-top: 1px solid var(--rule); font-size: 16px; }
   .leaders span:not(.who) { float: right; margin-left: 12px; }
-  .news { gap: 38px; }
-  .news img { height: 200px; }
-  .about-club { columns: 1; margin-top: 38px; padding-top: 32px; }
   .two { gap: 34px; }
   .text.with-photo { gap: 26px; }
   .races a > div { padding: 12px 18px 0; }
@@ -729,6 +725,7 @@ textarea { min-height: 180px; }
 }
 
 @media (max-width: 620px) {
+  .news { grid-template-columns: minmax(0, 1fr); row-gap: 38px; }
   /* Every course at once is too many names. They're there once it's zoomed */
   .every-course .map:has(.map-all[hidden]) .map-name { visibility: hidden; }
   .map .town { display: none; }  /* No room for the names of cities and the lake */
