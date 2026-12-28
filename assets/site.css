@@ -176,7 +176,7 @@ li { margin-bottom: 7px; }
 .ridge.live .part { fill: none; pointer-events: none; }
 .ridge.live .part.on { fill: color-mix(in srgb, var(--color) 42%, #fff); }
 /* It lies on the map, but under the map's buttons */
-.with-ridge { isolation: isolate; }
+.with-ridge, .every-course { isolation: isolate; }
 .with-ridge > .map { z-index: auto; }
 .with-ridge .floor { z-index: 500; pointer-events: none; }
 .with-ridge .floor > .ridge { pointer-events: none; }
@@ -195,6 +195,7 @@ li { margin-bottom: 7px; }
 .strip > div { display: flex; gap: 4px; padding: 9px calc(var(--edge) - 14px); overflow-x: auto; scrollbar-width: none; }
 .strip a { flex: none; padding: 9px 14px; border-radius: var(--round); font-weight: 600; line-height: 1.4; text-decoration: none; }
 .strip a:hover { background: var(--land); }
+.strip a + a::before { position: absolute; top: 11px; bottom: 11px; left: -2.5px; width: 1px; background: var(--line); content: ""; }
 
 .page { padding: 40px var(--edge) 0; }
 
@@ -372,8 +373,11 @@ li { margin-bottom: 7px; }
 .schedule small { display: none; color: var(--muted); font-size: 15px; font-weight: 400; }
 .badge { display: none; margin-left: 10px; padding: 3px 9px; border-radius: var(--round-small); background: color-mix(in srgb, var(--color) 17%, #fff); font-size: 15px; font-weight: 700; }
 .race.is-next .badge { display: inline-block; }
+/* It takes the badge's place on a narrow screen */
+.next-up { display: none; color: color-mix(in srgb, var(--color) 70%, #000); font: 700 19px/1.3 var(--sans); }
 .series thead th:first-child { width: 90px; }
 .series :is(thead th, .go):last-child { width: 40px; }
+.drive-to { display: block; width: 40px; height: 24px; }
 .schedule .note td { padding: 0 0 10px 90px; color: var(--muted); }
 .schedule .note p { margin: 0; }
 .after-table { margin-top: 18px; }
@@ -669,7 +673,7 @@ textarea { min-height: 180px; }
   .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; padding-top: 30px; background: var(--land); }
 
   .schedule .summary > *, .schedule thead th { padding-right: 9px; }
-  .schedule .open { font-size: 17px; }
+  .schedule :is(.open, .next-up) { font-size: 17px; }
   .agenda div { grid-template-columns: 1fr; }
   .cards a { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
   .cards img, .cards .none { width: 100px; height: 88px; }
@@ -680,10 +684,14 @@ textarea { min-height: 180px; }
 }
 
 @media (max-width: 767px) {
-  .race.is-next .badge { display: table; margin: 3px 0 0; }
+  .race.is-next .badge { display: none; }
+  .race.is-next .next-up { display: inline; }
 }
 
 @media (max-width: 620px) {
+  /* Every course at once is too many names. They're there once it's zoomed */
+  .every-course .map:has(.map-all[hidden]) .map-name { visibility: hidden; }
+  .map .town { display: none; }  /* No room for the names of cities and the lake */
   .schedule .summary > *, .schedule thead th { padding-right: 8px; }
   .schedule .short { display: block; }
   /* The time goes under the date, and the distance under the course */
@@ -697,7 +705,7 @@ textarea { min-height: 180px; }
   .schedule .when b { font-weight: 600; }
   .schedule .note td { padding-left: 0; }
   .schedule .when, .schedule .start { font-size: 16px; }
-  .schedule .open { font-size: 17px; }
+  .schedule :is(.open, .next-up) { font-size: 17px; }
   .stations .summary > .miles { width: 50px; }
   .stations .more td { padding-left: 0; }
   .tools #search { width: 100%; }
@@ -723,7 +731,7 @@ textarea { min-height: 180px; }
 @media (max-width: 440px) {
   /* Leaves room for "Waabizheshikana" beside the button */
   .series thead tr, .series .summary { grid-template-columns: minmax(0, 1fr) 110px 40px; }
-  .schedule .when, .schedule .start, .schedule .open, .calendar :is(td, thead th) { font-size: 15px; }
+  .schedule .when, .schedule .start, .schedule :is(.open, .next-up), .calendar :is(td, thead th) { font-size: 15px; }
   .schedule .open { line-height: 1.35; overflow-wrap: anywhere; }
   .schedule .summary > *, .schedule thead th { padding-right: 6px; }
   .schedule.calendar tbody th { padding-right: 3px; }  /* "Curnow Marathon" just fits at 360 pixels wide */

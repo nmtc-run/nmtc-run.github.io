@@ -30,7 +30,7 @@ layout: default
   <h2 id="schedule-and-race-results" class="first">Schedule</h2>
   <table class="schedule series">
       <thead>
-        <tr><th scope="col" aria-label="Distance">Dist</th><th scope="col">Course</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col">Map</th></tr>
+        <tr><th scope="col" aria-label="Distance">Dist</th><th scope="col">Course</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col" aria-label="Driving directions" title="Driving directions">{% include icon-drive-to.html %}</th></tr>
       </thead>
       {% for race in races %}
         {% assign course = nil %}
@@ -56,7 +56,7 @@ layout: default
       <tbody class="race" id="{{ race.course }}{% if course == nil %}-{{ race.date | date: "%m-%d" }}{% endif %}" data-kind="{{ kind }}" data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}" data-gps="{{ course.start_gps }}" data-km="{{ course.distance_km }}" data-color="{{ event.color }}" style="--color: {{ event.color }}" data-route="{{ route.path }}" data-cancelled="{% if race.cancelled %}yes{% endif %}">
         <tr class="summary">
           <td class="dist">{% if course.distance_km %}{% include km.html km=course.distance_km %} km{% endif %}</td>
-          <th scope="row">{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}</th>
+          <th scope="row"><span class="next-up">Next: </span>{% if course_page %}<a class="open" href="{{ course_page.url }}">{{ name }}</a>{% else %}<span class="open">{{ name }}</span>{% endif %}{% if course.distance_km %}<small class="short">{% include km.html km=course.distance_km %} km</small>{% endif %}</th>
           <td class="when"><b>{% include day.html date=race.date %}</b><span class="badge">Next race</span></td>
           <td class="start">{% if race.cancelled %}<span class="off">{% include cancelled.html reason=race.cancel_reason %}</span>{% else %}<span class="race-time">{{ race.time }}</span><a class="past" href="{{ results }}&amp;year={{ series.year }}" hidden>Results</a>{% endif %}</td>
           <td class="go">{% include course-buttons.html gps=course.start_gps name=name %}</td>
@@ -69,7 +69,7 @@ layout: default
   </table>
 
   <div class="prose">
-    <p class="after-table"><span class="nb">¡ NOTE !</span> Routes and distances displayed above reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
+    <p class="after-table"><span class="nb">¡ NOTE !</span> Routes, distances, and elevation reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
   </div>
 
   <div class="text with-photo">

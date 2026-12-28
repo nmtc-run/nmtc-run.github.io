@@ -31,5 +31,5 @@
 {%- capture facts_distance -%}
   {%- if facts_short != facts_long %}{% include km.html km=facts_short %} to {% endif %}{% include km.html km=facts_long %} km
 {%- endcapture -%}
-{%- assign facts_words = "No,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve" | split: "," -%}
+{%- assign facts_words = "No,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve,Thirteen,Fourteen,Fifteen,Sixteen,Seventeen,Eighteen,Nineteen,Twenty" | split: "," -%}
 {%- assign facts_count = facts_words[facts_number] | default: facts_number -%}

@@ -161,35 +161,21 @@ function mapRidge(hero, map, names) {
     showHere(null);
   }
 
-  /* Says what a dot is, or a spot between two aid stations. */
-  function choose(dot) {
-    if (plan.between) {
-      plan.between.setAttribute('visibility', dot && dot.circle === plan.between ? 'visible' : 'hidden');
-    }
-    tips.tell(plan, dot);
-  }
+  function choose(dot) { tips.tell(plan, dot); }
 
-  /* What's at a spot on the elevation, or above or below it: the race, or the
-     aid station that's near, or else the height and the mile, and how far along
-     its route the spot is. A finger that's swiping has to be right at an aid
-     station, so that the ones close together don't hide what's between them. */
-  var SWIPE_REACH = 4;
-  function spotAt(event, swiping) {
+  /* What's at a spot on the elevation, or above or below it, and how far along
+     its route the spot is. That's a race, or an aid station if one is near. */
+  function spotAt(event) {
     var x = event.clientX - ridge.getBoundingClientRect().left;
+    if (!plan.dots[0].course) {
+      var stop = plan.dots.slice().sort(function (a, b) {
+        return Math.abs(a.x - x) - Math.abs(b.x - x);
+      })[0];
+      if (Math.abs(stop.x - x) > DOT_REACH) return null;
+      return {dot: stop, race: season.races[0], part: stop.along};
+    }
     var along = Math.max(0, Math.min(1, (x - plan.from) / (plan.to - plan.from)));
     var dot = tips.spotAt(plan, event);
-    if (swiping && !plan.dots[0].course) {
-      dot = plan.dots.find(function (one) { return Math.abs(one.x - x) <= SWIPE_REACH; });
-    }
-    if (!dot) {
-      dot = plan.placeAt(along);
-      plan.between.setAttribute('cx', dot.x);
-      plan.between.setAttribute('cy', dot.y);
-      dot.circle = plan.between;
-      dot.at = Math.round(plan.feetAt(along)).toLocaleString('en-US') + ' ft at '
-        + (along * plan.miles).toFixed(1) + ' mi';
-    }
-    if (!dot.course) return {dot: dot, race: season.races[0], part: along};
     return {dot: dot, race: dot.course.race,
             part: Math.max(0, Math.min(1, (along - dot.along) / (dot.to - dot.along)))};
   }
@@ -220,7 +206,7 @@ function mapRidge(hero, map, names) {
     choose(null);
     showHere(null);
     plan.dots = [];
-    plan.first = plan.between = null;
+    plan.first = null;
     ridge.replaceChildren();
     hero.style.setProperty('--color', season.color);
     var courses = season.races.map(function (race) {
@@ -240,9 +226,6 @@ function mapRidge(hero, map, names) {
     plan.from = placeAt(0).x;
     plan.to = placeAt(1).x;
     plan.dots = joined.dots;
-    plan.placeAt = placeAt;
-    plan.feetAt = joined.feetAt;
-    plan.miles = season.stops.length && season.stops[season.stops.length - 1].miles;
     plan.dots.forEach(function (dot) { Object.assign(dot, placeAt(dot.along)); });
     addParts();
     plan.dots.forEach(function (dot) {
@@ -251,7 +234,6 @@ function mapRidge(hero, map, names) {
     if (plan.dots[0].course) {  // Rather than an aid station
       plan.first = plan.dots[Math.max(0, courses.findIndex(function (one) { return one.next; }))];
     }
-    plan.between = addSvg(ridge, 'circle', {'class': 'here', r: 5, visibility: 'hidden'});
     rest();
   }
 
@@ -284,16 +266,15 @@ function mapRidge(hero, map, names) {
   /* Pointing at the elevation, or just above it, shows what's there, and the
      spot on the map. A click opens the race. A tap, or swiping along it, does
      the same as pointing. What it shows stays until something else is chosen. */
-  function point(event, swiping) {
+  function point(event) {
     if (!plan.dots.length) return;
-    var spot = spotAt(event, swiping);
-    choose(spot.dot);
+    var spot = spotAt(event);
+    choose(spot && spot.dot);
     showHere(spot);
   }
   var swipes = swipesOn(ridge);
   ridge.addEventListener('pointermove', function (event) {
-    if (event.pointerType !== 'touch') point(event);
-    else if (swipes(event)) point(event, true);
+    if (event.pointerType !== 'touch' || swipes(event)) point(event);
   });
   var pressed = null;
   ridge.addEventListener('pointerdown', function (event) { pressed = event; });
@@ -303,7 +284,7 @@ function mapRidge(hero, map, names) {
     pressed = null;
     if (!still) return;
     if (event.pointerType === 'touch') point(event);
-    else if (!event.button) window.location.href = spotAt(event).race.page;
+    else if (!event.button) window.location.href = (spotAt(event) || {race: season.races[0]}).race.page;
   });
 
   return {

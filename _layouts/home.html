@@ -24,17 +24,17 @@ layout: default
   <div class="floor" data-map-floor data-covers-map>
     <svg class="ridge live" aria-hidden="true"></svg>
   </div>
-  <a class="season-panel" hidden><strong></strong><span>Schedule, registration, and results</span></a>
+  <a class="season-panel" hidden><strong></strong><span></span></a>
 </section>
 
 <div class="page">
   <section id="latest">
     <div hidden>
-      <div class="titled"><h2>Latest results</h2><p></p></div>
+      <div class="titled"><h2>Results</h2><p></p></div>
       <div class="podiums"></div>
     </div>
     <div hidden>
-      <div class="titled"><h2>Latest standings</h2><p></p></div>
+      <div class="titled"><h2>Standings</h2><p></p></div>
       <ul class="leaders"></ul>
     </div>
   </section>
@@ -55,15 +55,16 @@ layout: default
       {%- assign series_races = facts_number -%}
       {%- include series-facts.html season="fall" -%}
       {%- assign series_races = series_races | plus: facts_number %}
+      {%- comment -%} In words, because it starts a sentence {%- endcomment %}
       <h2 id="events">Three seasons of trail racing</h2>
-      <p>{{ series_races }} shorter routes in Spring and Fall. Two big events in July: the marathon and one of the longest-running trail ultras in the USA.</p>
+      <p>{{ facts_words[series_races] | default: series_races }} shorter routes in Spring and Fall. Two big events in July: the marathon and one of the longest-running trail ultras in the USA.</p>
       <p><a class="more" href="/race">About our races</a></p>
     </section>
     <section>
       <img src="/img/aid-station.jpeg" alt="Volunteers at an aid station table" loading="lazy">
       <h2>100% volunteer-run</h2>
       <p>NMTC is a nonprofit run entirely by volunteers like you. Join us!</p>
-      <p><a class="more" href="/volunteer">Volunteer</a></p>
+      <p><a class="more" href="/volunteer">Volunteer at Curnow or Voyageur</a></p>
     </section>
   </div>
 

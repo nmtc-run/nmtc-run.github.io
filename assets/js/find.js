@@ -180,12 +180,57 @@
     if (e.relatedTarget && !box.contains(e.relatedTarget)) shut();
   });
 
-  // On a phone, the strip slides over to show the page that's open
+  /* ── The strip under a page's title ── */
+
   var strip = document.querySelector('.strip div');
   var current = strip && strip.querySelector('[aria-current]');
-  if (current) {
-    strip.scrollLeft = current.offsetLeft
-      - (strip.clientWidth - current.offsetWidth) / 2;
+
+  // On a phone, it slides over to show the page or section that's open
+  function slideTo(link, smooth) {
+    strip.scrollTo({
+      left: link ? link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2 : 0,
+      behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'smooth' : 'auto'
+    });
+  }
+  if (current) slideTo(current);
+
+  // Where it has the page's sections, it underlines the one at the top
+  var parts = !strip ? [] : Array.from(strip.querySelectorAll('a[href^="#"]')).map(function (link) {
+    return {link: link, at: document.getElementById(link.hash.slice(1))};
+  }).filter(function (part) { return part.at; });
+  var held = 0;  // Until when a click decides, as the page jumps
+
+  function mark(link) {
+    if (link === current) return;
+    if (current) current.removeAttribute('aria-current');
+    if (link) link.setAttribute('aria-current', 'location');
+    current = link;
+    slideTo(link, true);
+  }
+  function markPart() {
+    if (Date.now() < held || box.classList.contains('open')) return;
+    var place = strip.getBoundingClientRect(), line = place.bottom + 40;
+    if (place.top > 90) { mark(null); return; }  // It's still under the title
+    var left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+    // The last sections may never reach the top. Near the end of the page, the
+    // line comes down to meet them
+    var short = parts[parts.length - 1].at.getBoundingClientRect().top - left - line;
+    if (short > 0) line += (short + 1) * Math.max(0, 1 - left / (short * 1.5));
+    mark(parts.reduce(function (found, part) {
+      return part.at.getBoundingClientRect().top <= line ? part.link : found;
+    }, null));
+  }
+  if (parts.length) {
+    strip.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (!link) return;
+      held = Date.now() + 200;
+      mark(link);
+    });
+    window.addEventListener('scroll', markPart, {passive: true});
+    window.addEventListener('resize', markPart);
+    markPart();
   }
 
   // Escape closes a menu that the mouse or keyboard opened

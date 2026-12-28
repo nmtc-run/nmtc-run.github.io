@@ -60,6 +60,9 @@
       link.firstElementChild.textContent = SEASONS[season].name;
       link.hidden = false;
     });
+    // The Spring and Fall Series have no registration ahead of time
+    hero.querySelector('.season-panel span').textContent =
+      'Schedule, ' + (JULY[season] ? 'registration' : 'info') + ', and results';
     if (map) drawSeason(season);
   }
 
@@ -193,7 +196,7 @@
       return !day.published && !day.cancelled && !/rain date/i.test(day.course);
     });
     return {
-      over: !left, heading: left ? 'Latest standings' : 'Final standings',
+      over: !left,
       title: season + one.year, page: '/standings/' + one.race + '?year=' + one.year,
       rows: all.standings.map(function (row) {
         return {name: row.Name, gender: row.Gender, place: row.Place,
@@ -206,7 +209,6 @@
                  ['X', 'Nonbinary', 'Nonbinary']];
 
   function head(box, race) {
-    if (race.heading) box.querySelector('h2').textContent = race.heading;
     var link = document.createElement('a');
     link.href = race.page;
     link.textContent = race.title;

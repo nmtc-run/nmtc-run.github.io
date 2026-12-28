@@ -51,7 +51,7 @@ layout: default
         {% if course.description %}<p>{{ course.description }}</p>{% endif %}
         {% if course.parking %}<p><strong>Parking:</strong> {{ course.parking }}</p>{% endif %}
         {% if course.start_gps %}<p><strong>Start/finish:</strong> {% if course.start_address %}{{ course.start_address }}, {% endif %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ course.start_gps | url_encode }}" target="_blank" rel="noopener">{{ course.start_gps }}</a></p>{% endif %}
-        <p><span class="nb">¡ NOTE !</span> Routes and distances reflect typical courses, which change based on trail conditions and the whims of the race directors.</p>
+        <p><span class="nb">¡ NOTE !</span> Routes, distances, and elevation reflect typical courses, which change based on trail conditions and the whims of the race directors.</p>
       </div>
     </section>
     <section>

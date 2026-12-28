@@ -23,10 +23,10 @@ redirect_from:
   - /mission-creek-restoration-work-by-swcd-update/
 ---
 
-NMTC exists to create trail running events we can all participate in and enjoy. Many of our races take place on challenging courses, which is part of the fun. Everyone is welcome to participate, regardless of ability. Our trail runs offer opportunities to test and improve your fitness, enjoy the outdoors, and mingle with fellow runners.
+NMTC exists to create trail running events we can all participate in and enjoy. All are welcome on our challenging courses, regardless of experience level. Our races are opportunities to test and improve your fitness, enjoy the outdoors, and mingle with fellow trail runners.
 
 * Fun and challenging courses for all
-* Everyone is invited to come play in the woods
+* Come play in the woods
 * Races offer as much community as competition
 * Meet old friends and make new ones
 * FREE Spring & Fall Race Series (donations appreciated)
