@@ -62,7 +62,7 @@
     });
     // The Spring and Fall Series have no registration ahead of time
     hero.querySelector('.season-panel span').textContent =
-      'Schedule, ' + (JULY[season] ? 'registration' : 'info') + ', and results';
+      JULY[season] ? 'Info, registration, and results' : 'Schedule, info, and results';
     if (map) drawSeason(season);
   }
 
