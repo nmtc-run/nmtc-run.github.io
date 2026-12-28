@@ -28,11 +28,11 @@
             {%- if page.url == item.page -%}{%- assign here = true -%}{%- endif -%}
             {%- if item.also and page.url contains item.also -%}{%- assign here = true -%}{%- endif -%}
             {%- if here -%}{%- assign group_here = true -%}{%- endif -%}
-            <li><a href="{{ item.page }}"{% if here %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+            <li><a href="{{ item.page | replace: "/results", latest_results | replace: "/standings", latest_standings }}"{% if here %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
           {%- endfor -%}
         {%- endcapture -%}
       <li>
-        <a class="tab{% if group_here %} on{% endif %}" href="{{ group.page }}">{{ group.heading }}</a>
+        <a class="tab{% if group_here %} on{% endif %}" href="{{ group.page | replace: "/results", latest_results | replace: "/standings", latest_standings }}">{{ group.heading }}</a>
         <ul>{{ list }}</ul>
       </li>
       {%- endfor %}

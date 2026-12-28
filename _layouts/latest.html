@@ -1,0 +1,23 @@
+{%- comment -%}
+  /results and /standings, which only send people on to the newest ones. The
+  menu links straight there, so these are for old links and bookmarks. A year
+  or gender in the address goes along.
+{%- endcomment -%}
+{%- include latest.html -%}
+{%- assign to = latest_results -%}
+{%- if page.view == "standings" -%}{%- assign to = latest_standings -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} - NMTC</title>
+  <link rel="canonical" href="{{ site.url }}{{ to }}">
+  <script>location.replace('{{ to }}' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ to }}"></noscript>
+  <meta name="robots" content="noindex">
+</head>
+<body style="background: #f3f3ef; font-family: sans-serif">
+  <p><a href="{{ to }}">See the latest {{ page.title | downcase }}</a></p>
+</body>
+</html>

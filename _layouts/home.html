@@ -11,7 +11,7 @@ layout: default
   <div class="words" data-covers-map>
     <div class="shortcuts">
       <div id="to-next"><a href="/race"><small>Next race</small><strong>Schedule to come</strong></a></div>
-      <div id="to-latest"><a href="/results"><small>Latest results</small><strong>Every race</strong></a></div>
+      <div id="to-latest">{% include latest.html %}<a href="{{ latest_results }}"><small>Latest results</small><strong>Every race</strong></a></div>
     </div>
     <h1>{{ page.article-title | default: page.title }}</h1>
     <div class="seg" role="group" aria-label="Which race to show" data-under-bar hidden>

@@ -3,6 +3,7 @@
 permalink: /find.json
 sitemap: false
 ---
+{% include latest.html %}
 [
 {%- for event in site.data.event-data %}
 {"t": {{ event.slug | jsonify }}, "k": "Race", "u": {{ event.page | jsonify }}, "w": {{ event.name | jsonify }}},
@@ -22,7 +23,7 @@ sitemap: false
 {%- for group in site.data.menu -%}
 {%- if group.page -%}
 {%- for item in group.items %}
-{"t": {{ item.name | jsonify }}, "k": "Page", "u": {{ item.page | jsonify }}, "w": {{ item.about | append: "" | jsonify }}},
+{"t": {{ item.name | jsonify }}, "k": "Page", "u": {{ item.page | replace: "/results", latest_results | replace: "/standings", latest_standings | jsonify }}, "w": {{ item.about | append: "" | jsonify }}},
 {%- endfor -%}
 {%- endif -%}
 {%- endfor %}

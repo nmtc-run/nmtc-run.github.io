@@ -4,6 +4,7 @@
 <body>
   <a class="skip" href="#content">Skip to the page</a>
   {% if page.url == '/' %}{% include alert.html %}{% endif %}
+  {% include latest.html %}
   {% assign built = site.time | date: "%s" %}
   <div class="frame">
     {% include nav.html %}

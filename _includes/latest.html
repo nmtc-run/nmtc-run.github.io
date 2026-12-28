@@ -1,0 +1,34 @@
+{%- comment -%}
+  Works out where the newest results and standings are, each time the site is
+  built, which is every time results are published. It sets two addresses:
+  latest_results, such as /results/voyageur, and latest_standings, such as
+  /standings/spring-series. A series' results open on its latest race.
+{%- endcomment -%}
+{%- assign newest_spring = 0 -%}
+{%- assign newest_fall = 0 -%}
+{%- for file in site.static_files -%}
+  {%- if file.path contains "/results/spring-series/2" -%}
+    {%- assign file_year = file.basename | plus: 0 -%}
+    {%- if file_year > newest_spring -%}{%- assign newest_spring = file_year -%}{%- endif -%}
+  {%- elsif file.path contains "/results/fall-series/2" -%}
+    {%- assign file_year = file.basename | plus: 0 -%}
+    {%- if file_year > newest_fall -%}{%- assign newest_fall = file_year -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%} In a year's order, so that the last of the newest year wins {%- endcomment -%}
+{%- assign newest_year = newest_spring -%}
+{%- assign latest_results = "/results/spring-series" -%}
+{%- assign july = "curnow,voyageur" | split: "," -%}
+{%- for race in july -%}
+  {%- assign race_file = "results-" | append: race -%}
+  {%- for year in site.data[race_file] -%}
+    {%- assign file_year = year[0] | plus: 0 -%}
+    {%- if file_year >= newest_year -%}
+      {%- assign newest_year = file_year -%}
+      {%- assign latest_results = "/results/" | append: race -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if newest_fall >= newest_year -%}{%- assign latest_results = "/results/fall-series" -%}{%- endif -%}
+{%- assign latest_standings = "/standings/spring-series" -%}
+{%- if newest_fall >= newest_spring -%}{%- assign latest_standings = "/standings/fall-series" -%}{%- endif -%}

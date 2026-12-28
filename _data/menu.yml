@@ -3,6 +3,8 @@
 # these groups. page is where a group's own name leads. A group without one is
 # only at the foot of the page and in a phone's menu. strip: false leaves a group or a page out
 # of the bar under the titles of a group's pages, and the page has no bar.
+# Links to /results and /standings go straight to the newest: see
+# _includes/latest.html.
 
 - heading: Results
   page: /results

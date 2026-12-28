@@ -10,4 +10,4 @@ fiveHundredMiles: 20
 # Content added below will appear in the *footer* of the results page. 
 ---
 
-Results are maintained by NMTC volunteers. [Contact us](/contact) with comments or questions. 
+Results maintained by NMTC volunteers. [Notify us](/contact) of errors. 

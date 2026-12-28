@@ -16,13 +16,15 @@
     W: ['woman', 'women'], M: ['man', 'men'],
     X: ['nonbinary runner', 'nonbinary runners']
   };
+  // On a phone, a standings row opens to show the points from each race
+  const narrow = window.matchMedia('(max-width: 620px)');
   const AT_FIRST = 10, MORE = 100;  // Rows at first, and with each "Show 100 more"
   const get = (id) => document.getElementById(id);
   const isSeries = (race) => race.endsWith('-series');
   const address = new URL(window.location);
   const files = {};      // Each series year, once it has been read
 
-  let race = RESULTS.race;
+  const race = RESULTS.race;
   let year = address.searchParams.get('year');
   let course = address.searchParams.get('course') || 'All';
   let gender = address.searchParams.get('gender') || 'All';
@@ -81,13 +83,6 @@
   }
   const offYears = (id) => Object.keys(RESULTS.cancelled[id] || {}).filter((of) => calledOff(id, of));
 
-  if (!race) {  // The newest results: the last race of the newest year
-    const wanted = RESULTS.view === 'standings'
-      ? choices.filter((link) => isSeries(link.dataset.race)) : choices;
-    const newest = Math.max(...wanted.map((link) => years[link.dataset.race][0] || 0));
-    race = wanted.map((link) => link.dataset.race)
-      .filter((id) => years[id].includes(newest)).pop();
-  }
   const view = isSeries(race) ? RESULTS.view || 'races' : 'finishers';
 
   async function season(of) {
@@ -104,24 +99,32 @@
     }
     return years[race][0];
   }
-  const known = [...new Set([...Object.values(years), choices.flatMap((link) =>
-    offYears(link.dataset.race).map(Number))].flat())].sort((a, b) => b - a);
-  if (year !== 'All' && !known.includes(Number(year))) year = await newestYear();
+  const known = [...new Set([...years[race], ...offYears(race).map(Number)])]
+    .sort((a, b) => b - a);
+  // Standings are for one year at a time
+  if (!(year === 'All' && view !== 'standings') && !known.includes(Number(year))) {
+    year = await newestYear();
+  }
   year = String(year);
-  // Without a race of its own, the page opens on the series' latest one
-  if (!RESULTS.race && view === 'races' && year !== 'All' && !address.searchParams.has('course')) {
+
+  /* A season opens on its latest race. */
+  async function latestRace() {
     const run = ((await season(year)).schedule || []).filter((day) => day.published && !day.cancelled);
-    if (run.length) course = run.pop().course;
+    return run.length ? run.pop().course : 'All';
+  }
+  if (view === 'races' && year !== 'All' && !address.searchParams.has('course')) {
+    course = await latestRace().catch(() => 'All');
   }
 
   const select = get('year');
-  select.append(new Option('All years', 'All'), ...known.map((y) => new Option(y, y)));
+  if (view !== 'standings') select.append(new Option('All years', 'All'));
+  select.append(...known.map((y) => new Option(y, y)));
   select.value = year;
 
   /* ── What the table shows ── */
 
   // main columns show on phones. The rest are in small print under the name
-  const place = (key, title) => ({key, title, kind: 'place', main: true, number: true});
+  const place = (key, title) => ({key, title, short: 'P', kind: 'place', main: true, number: true});
   const FINISHERS = [
     {key: 'year', title: 'Year', number: true},
     place('place', 'Place'),
@@ -142,6 +145,13 @@
     {key: 'gender_place', title: 'Gender place', number: true},
     {key: 'points', title: 'Points', number: true}
   ];
+  // On a phone, a series has this instead of Gender and Gender place: "W3" is
+  // the third woman
+  const AMONG = {
+    title: 'Gender place', short: 'GP', kind: 'among', main: true,
+    text: (row) => among(row, row.gender_place || row.Place),
+    sort: (row) => (row.gender_place || row.Place || Infinity) * 3 + 'MWX'.indexOf(row.gender || row.Gender)
+  };
 
   /* Every finish, oldest year first, with its gender place and the runner's
      number of finishes by then. */
@@ -221,7 +231,7 @@
 
   /* ── Drawing it ── */
 
-  const value = (row, column) => row[column.key] ?? '';
+  const value = (row, column) => (column.text ? column.text(row) : row[column.key] ?? '');
 
   function choose() {
     const words = get('search').value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -246,13 +256,23 @@
   function drawTable() {
     choose();
     const table = get('results');
+    const opens = narrow.matches && view === 'standings';
+    let drawn = columns;
+    if (narrow.matches && view !== 'finishers') {
+      const [first, name, last] = columns.filter((column) => column.main);
+      drawn = [first, name, AMONG, last];
+    }
     table.replaceChildren();
     table.classList.toggle('wide', view === 'standings');
     const head = make('tr');
-    columns.forEach((column) => {
+    drawn.forEach((column) => {
       const cell = make('th', undefined, classOf(column));
       const button = make('button', column.title);
       button.type = 'button';
+      if (column.short && narrow.matches) {
+        button.textContent = column.short;
+        button.setAttribute('aria-label', column.title);
+      }
       cell.scope = 'col';
       const on = sorted && sorted.column === column;
       if (on) cell.setAttribute('aria-sort', sorted.down ? 'descending' : 'ascending');
@@ -268,11 +288,24 @@
     const body = make('tbody');
     shown.slice(0, limit).forEach((row) => {
       const line = make('tr');
-      columns.forEach((column) => {
+      drawn.forEach((column) => {
         const cell = make('td', value(row, column), classOf(column));
-        if (column.kind === 'name' && view !== 'standings') cell.append(small(row));
+        if (view === 'standings' && value(row, column) === 0) cell.classList.add('zero');
+        // Their place already says VOL, and a phone has no room to say it twice
+        if (narrow.matches && column.key === 'clock' && row.place === 'VOL') cell.textContent = '';
+        if (column.kind === 'name') {
+          if (opens) {
+            const button = make('button', cell.textContent, 'open');
+            button.type = 'button';
+            button.setAttribute('aria-expanded', 'false');
+            cell.replaceChildren(button);
+          }
+          const more = small(row);
+          if (more) cell.append(make('small', more));
+        }
         line.append(cell);
       });
+      if (opens) line.addEventListener('click', () => open(row, line));
       body.append(line);
     });
     if (shown.length) {
@@ -285,7 +318,41 @@
     get('all').hidden = shown.length <= limit;
     get('all').textContent = 'Show all ' + shown.length.toLocaleString('en-US');
     get('count').textContent = summary();
-    ['download', 'copy', 'print'].forEach((id) => { get(id).disabled = !shown.length; });
+    get('none').hidden = shown.length > 0;
+    get('none').classList.toggle('off', calledOff(race, year) !== '');
+    get('none').textContent = rows.length ? 'No runners match. Try fewer letters, or all genders.' : missing();
+    get('filter').hidden = !rows.length;
+    if (!rows.length) showTools(false);
+    get('filter').classList.toggle('on', gender !== 'All' || get('search').value.trim() !== '');
+    document.querySelector('.take').hidden = !shown.length;
+    const scoring = document.querySelector('.scoring');
+    if (scoring) scoring.hidden = !shown.length;
+  }
+
+  /* A runner's points from each race, under their row in the standings. */
+  function open(row, line) {
+    const button = line.querySelector('.open');
+    const on = button.getAttribute('aria-expanded') === 'false';
+    button.setAttribute('aria-expanded', on);
+    line.classList.toggle('active', on);
+    if (!on) {
+      line.nextSibling.remove();
+      return;
+    }
+    const cell = make('td');
+    cell.colSpan = line.cells.length;
+    const points = make('dl', undefined, 'scores');
+    columns.filter((c) => !c.main && c.number && c.key !== 'Place').forEach((c) => {
+      const text = String(value(row, c));
+      const pair = make('div');
+      pair.append(make('dt', c.title), make('dd', text));
+      if (text === '0' || text === '') pair.className = 'zero';
+      points.append(pair);
+    });
+    cell.append(points);
+    const more = make('tr', undefined, 'scores-row');
+    more.append(cell);
+    line.after(more);
   }
 
   function classOf(column) {
@@ -293,105 +360,120 @@
       .filter(Boolean).join(' ');
   }
 
+  /* "3rd", for a runner's third finish. */
+  function nth(number) {
+    const end = {1: 'st', 2: 'nd', 3: 'rd'};
+    const teen = Math.floor(number / 10) % 10 === 1;
+    return number + ((!teen && end[number % 10]) || 'th');
+  }
+  const among = (row, number) => (number ? (row.gender || row.Gender) + number : '');
+
   /* On a phone, what doesn't fit in the table goes under the name. */
   function small(row) {
-    return make('small', columns.filter((c) => !c.main && value(row, c) !== '')
-      .map((c) => ({
-        age: 'Age ' + row.age, gender: row.gender,
-        genderPlace: 'Place in gender ' + row.genderPlace,
-        gender_place: 'Place in gender ' + row.gender_place,
-        points: row.points + ' points',
-        finishNumber: 'Finish #' + row.finishNumber
-      })[c.key] || value(row, c)).join(', '));
+    const parts = {
+      standings: () => [],
+      finishers: () => [year === 'All' ? row.year : '', row.age && year !== 'All' ? 'Age ' + row.age : '',
+        among(row, row.genderPlace), nth(row.finishNumber) + ' finish'],
+      races: () => [year === 'All' ? row.year : '', course === 'All' ? row.course : '']
+    };
+    return parts[view]().filter(Boolean).join(', ');
   }
 
+  /* Why there's nothing to show. */
+  function missing() {
+    const off = calledOff(race, year);
+    if (off) return cancelledText(RESULTS.cancelled[race][year].reason);
+    const about = [year === 'All' ? '' : year,
+      view === 'races' && course !== 'All' ? course : NAMES[race]].filter(Boolean).join(' ');
+    return 'No results for ' + about + '.';
+  }
+
+  /* Under the title: "July 25, 163 finishers". */
   function summary() {
-    if (view === 'standings' && year === 'All') {
-      return 'Standings are for one year at a time. Choose a year.';
-    }
-    if (!rows.length) {
-      const off = calledOff(race, year);
-      if (off) return year + ', ' + off;
-      const about = [year === 'All' ? '' : year, title(false)].filter(Boolean).join(' ');
-      return 'No results for ' + about + '.';
-    }
+    const off = calledOff(race, year) && RESULTS.cancelled[race][year].date;
+    if (off) return dayOf(off, {month: 'short', day: 'numeric'});
+    if (!rows.length) return '';
+    const day = view === 'finishers' ? ((RESULTS.dates || {})[race] || {})[year]
+      : (schedule.find((one) => view === 'races' && one.course === course) || {}).date;
     const mixed = year === 'All' || (view === 'races' && course === 'All');
-    let [one, many] = view === 'finishers'
-      ? ['finisher', 'finishers'] : ['person', 'runners and volunteers'];
-    if (mixed) [one, many] = ['result', 'results'];
-    else if (gender !== 'All') [one, many] = GENDERS[gender];
-    return shown.length.toLocaleString('en-US') + ' '
-      + (shown.length === 1 ? one : many);
+    const count = (list, [one, many]) =>
+      list.length.toLocaleString('en-US') + ' ' + (list.length === 1 ? one : many);
+    let words;
+    if (mixed) words = count(shown, ['result', 'results']);
+    else if (gender !== 'All') words = count(shown, GENDERS[gender]);
+    else if (view === 'finishers') words = count(shown, ['finisher', 'finishers']);
+    else if (view === 'standings') words = count(shown, ['person', 'runners and volunteers']);
+    else words = count(shown.filter((row) => !row.volunteer), ['runner', 'runners']);
+    return (day ? dayOf(day.slice(0, 10), {month: 'short', day: 'numeric'}) + ', ' : '') + words;
   }
 
-  function title(full = true) {
-    const name = NAMES[race];
-    if (view === 'races' && course !== 'All') return full ? course + ' results' : course;
-    if (!full) return name;
+  function title() {
+    const name = view === 'races' && course !== 'All' ? course : NAMES[race];
     return name + (view === 'standings' ? ' standings' : ' results');
   }
 
   function drawChoices() {
     get('all-finishers').textContent = title();
+    // A phone has room for only "Spring standings" or "Bear Creek"
+    const extra = year === 'All' || (view === 'races' && course !== 'All') ? ' results' : ' Series';
+    const [first, rest] = title().split(extra);
+    if (rest !== undefined) {
+      get('all-finishers').replaceChildren(first, make('span', extra, 'long'), rest);
+    }
+    select.classList.toggle('every', year === 'All');
     choices.forEach((link) => {
       const id = link.dataset.race;
-      const has = year === 'All' ? !isSeries(id)
-        : years[id].includes(Number(year)) || calledOff(id, year);
+      // A race that wasn't run that year opens on its newest one
+      const has = years[id].includes(Number(year)) || calledOff(id, year);
       const to = new URL(link.href);
-      to.searchParams.set('year', year);
+      to.search = '';
+      if (has) to.searchParams.set('year', year);
       if (gender !== 'All') to.searchParams.set('gender', gender);
+      link.href = to.pathname + to.search;
       link.classList.toggle('on', id === race);
-      if (id === race) link.setAttribute('aria-current', 'true');
-      if (has) {
-        link.href = to.pathname + to.search;
-        link.removeAttribute('aria-disabled');
-        link.removeAttribute('title');
-      } else {
-        link.setAttribute('aria-disabled', 'true');
-        link.title = year === 'All'
-          ? 'Series results are for one year at a time'
-          : 'No ' + NAMES[id] + ' results for ' + year;
-      }
+      if (id !== race) return;
+      link.setAttribute('aria-current', 'true');
+      get('results-page').style.setProperty('--color', link.style.getPropertyValue('--color'));
     });
-    document.querySelectorAll('#gender-choice button').forEach((button) => {
-      const on = button.dataset.gender === gender;
-      button.classList.toggle('on', on);
-      button.setAttribute('aria-pressed', on);
-    });
+    get('gender').value = gender;
     drawSeason();
   }
 
-  /* A series' standings, and each race that counts toward them. */
+  /* The bar under the title: a series' standings, and each race that counts
+     toward them. Curnow and Voyageur have their page's sections instead. */
   function drawSeason() {
-    get('season').hidden = !schedule.length;
-    const list = document.querySelector('.season-races');
+    const strip = get('season');
+    if (!strip) return;
+    const list = strip.querySelector('div');
     list.replaceChildren();
-    const add = (name, note, link, here) => {
-      const item = make('li');
-      const inside = make(link ? 'a' : 'span', name);
+    const add = (name, link, here, note) => {
+      const item = make(link ? 'a' : 'span', name);
       if (link) {
         const to = new URLSearchParams({year});
         if (link.course) to.set('course', link.course);
         if (gender !== 'All') to.set('gender', gender);
-        inside.href = link.page + race + '?' + to;
+        item.href = link.page + race + '?' + to;
       }
-      if (here) inside.setAttribute('aria-current', 'page');
-      inside.append(make('small', note));
-      item.append(inside);
+      if (here) item.setAttribute('aria-current', 'page');
+      if (note) item.append(make('small', note));
       list.append(item);
     };
-    add('Standings', 'Whole series', {page: '/standings/'}, view === 'standings');
+    if (year !== 'All') add('Standings', {page: '/standings/'}, view === 'standings');
     schedule.forEach((day) => {
-      const when = dayOf(day.date.slice(0, 10), {month: 'short', day: 'numeric'});
-      if (day.cancelled) add(day.course, when + ', ' + cancelledText(day.cancel_reason));
-      else if (!day.published) add(day.course, when);
-      else {
-        add(day.course, when, {page: '/results/', course: day.course},
+      if (day.cancelled) add(day.course, null, false, 'Canceled');
+      else if (!day.published) {
+        add(day.course, null, false, dayOf(day.date.slice(0, 10), {month: 'short', day: 'numeric'}));
+      } else {
+        add(day.course, {page: '/results/', course: day.course},
           view === 'races' && course === day.course);
       }
     });
-    add('All races', 'Every result', {page: '/results/', course: 'All'},
-      view === 'races' && course === 'All');
+    if (year === 'All' && course !== 'All') {
+      add(course, {page: '/results/', course}, true);
+    }
+    add('All races', {page: '/results/', course: 'All'}, view === 'races' && course === 'All');
+    const on = list.querySelector('[aria-current]');
+    if (on) list.scrollLeft = on.offsetLeft - (list.clientWidth - on.offsetWidth) / 2;
   }
 
   function remember() {
@@ -411,13 +493,16 @@
       console.error(error);
       rows = [];
     }
+    // Standings open with the most points first
+    const total = columns.find((column) => view === 'standings' && column.key === 'Total Points');
+    if (total) sorted = {column: total, down: true};
     drawChoices();
     drawTable();
   }
 
   /* ── Course records, past champions, and the clubs ── */
 
-  function drawSmall(name, titles, lines) {
+  function drawSmall(name, titles, lines, atFirst = Infinity) {
     const table = document.querySelector('[data-table="' + name + '"]');
     if (!table) return;
     const head = make('tr');
@@ -428,8 +513,8 @@
     });
     const top = make('thead'), body = make('tbody');
     top.append(head);
-    lines.forEach((cells) => {
-      const line = make('tr');
+    lines.forEach((cells, i) => {
+      const line = make('tr', undefined, i < atFirst ? '' : 'later');
       cells.forEach((cell) => {
         const item = make('td', Array.isArray(cell) ? cell[0] : cell);
         if (Array.isArray(cell) || titles[line.cells.length] === 'Name') item.className = 'who';
@@ -438,12 +523,27 @@
       });
       // A year without a race has only one thing to say
       if (cells.length < titles.length) {
-        line.lastChild.colSpan = titles.length - cells.length + 1;
-        line.lastChild.className = 'off';
+        const across = titles.length - cells.length + 1, only = line.lastChild;
+        // A phone shows one gender's column, so there's nothing to span
+        const span = () => { only.colSpan = narrow.matches ? 1 : across; };
+        span();
+        narrow.addEventListener('change', span);
+        line.lastChild.className = 'across';
       }
       body.append(line);
     });
     table.append(top, body);
+    if (lines.length <= atFirst) return;
+    const all = make('button', 'Show all ' + lines.length, 'button plain');
+    all.type = 'button';
+    all.addEventListener('click', () => {
+      table.classList.add('all');
+      all.remove();
+      const next = table.tBodies[0].rows[atFirst];
+      next.tabIndex = -1;
+      next.focus({preventScroll: true});
+    });
+    table.parentNode.after(all);
   }
 
   /* The best of these for men, women, and nonbinary runners. */
@@ -461,12 +561,13 @@
         (row, found) => row.seconds < found.seconds
       ).map((row) => (row ? [row.name, row.time + ' (' + row.year + ')'] : ''))]));
     const held = [...new Set([...events.map((row) => row.year), ...offYears(race).map(Number)])]
-      .sort((a, b) => a - b);
+      .sort((a, b) => b - a);
     drawSmall('champions', ['Year', 'Men', 'Women', 'Nonbinary'],
-      held.map((of) => calledOff(race, of) ? [of, calledOff(race, of)] : [of, ...best(
+      held.map((of) => calledOff(race, of)
+        ? [of, cancelledText(RESULTS.cancelled[race][of].reason)] : [of, ...best(
         events.filter((row) => row.year === of),
         (row, found) => row.place < found.place
-      ).map((row) => (row ? [row.name, row.time] : ''))]));
+      ).map((row) => (row ? [row.name, row.time] : ''))]), AT_FIRST);
     drawClub('fiveHundred', RESULTS.clubs[0], RESULTS.clubs[1]);
     drawClub('thousand', RESULTS.clubs[1], Infinity);
   }
@@ -484,29 +585,70 @@
         || a.first.year - b.first.year)
       .map(({count, first, last}) => [
         last.name, count + ' (' + first.year + ' - ' + last.year + ')'
-      ]));
+      ]), AT_FIRST);
   }
 
   /* ── Choosing ── */
 
-  select.addEventListener('change', () => {
+  select.addEventListener('change', async () => {
     year = select.value;
+    // Not every race is run every year
+    if (view === 'races' && year !== 'All' && course !== 'All') {
+      const days = ((await season(year).catch(() => ({}))).schedule || []);
+      if (!days.some((day) => day.course === course && day.published)) course = await latestRace();
+    }
     remember();
     show();
   });
-  get('gender-choice').addEventListener('click', (e) => {
-    if (!e.target.dataset.gender) return;
-    gender = e.target.dataset.gender;
+  get('gender').addEventListener('change', (e) => {
+    gender = e.target.value;
     limit = AT_FIRST;
     remember();
     drawChoices();
     drawTable();
+    toTop();
   });
-  get('race-choice').addEventListener('click', (e) => {
-    if (e.target.getAttribute('aria-disabled')) e.preventDefault();
+  /* Search and gender, which the button at the front of the bar shows. */
+  function showTools(on) {
+    get('tools').hidden = !on;
+    get('filter').setAttribute('aria-expanded', on);
+  }
+  get('filter').addEventListener('click', () => {
+    const on = get('tools').hidden;
+    showTools(on);
+    // On a phone, the keyboard would cover the runners
+    if (on && window.matchMedia('(hover: hover)').matches) get('search').focus();
   });
-  get('filters').addEventListener('submit', (e) => e.preventDefault());
-  get('search').addEventListener('input', () => { limit = AT_FIRST; drawTable(); });
+  get('tools').addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || get('search').value) return;
+    showTools(false);
+    get('filter').focus();
+  });
+  /* The bar goes along down the page, so the runners found may be above. */
+  function toTop() {
+    const bar = document.querySelector('.strip').getBoundingClientRect();
+    const top = get('results').parentNode.getBoundingClientRect().top;
+    // Going up brings back a phone's logo bar, over this one
+    const logo = window.matchMedia('(max-width: 860px)').matches ? 74 : 0;
+    if (top < bar.bottom) window.scrollBy(0, top - bar.height - logo - 10);
+  }
+  narrow.addEventListener('change', drawTable);
+  // On a phone, course records and past champions show one gender at a time
+  const records = document.querySelector('.records');
+  function pick(column) {
+    records.dataset.show = column;
+    records.querySelectorAll('.pick button').forEach((button) => {
+      button.classList.toggle('on', button.dataset.show === column);
+      button.setAttribute('aria-pressed', button.dataset.show === column);
+    });
+  }
+  if (records) {
+    pick('3');
+    records.addEventListener('click', (e) => {
+      if (e.target.matches('.pick button')) pick(e.target.dataset.show);
+    });
+  }
+  get('search').addEventListener('input', () => { limit = AT_FIRST; drawTable(); toTop(); });
   /* The first new row gets the focus, since a button that's done goes away. */
   function showMore(rows) {
     const next = limit;

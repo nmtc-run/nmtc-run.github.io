@@ -4,58 +4,85 @@ layout: default
 {%- comment -%}
   Every race's results, on a page for each: Curnow, Voyageur, and the two
   series, whose standings and single races are separate pages. results.js
-  fills them in. A page without a race shows the newest results.
+  fills them in.
 {%- endcomment -%}
-<div class="band"><div>
-  <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
-  <form class="filters" id="filters">
-    <div class="field">
-      <label for="year">Year</label>
-      <select id="year"></select>
-    </div>
-    <div class="field">
-      <span id="race-label">Race</span>
-      <nav class="seg" aria-labelledby="race-label" id="race-choice">
-        <a href="/{% if page.view == "standings" %}standings{% else %}results{% endif %}/spring-series" data-race="spring-series">Spring</a>
-        <a href="/results/curnow" data-race="curnow" data-years="{% for year in site.data.results-curnow %}{{ year[0] }} {% endfor %}">Curnow</a>
-        <a href="/results/voyageur" data-race="voyageur" data-years="{% for year in site.data.results-voyageur %}{{ year[0] }} {% endfor %}">Voyageur</a>
-        <a href="/{% if page.view == "standings" %}standings{% else %}results{% endif %}/fall-series" data-race="fall-series">Fall</a>
-      </nav>
-    </div>
-    <div class="field">
-      <span id="gender-label">Gender</span>
-      <div class="seg" role="group" aria-labelledby="gender-label" id="gender-choice">
-        <button type="button" data-gender="All">All</button>
-        <button type="button" data-gender="W">Women</button>
-        <button type="button" data-gender="M">Men</button>
-        <button type="button" data-gender="X">Nonbinary</button>
-      </div>
-    </div>
-  </form>
-</div></div>
-{% include strip.html %}
-
-<div class="page">
-
-  <nav class="this-season" aria-label="This season" id="season" hidden><ul class="season-races"></ul></nav>
-
-  <div class="tools">
-    <input type="search" id="search" placeholder="Search for a runner" aria-label="Search for a runner">
-    <p class="count" id="count" role="status"></p>
-    <button type="button" class="button plain" id="download">Download</button>
-    <button type="button" class="button plain" id="copy">Copy</button>
-    <button type="button" class="button plain" id="print">Print</button>
+{%- assign season = page.race | remove: "-series" -%}
+{%- capture race_buttons -%}
+  {%- for event in site.data.event-data -%}
+    {%- assign key = event.series | default: event.race -%}
+    {%- if key == season -%}{%- assign color = event.color -%}{%- endif -%}
+    {%- if event.series -%}
+    <a href="/{% if page.view == "standings" %}standings{% else %}results{% endif %}/{{ key }}-series" data-race="{{ key }}-series"
+    {%- else -%}
+    {%- assign file = "results-" | append: key -%}
+    <a href="/results/{{ key }}" data-race="{{ key }}" data-years="{% for year in site.data[file] %}{{ year[0] }} {% endfor %}"
+    {%- endif %} style="--color: {{ event.color }}"{% if key == season %} class="on" aria-current="true"{% endif %}>{{ event.slug | split: " " | first }}</a>
+  {%- endfor -%}
+{%- endcapture -%}
+<div id="results-page"{% if color %} style="--color: {{ color }}"{% endif %}>
+<div class="band results-band"><div>
+  <nav class="seg" aria-label="Race" id="race-choice">{{ race_buttons }}</nav>
+  <div class="results-title">
+    <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
+    <select id="year" aria-label="Year"></select>
+    <p id="count" role="status"></p>
   </div>
+</div></div>
+{%- comment -%}
+  The bar under the title: a button for finding runners, and then a series'
+  standings and races, from results.js, or Curnow's and Voyageur's sections
+{%- endcomment -%}
+{%- if page.fiveHundredMiles -%}
+  {%- assign sections = "all-finishers=Finishers;course-records=Course records;past-champions=Past champions;" -%}
+  {%- if page.thousandMiles %}{% assign sections = sections | append: "top-finishers-1000=1,000 Mile Club;" %}{% endif -%}
+  {%- assign sections = sections | append: "top-finishers=500 Mile Club" | split: ";" -%}
+{%- endif -%}
+<nav class="strip with-filter" aria-label="{% if sections %}On this page{% else %}This season{% endif %}" id="{% if sections %}sections{% else %}season{% endif %}">
+  <button type="button" id="filter" aria-label="Find a runner, or choose a gender" title="Find a runner, or choose a gender" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2.5v-4z"/></svg></button>
+  <div>
+  {%- for section in sections -%}
+    {%- assign part = section | split: "=" -%}
+    <a href="#{{ part[0] }}">{{ part[1] }}</a>
+  {%- endfor -%}
+  </div>
+  <section class="tools" id="tools" aria-label="Which runners to show" hidden>
+    <input type="search" id="search" placeholder="Find a runner" aria-label="Search for a runner">
+    <select id="gender" aria-label="Gender">
+      <option value="All">All genders</option>
+      <option value="W">Women</option>
+      <option value="M">Men</option>
+      <option value="X">Nonbinary</option>
+    </select>
+  </section>
+</nav>
+
+<div class="page results-page">
+
   <div class="table"><table class="results" id="results"></table></div>
-  <div class="buttons"><button type="button" class="button plain" id="more" hidden></button><button type="button" class="button plain" id="all" hidden></button></div>
+  <p id="none" hidden></p>
+  {% if page.view == "standings" %}
+  <p class="scoring" hidden>Run or volunteer at every race for 25 bonus points. Lowest score [in brackets] also dropped.</p>
+  {% endif %}
+  <div class="buttons under-table">
+    <button type="button" class="button plain" id="more" hidden></button>
+    <button type="button" class="button plain" id="all" hidden></button>
+    <span class="take"><button type="button" id="download">Download</button><button type="button" id="copy">Copy</button><button type="button" id="print">Print</button></span>
+  </div>
   <noscript><p>Results need JavaScript, which is turned off in your browser.</p></noscript>
 
   {% if page.fiveHundredMiles %}
-  <section class="records">
+  {%- capture pick -%}
+    <div class="seg pick" role="group" aria-label="Gender">
+      <button type="button" data-show="2">Men</button><button type="button" data-show="3">Women</button><button type="button" data-show="4">Nonbinary</button>
+    </div>
+  {%- endcapture -%}
+  <section class="records" data-show="3">
     <h2 id="course-records">Course records</h2>
+    {{ pick }}
     <div class="table"><table class="results" data-table="records"></table></div>
     {% if page.recordsSince %}<p>Course records begin in 1986. We exclude results from 1982 to 1985 because the course was 48 miles in those years, not 50.</p>{% endif %}
     <h2 id="past-champions">Past champions</h2>
+    {{ pick }}
     <div class="table"><table class="results" data-table="champions"></table></div>
     {% if page.thousandMiles %}
     <h2 id="top-finishers-1000">1,000 Mile Club</h2>
@@ -68,10 +95,13 @@ layout: default
 
   <div class="prose">{% include page-text.html %}</div>
 </div>
+</div>
 {% assign built = site.time | date: "%s" %}
 <script>
   const RESULTS = {
     race: {{ page.race | jsonify }}, view: {{ page.view | jsonify }}, built: '{{ built }}',
+    // The day each Curnow and Voyageur was run, by year
+    dates: {{ site.data.july-dates | jsonify }},
     // Years without results, such as {curnow: {2025: {date: '2025-07-12', reason: 'wildfire smoke'}}}
     cancelled: {{ site.data.july-cancelled | jsonify }} || {},
     recordsSince: {{ page.recordsSince | default: 0 }},

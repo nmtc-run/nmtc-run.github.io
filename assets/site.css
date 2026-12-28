@@ -195,7 +195,6 @@ li { margin-bottom: 7px; }
 .strip > div { display: flex; gap: 4px; padding: 9px calc(var(--edge) - 14px); overflow-x: auto; scrollbar-width: none; }
 .strip a { flex: none; padding: 9px 14px; border-radius: var(--round); font-weight: 600; line-height: 1.4; text-decoration: none; }
 .strip a:hover { background: var(--land); }
-.strip a + a::before { position: absolute; top: 11px; bottom: 11px; left: -2.5px; width: 1px; background: var(--line); content: ""; }
 
 .page { padding: 40px var(--edge) 0; }
 
@@ -478,20 +477,47 @@ textarea { min-height: 180px; }
 
 /* ── Results ── */
 
-.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px; margin: 22px 0 0; }
-.field { margin: 0; padding: 0; border: 0; min-width: 0; }
-.field select { width: auto; min-width: 124px; height: 46px; font-weight: 600; }
-.season-races { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.season-races li { margin: 0; }
-.season-races a, .season-races span { display: block; padding: 7px 13px; border: 1px solid var(--edge-line); border-radius: var(--round); font-weight: 600; line-height: 1.3; text-decoration: none; }
-.season-races a:hover { background: var(--land); }
-.season-races a[aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; }
-.season-races small { display: block; font-size: 14px; font-weight: 400; }
-.season-races span { border-style: dashed; color: var(--muted); }
-.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 24px 0 12px; }
-.this-season[hidden] + .tools { margin-top: 0; }
+/* The home page's race buttons, over the title, its year, and how many finished */
+.results-band .seg { display: flex; width: min(100%, 500px); border: 0; border-radius: var(--round-big); box-shadow: var(--soft-edge); }
+.results-band .seg > * { position: relative; flex: 1 1 auto; justify-content: center; min-height: 52px; padding: 0 3px; font-size: 18px; text-transform: uppercase; }
+.results-band .seg > * + *::before { position: absolute; top: 12px; bottom: 12px; left: 0; width: 1px; background: var(--line); content: ""; }
+.results-band .seg > .on::before, .results-band .seg > .on + *::before { display: none; }
+:is(.results-band .seg, .pick) > .on { background: color-mix(in srgb, var(--color) 82%, #000); }
+.results-title { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 20px; margin-top: 24px; }
+.results-title select { width: auto; justify-self: start; height: 46px; font-weight: 600; }
+.results-title p { grid-column: 1 / -1; min-height: 1.5em; margin: 0; font-size: 18px; }
+.results-title option { background: #fff; color: var(--ink); }
+#season { min-height: 61px; }
+/* All of the Fall Series fits on a laptop */
+@media (min-width: 861px) { #season :is(a, span) { padding-inline: 8px; } #season > div { margin-left: 4px; } #season a[aria-current]::after { right: 6px; left: 6px; } }
+.strip span { flex: none; position: relative; padding: 9px 14px; color: var(--muted); line-height: 1.4; }
+.strip span small { margin-left: 7px; font-size: 14px; }
+.strip :is(a, span) + :is(a, span)::before { position: absolute; top: 11px; bottom: 11px; left: -2.5px; width: 1px; background: var(--line); content: ""; }
+/* The button at the front of the bar shows a line with search and gender */
+.with-filter { display: flex; flex-wrap: wrap; align-items: center; }
+.with-filter > div { position: relative; flex: 1; min-width: 0; padding-left: 0; }
+#filter { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; margin: 0 6px 0 calc(var(--edge) - 13px); border: 0; border-radius: var(--round); background: none; color: var(--ink); cursor: pointer; }
+#filter::after { position: absolute; top: 8px; right: -6px; bottom: 8px; width: 1px; background: var(--line); content: ""; }
+#filter:hover, #filter[aria-expanded=true] { background: var(--tab); }
+#filter svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+/* Not everyone is showing */
+#filter.on { background: color-mix(in srgb, var(--color) 82%, #000); color: #fff; }
+#filter.on svg { fill: currentColor; }
+#filter[hidden] + div { padding-left: calc(var(--edge) - 14px); }
+.tools { flex: 1 0 100%; display: flex; min-width: 0; gap: 10px; padding: 3px var(--edge) 13px; }
 .tools #search { width: 290px; height: 46px; }
-.tools .count { margin: 0 auto 0 4px; color: var(--muted); }
+.tools select { flex: none; width: auto; font-weight: 600; }
+/* Taking the results along matters to few, so it's quiet, and under the table */
+.take { display: flex; gap: 4px; margin-left: auto; }
+.take button { min-height: 44px; padding: 0 9px; border: 0; background: none; color: inherit; font: 500 16px var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.take button:last-child { padding-right: 0; }
+.take button:hover { text-decoration-thickness: 2px; }
+.scoring { max-width: 700px; margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+.results .zero, .scores .zero { color: #6b7371; }
+.records .later { display: none; }
+.records .all .later { display: table-row; }
+.records .table + .button { margin-top: 18px; }
+.pick { display: none; }
 .table { overflow-x: auto; }
 .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .results th, .results td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; }
@@ -502,8 +528,10 @@ textarea { min-height: 180px; }
 :is(.results, .courses) th[aria-sort=ascending] button::after { content: " ↑"; }
 :is(.results, .courses) th[aria-sort=descending] button::after { content: " ↓"; }
 /* So that the columns don't move */
-.courses th button { position: relative; }
-.courses th button::after { position: absolute; left: 100%; white-space: pre; }
+:is(.courses, .results.wide) th button { position: relative; }
+:is(.courses, .results.wide) th button::after { position: absolute; left: 100%; white-space: pre; }
+.results.wide th:last-child button::after { position: static; }
+.results.wide .n:not(.place, :last-child) { padding-right: 20px; }  /* Room for the arrow */
 .results .n { text-align: right; white-space: nowrap; }
 .results .place { width: 70px; text-align: left; }
 .results .name { min-width: 150px; font-weight: 700; }
@@ -517,6 +545,9 @@ textarea { min-height: 180px; }
 .results.wide .place, .results.wide .name { position: sticky; background: #fff; }
 .results.wide .place { left: 0; min-width: 62px; }
 .results.wide .name { left: 62px; }
+.results.wide thead th.n { white-space: normal; }
+.results.wide .n button { text-align: right; }
+#results .n + :not(.n, .name) { padding-left: 14px; }
 #past td.name { width: auto; max-width: none; min-width: 0; }
 .records td { vertical-align: top; }
 .records table { table-layout: fixed; }
@@ -566,6 +597,7 @@ textarea { min-height: 180px; }
   .main { display: none; }
   /* 2px lower, to center it on the logo's letters: they sit below the logo's middle */
   .page-name { position: relative; top: 2px; display: block; min-width: 0; overflow: hidden; color: color-mix(in srgb, var(--color) 70%, #000); font-size: 17px; font-weight: 600; line-height: 1.3; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+  .page-name.plain { color: inherit; }
   a.page-name { margin: 0 -10px; padding: 10px; }  /* Easier to tap */
   /* The menu covers the page, under the bar, which stays where it is. Its
      button's three lines turn into an X */
@@ -678,9 +710,17 @@ textarea { min-height: 180px; }
   .cards a { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
   .cards img, .cards .none { width: 100px; height: 88px; }
   .cards h2 { font-size: 20px; overflow-wrap: anywhere; }
-  .field .seg { display: flex; }
-  .field .seg > * { flex: 1; justify-content: center; padding: 0 9px; }
-  .filters .field:not(:first-child) { width: 100%; }
+  /* As on the home page: the race buttons, and a panel in the race's color */
+  .results-band > div { padding: 76px 12px 0; }
+  .results-band .seg { width: auto; }
+  .results-band .seg > * { font-size: 17px; }
+  .results-title { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; margin: 14px -12px 0; padding: 13px var(--edge) 14px; background: color-mix(in srgb, var(--color) 82%, #000); color: #fff; }
+  .results-title h1 { font-size: 20px; line-height: 1.2; }
+  .results-title .long { display: none; }
+  .results-title p { grid-row: 2; grid-column: 1; font-size: 16px; font-weight: 500; line-height: 1.35; min-height: 1.35em; }
+  .results-title select { grid-row: 1 / 3; grid-column: 2; width: 96px; height: 44px; padding-left: 13px; }
+  .results-title select.every { width: auto; }
+  .results-page { padding-top: 20px; }
 }
 
 @media (max-width: 767px) {
@@ -708,23 +748,38 @@ textarea { min-height: 180px; }
   .schedule :is(.open, .next-up) { font-size: 17px; }
   .stations .summary > .miles { width: 50px; }
   .stations .more td { padding-left: 0; }
-  .tools #search { width: 100%; }
-  .tools #copy, .tools #print { display: none; }
-  .season-races { gap: 6px; }
-  .season-races a, .season-races span { padding: 7px 10px; font-size: 16px; }
-  .season-races small { display: none; }
-  .results.wide td.name { max-width: 150px; }
+  .tools #search { flex: 1; width: auto; min-width: 0; }
+  .take :is(#copy, #print) { display: none; }
   .results .minor { display: none; }
-  .results .place { width: 48px; }
+  .results .place, .results.wide .place { width: 40px; min-width: 40px; padding-right: 8px; }
+  .results.wide th:last-child button::after { position: absolute; }
+  #results:not(.wide) .n:not(.place) { padding-right: 0; }
+  #results .name { padding-right: 8px; }
+  .results .among { padding-right: 16px; white-space: nowrap; }
   .results .name { min-width: 0; }
   .results .name small { display: block; }
-  .results.wide .minor { display: table-cell; }
-  .results.wide .name { min-width: 128px; }
-  .results:not(.wide) .name { width: 100%; }
-  .records :is(th, td) { padding-right: 8px; font-size: 15px; }
-  /* These scroll sideways, so that the names and times have room */
-  .records :is([data-table=records], [data-table=champions]) { min-width: 460px; }
-  .records :is([data-table=records], [data-table=champions]) th:first-child { width: 17%; }
+  .results.wide td.name { max-width: 0; }
+  .results:not(.wide) .name, #results .name { width: 100%; }
+  #results td { vertical-align: top; }
+  .results.wide :is(.place, .name) { position: static; }
+  .results .name .open { max-width: 100%; padding: 0; overflow: hidden; border: 0; background: none; color: inherit; font: inherit; text-overflow: ellipsis; vertical-align: top; cursor: pointer; }
+  .results.wide tbody tr { cursor: pointer; }
+  .results.wide td.n:last-child::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 4px 3px 12px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .results.wide .active td.n:last-child::after { margin-bottom: 0; transform: rotate(-135deg); }
+  .results.wide thead th.n:last-child { padding-right: 25px; }
+  .results.wide .active td { border-bottom: 0; }
+  .results td .scores { margin: 0; padding: 0 25px 8px 40px; }
+  .results .scores-row td { max-width: 0; padding: 0; }
+  .scores div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 16px; }
+  .scores dd { margin: 0; white-space: nowrap; }
+  /* Course records and past champions show one gender at a time */
+  .pick { display: flex; margin-bottom: 10px; }
+  .pick > * { flex: 1; justify-content: center; }
+  .records :is([data-table=records], [data-table=champions]) :is(th, td):not(:first-child, .across) { display: none; }
+  .records[data-show="2"] :is([data-table=records], [data-table=champions]) :is(th, td):nth-child(2),
+  .records[data-show="3"] :is([data-table=records], [data-table=champions]) :is(th, td):nth-child(3),
+  .records[data-show="4"] :is([data-table=records], [data-table=champions]) :is(th, td):nth-child(4) { display: table-cell; }
+  .records :is([data-table=records], [data-table=champions]) th:first-child { width: 27%; }
   #past th, #past td { padding-right: 6px; font-size: 15px; }
 }
 
@@ -746,7 +801,9 @@ textarea { min-height: 180px; }
   .top .mark img { width: 112px; }
   .schedule .when, .schedule .start { white-space: normal; }
   .seg > * { padding: 0 8px; font-size: 15px; }
-  .home .seg > * { font-size: 15px; }
+  :is(.home, .results-band) .seg > * { font-size: 15px; }
+  .tools :is(#search, select) { font-size: 16px; }
+  .tools select { padding-right: 30px; }
   .home .seg small { font-size: 13px; }
   .g-recaptcha { transform: scale(.9); transform-origin: 0 0; }
   .captcha-wrapper { overflow: hidden; }
@@ -755,7 +812,8 @@ textarea { min-height: 180px; }
 @media (prefers-reduced-motion: reduce) { .main li > ul, .find-open path, .bar-off .top, .strip { transition: none; } .open .find-box { animation: none; } }
 
 @media print {
-  .top, .strip, .foot, .filters, .this-season, .tools, .buttons, .map { display: none !important; }
+  .top, .strip, .foot, .results-band .seg, .tools, .buttons, .records .button, .map { display: none !important; }
+  .records .later { display: table-row; }
   .band { background: none; }
   .band > div, .page { padding: 0 0 12px; }
   body { font-size: 12px; }

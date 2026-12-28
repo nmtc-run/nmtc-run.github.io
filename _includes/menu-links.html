@@ -15,7 +15,7 @@
   <h2>{{ group.heading }}</h2>
   <ul>
     {%- for item in group.items %}
-    <li><a href="{{ item.page }}"{% if page.url == item.page %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+    <li><a href="{{ item.page | replace: "/results", latest_results | replace: "/standings", latest_standings }}"{% if page.url == item.page %} aria-current="page"{% elsif item.also and page.url contains item.also %} aria-current="true"{% endif %}>{{ item.name }}</a></li>
     {%- endfor %}
   </ul>
 </div>
