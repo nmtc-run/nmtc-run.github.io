@@ -185,15 +185,67 @@
   var strip = document.querySelector('.strip div');
   var current = strip && strip.querySelector('[aria-current]');
 
-  // On a phone, it slides over to show the page or section that's open
-  function slideTo(link, smooth) {
-    strip.scrollTo({
-      left: link ? link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2 : 0,
-      behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'smooth' : 'auto'
-    });
+  // When it's too narrow for everything in it, a button takes its place, named
+  // for the page or section that's open. It has a menu of them all. A series'
+  // standings stay beside it, and the button is "Races" while they're open
+  var bar = strip && strip.parentNode;
+  var menu = document.getElementById('others'), others = document.getElementById('others-list');
+
+  function name() {
+    var stays = strip.querySelector('.stays');
+    var link = current && current !== stays ? current : strip.firstElementChild;
+    if (!link) return;
+    var words = link === stays ? 'Races' : link.textContent;
+    menu.querySelector('b').textContent = words;
+    menu.setAttribute('aria-label', bar.getAttribute('aria-label') + ': ' + words);
   }
-  if (current) slideTo(current);
+  function fold() {
+    bar.classList.remove('folded');
+    bar.classList.toggle('folded', strip.scrollWidth > strip.clientWidth);
+    if (!bar.classList.contains('folded')) showOthers(false);
+  }
+  function showOthers(on) {
+    if (on) {
+      others.replaceChildren.apply(others, Array.from(strip.children).filter(function (item) {
+        return !item.offsetWidth;
+      }).map(function (item) {
+        var line = document.createElement('li'), copy = item.cloneNode(true);
+        // The bar's own link also underlines the section it goes to
+        if (item.hash) copy.addEventListener('click', function (e) { e.preventDefault(); item.click(); });
+        line.append(copy);
+        return line;
+      }));
+    }
+    others.hidden = !on;
+    menu.setAttribute('aria-expanded', on);
+    // Under its button, unless that would run it off the page
+    if (on) others.style.left = Math.min(menu.offsetLeft, bar.clientWidth - others.offsetWidth - 12) + 'px';
+  }
+  if (strip) {
+    document.addEventListener('click', function (e) {
+      showOthers(menu.contains(e.target) && others.hidden);
+    });
+    bar.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !e.relatedTarget.closest('#others, #others-list')) showOthers(false);
+    });
+    bar.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || others.hidden) return;
+      showOthers(false);
+      menu.focus();
+    });
+    name();
+    fold();
+    window.addEventListener('resize', fold);
+    // On results, results.js fills in a season, and shows or hides the filter button
+    new MutationObserver(function () {
+      current = strip.querySelector('[aria-current]');
+      name();
+      fold();
+    }).observe(strip, {childList: true});
+    var filter = document.getElementById('filter');
+    if (filter) new MutationObserver(fold).observe(filter, {attributeFilter: ['hidden']});
+    document.fonts.ready.then(fold);  // The names' widths change with the font
+  }
 
   // Where it has the page's sections, it underlines the one at the top
   var parts = !strip ? [] : Array.from(strip.querySelectorAll('a[href^="#"]')).map(function (link) {
@@ -206,11 +258,16 @@
     if (current) current.removeAttribute('aria-current');
     if (link) link.setAttribute('aria-current', 'location');
     current = link;
-    slideTo(link, true);
+    name();
+    // The menu may be open as the page scrolls
+    others.querySelectorAll('a').forEach(function (copy) {
+      if (link && copy.hash === link.hash) copy.setAttribute('aria-current', 'location');
+      else copy.removeAttribute('aria-current');
+    });
   }
   function markPart() {
     if (Date.now() < held || box.classList.contains('open')) return;
-    var place = strip.getBoundingClientRect(), line = place.bottom + 40;
+    var place = bar.getBoundingClientRect(), line = place.bottom + 40;
     if (place.top > 90) { mark(null); return; }  // It's still under the title
     var left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
     // The last sections may never reach the top. Near the end of the page, the

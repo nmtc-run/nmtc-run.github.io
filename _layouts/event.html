@@ -45,13 +45,14 @@ layout: default
   </div>
   {% endif %}
 </section>
-{% include strip.html sections="aid-stations=Aid stations;getting-to-the-start=Getting to the start;runner-support-during-the-race=Runner support;schedule=Schedule;race-rules=Rules;registration=Registration;results=Results;volunteer=Volunteer" %}
+{% capture sections %}{% if race_page.overview %}overview=Overview;{% endif %}aid-stations=Aid stations;getting-to-the-start=Getting to the start;runner-support-during-the-race=Runner support;schedule=Schedule;race-rules=Rules;registration=Registration;results=Results;volunteer=Volunteer{% endcapture %}
+{% include strip.html sections=sections %}
 
 <div class="page">
   <div class="text with-photo">
   <div class="prose">
     {% if race_page.overview %}
-      <h2>Overview</h2>
+      <h2 id="overview">Overview</h2>
       {% include race-text.html race=page.race text=race_page.overview %}
     {% endif %}
     {% if race_page.whats_new %}
@@ -101,9 +102,9 @@ layout: default
     <h3 id="course-data">Course data</h3>
     <p>We make data available with the cautionary note that race courses are subject to change based on trail conditions and other factors. Race directors may share changes by email and/or during the prerace briefing.</p>
     <div class="buttons">
-      {% if race_route %}<a class="button plain" href="{{ race_route.path }}" download="{{ race_event.slug | replace: ' ', '-' }}.gpx">GPX download</a>{% endif %}
-      {% if race_page.plotaroute_url %}<a class="button plain" href="{{ race_page.plotaroute_url }}" target="_blank" rel="noopener">Plotaroute course view</a>{% endif %}
-      <a class="button plain" href="/{{ page.race }}/aid-stations">Printable aid stations</a>
+      {% if race_route %}<a class="button" href="{{ race_route.path }}" download="{{ race_event.slug | replace: ' ', '-' }}.gpx">GPX download</a>{% endif %}
+      {% if race_page.plotaroute_url %}<a class="button" href="{{ race_page.plotaroute_url }}" target="_blank" rel="noopener">Plotaroute course view</a>{% endif %}
+      <a class="button" href="/{{ page.race }}/aid-stations">Printable aid stations</a>
     </div>
 
     {% include race-section.html race=page.race id="getting-to-the-start" %}

@@ -16,6 +16,7 @@
     W: ['woman', 'women'], M: ['man', 'men'],
     X: ['nonbinary runner', 'nonbinary runners']
   };
+  const ENBY = ['enby runner', 'enby runners'];  // On a phone, to stay on one line
   // On a phone, a standings row opens to show the points from each race
   const narrow = window.matchMedia('(max-width: 620px)');
   const AT_FIRST = 10, MORE = 100;  // Rows at first, and with each "Show 100 more"
@@ -145,13 +146,14 @@
     {key: 'gender_place', title: 'Gender place', number: true},
     {key: 'points', title: 'Points', number: true}
   ];
-  // On a phone, a series has this instead of Gender and Gender place: "W3" is
-  // the third woman
+  // This is shown instead of Gender and Gender place: "W3" is the third woman.
+  // Downloads and copies keep the two apart, for sorting in a spreadsheet
   const AMONG = {
-    title: 'Gender place', short: 'GP', kind: 'among', main: true,
-    text: (row) => among(row, row.gender_place || row.Place),
-    sort: (row) => (row.gender_place || row.Place || Infinity) * 3 + 'MWX'.indexOf(row.gender || row.Gender)
+    title: 'Gender place', kind: 'among', main: true,
+    text: (row) => among(row, placeAmong(row)),
+    sort: (row) => (placeAmong(row) || Infinity) * 3 + 'MWX'.indexOf(row.gender || row.Gender)
   };
+  const placeAmong = (row) => row.genderPlace || row.gender_place || row.Place;
 
   /* Every finish, oldest year first, with its gender place and the runner's
      number of finishes by then. */
@@ -265,11 +267,10 @@
     choose();
     const table = get('results');
     const opens = narrow.matches && view === 'standings';
-    let drawn = columns;
-    if (narrow.matches && view !== 'finishers') {
-      const [first, name, last] = columns.filter((column) => column.main);
-      drawn = [first, name, AMONG, last];
-    }
+    // The race goes under the name, where a long one doesn't take two lines
+    const drawn = columns.filter((column) => !/^(gender|gender place|race)$/i.test(column.title)
+      && (column.main || !narrow.matches));
+    drawn.splice(drawn.findIndex((column) => column.kind === 'name') + 1, 0, AMONG);
     table.replaceChildren();
     table.classList.toggle('wide', view === 'standings');
     const head = make('tr');
@@ -281,12 +282,17 @@
         button.textContent = column.short;
         button.setAttribute('aria-label', column.title);
       }
+      if (column === AMONG) {
+        button.textContent = 'GP';
+        button.title = column.title;
+        button.setAttribute('aria-label', column.title);
+      }
       cell.scope = 'col';
       const on = sorted && sorted.column === column;
       if (on) cell.setAttribute('aria-sort', sorted.down ? 'descending' : 'ascending');
       button.addEventListener('click', () => {
-        // Points are best from the top
-        const points = /Total|Bonus|points/.test(column.key);
+        // Points and finishes are best from the top
+        const points = /Total|Bonus|points|finishNumber/.test(column.key);
         sorted = {column, down: on ? !sorted.down : points};
         drawTable();
       });
@@ -376,13 +382,14 @@
   }
   const among = (row, number) => (number ? (row.gender || row.Gender) + number : '');
 
-  /* On a phone, what doesn't fit in the table goes under the name. */
+  /* In small print under the name: which race it was, when every race is mixed,
+     and on a phone, what doesn't fit in the table. */
   function small(row) {
     const parts = {
       standings: () => [],
-      finishers: () => [year === 'All' ? row.year : '', row.age && year !== 'All' ? 'Age ' + row.age : '',
-        among(row, row.genderPlace), nth(row.finishNumber) + ' finish'],
-      races: () => [year === 'All' ? row.year : '', course === 'All' ? row.course : '']
+      finishers: () => !narrow.matches ? [] : [year === 'All' ? row.year : '', row.age && year !== 'All' ? 'Age ' + row.age : '',
+        nth(row.finishNumber) + ' finish'],
+      races: () => [narrow.matches && year === 'All' ? row.year : '', course === 'All' ? row.course : '']
     };
     return parts[view]().filter(Boolean).join(', ');
   }
@@ -396,10 +403,16 @@
     return 'No results for ' + about + '.';
   }
 
-  /* Under the title: "July 25, 163 finishers". */
+  /* "25 Jul 2026" */
+  function dated(day) {
+    return [{day: 'numeric'}, {month: 'short'}, {year: 'numeric'}]
+      .map((part) => dayOf(day.slice(0, 10), part)).join(' ');
+  }
+
+  /* Under the title: "25 Jul 2026 • 163 finishers". */
   function summary() {
     const off = calledOff(race, year) && RESULTS.cancelled[race][year].date;
-    if (off) return dayOf(off, {month: 'short', day: 'numeric'});
+    if (off) return dated(off);
     if (!rows.length) return '';
     const day = view === 'finishers' ? ((RESULTS.dates || {})[race] || {})[year]
       : (schedule.find((one) => view === 'races' && one.course === course) || {}).date;
@@ -408,11 +421,11 @@
       list.length.toLocaleString('en-US') + ' ' + (list.length === 1 ? one : many);
     let words;
     if (mixed) words = count(shown, ['result', 'results']);
-    else if (gender !== 'All') words = count(shown, GENDERS[gender]);
+    else if (gender !== 'All') words = count(shown, narrow.matches && gender === 'X' ? ENBY : GENDERS[gender]);
     else if (view === 'finishers') words = count(shown, ['finisher', 'finishers']);
     else if (view === 'standings') words = count(shown, ['person', 'runners and volunteers']);
     else words = count(shown.filter((row) => !row.volunteer), ['runner', 'runners']);
-    return (day ? dayOf(day.slice(0, 10), {month: 'short', day: 'numeric'}) + ', ' : '') + words;
+    return (day ? dated(day) + ' • ' : '') + words;
   }
 
   function title() {
@@ -448,7 +461,8 @@
   }
 
   /* The bar under the title: a series' standings, and each race that counts
-     toward them. Curnow and Voyageur have their page's sections instead. */
+     toward them. Curnow and Voyageur have their page's sections instead.
+     find.js puts them in a menu when they don't all fit. */
   function drawSeason() {
     const strip = get('season');
     if (!strip) return;
@@ -466,7 +480,10 @@
       if (note) item.append(make('small', note));
       list.append(item);
     };
-    if (year !== 'All') add('Standings', {page: '/standings/'}, view === 'standings');
+    if (year !== 'All') {
+      add('Standings', {page: '/standings/'}, view === 'standings');
+      list.lastChild.className = 'stays';  // Beside the menu, not in it
+    }
     schedule.forEach((day) => {
       if (day.cancelled) add(day.course, null, false, 'Canceled');
       else if (!day.published) {
@@ -480,8 +497,6 @@
       add(course, {page: '/results/', course}, true);
     }
     add('All races', {page: '/results/', course: 'All'}, view === 'races' && course === 'All');
-    const on = list.querySelector('[aria-current]');
-    if (on) list.scrollLeft = on.offsetLeft - (list.clientWidth - on.offsetWidth) / 2;
   }
 
   function remember() {
@@ -501,9 +516,11 @@
       console.error(error);
       rows = [];
     }
-    // Standings open with the most points first
-    const total = columns.find((column) => view === 'standings' && column.key === 'Total Points');
-    if (total) sorted = {column: total, down: true};
+    // Standings open with the most points first, and every year of Curnow or
+    // Voyageur with the fastest time first
+    const by = {standings: 'Total Points', finishers: year === 'All' ? 'time' : ''}[view];
+    const first = columns.find((column) => column.key === by);
+    if (first) sorted = {column: first, down: view === 'standings'};
     drawChoices();
     drawTable();
   }
@@ -542,7 +559,7 @@
     });
     table.append(top, body);
     if (lines.length <= atFirst) return;
-    const all = make('button', 'Show all ' + lines.length, 'button plain');
+    const all = make('button', 'Show all ' + lines.length, 'button');
     all.type = 'button';
     all.addEventListener('click', () => {
       table.classList.add('all');

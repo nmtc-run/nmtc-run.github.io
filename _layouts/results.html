@@ -22,15 +22,16 @@ layout: default
 <div id="results-page"{% if color %} style="--color: {{ color }}"{% endif %}>
 <div class="band results-band"><div>
   <nav class="seg" aria-label="Race" id="race-choice">{{ race_buttons }}</nav>
+  <select id="year" aria-label="Year"></select>
   <div class="results-title">
     <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
-    <select id="year" aria-label="Year"></select>
     <p id="count" role="status"></p>
   </div>
 </div></div>
 {%- comment -%}
   The bar under the title: a button for finding runners, and then a series'
-  standings and races, from results.js, or Curnow's and Voyageur's sections
+  standings and races, from results.js, or Curnow's and Voyageur's sections.
+  When they don't all fit, all but the standings are in a menu
 {%- endcomment -%}
 {%- if page.fiveHundredMiles -%}
   {%- assign sections = "all-finishers=Finishers;course-records=Course records;past-champions=Past champions;" -%}
@@ -45,6 +46,7 @@ layout: default
     <a href="#{{ part[0] }}">{{ part[1] }}</a>
   {%- endfor -%}
   </div>
+  {% include strip-menu.html %}
   <section class="tools" id="tools" aria-label="Which runners to show" hidden>
     <input type="search" id="search" placeholder="Find a runner" aria-label="Search for a runner">
     <select id="gender" aria-label="Gender">
@@ -56,7 +58,7 @@ layout: default
   </section>
 </nav>
 
-<div class="page results-page">
+<div class="page results-page{% if page.view == "standings" %} wide{% endif %}">
 
   <div class="table"><table class="results" id="results"></table></div>
   <p id="none" hidden></p>
@@ -64,8 +66,8 @@ layout: default
   <p class="scoring" hidden>We drop everyone's [lowest score]. Run or volunteer at every race to earn 25 bonus points.</p>
   {% endif %}
   <div class="buttons under-table">
-    <button type="button" class="button plain" id="more" hidden></button>
-    <button type="button" class="button plain" id="all" hidden></button>
+    <button type="button" class="button" id="more" hidden></button>
+    <button type="button" class="button" id="all" hidden></button>
     <span class="take"><button type="button" id="download">Download</button><button type="button" id="copy">Copy</button><button type="button" id="print">Print</button></span>
   </div>
   <noscript><p>Results need JavaScript, which is turned off in your browser.</p></noscript>

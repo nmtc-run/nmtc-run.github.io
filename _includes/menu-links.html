@@ -1,13 +1,12 @@
 {%- comment -%}
   Every page's link, in groups, for the foot of the page and a phone's menu.
-  The menu adds Our Races, which wider screens have in the bar.
+  The menu leaves out All courses.
 {%- endcomment -%}
 <div>
   <h2>Race</h2>
   <ul>
-    {% if include.menu %}<li><a href="/race"{% if page.url == '/race' %} aria-current="page"{% endif %}>Our races</a></li>{% endif %}
     {% include race-links.html dates=false %}
-    <li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>
+    {% unless include.menu %}<li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>{% endunless %}
   </ul>
 </div>
 {%- for group in site.data.menu %}
