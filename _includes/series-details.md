@@ -4,15 +4,17 @@
   {% assign potluck = series.potluck | prepend: ' at ' %}
 {% endif %}
 
-# Fun events and competitive racing
+# Everyone is welcome {#fun-events-and-competitive-racing}
 
-**Run your race**: We believe everyone can find exactly as much competition as they’re looking for. NMTC events offer a chance to test yourself against many of the area’s fastest trail runners or enjoy a fun run with friends—or both!—it’s entirely up to you.
+All ages and experience levels are well represented. The vibe is a lot like a neighborhood barbecue: a community gathering to meet old friends and make new ones. Test yourself against many of the area's fastest trail runners, enjoy a fun run with friends, or both. It's entirely up to you.
 
-**Overall series standings:** Runners are awarded points based on the order in which they finish. We update [race results](/results{{ page.permalink }}) and [overall standings](/standings{{ page.permalink }}) after each race. 
+# Race results and series standings {#overall-standings}
 
-**Series finale potluck and prizes:** At the final race, join us for awards and a potluck{{ potluck }}. Bring a dish! Everyone who runs or volunteers at any Series race receives a prize. Prizes are generously donated by individuals and local businesses.
+We post results and update the standings after each race, often the same day, and let runners know on the [NMTC Facebook page](https://www.facebook.com/295987053807192){:target="_blank"}.
 
-**Everyone is welcome:** All ages and experience levels are well represented at our running events. The vibe is a lot like a neighborhood barbecue—a community gathering to meet old friends and make new ones. Come join a bunch of folks who like to play in the woods!
+**Scoring:** At each race, the first man, woman, and nonbinary runner each earn 150 points, second place earns 149, and so on. Volunteers earn points, too. We drop everyone's lowest score. Run or volunteer at every race to earn 25 bonus points.
+
+<div class="buttons"><a class="button" href="/results{{ page.url }}?gender=All">Results</a> <a class="button" href="/standings{{ page.url }}?gender=All">Standings</a></div>
 
 # Registration
 
@@ -44,7 +46,7 @@ If you're interested in volunteering, [contact us](/contact) in advance or show 
 
 # Potluck & prizes
 
-Join us after the final race for the potluck{{ potluck }}. Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
+Join us after the final race for awards and a potluck{{ potluck }}. Bring a dish to share! Everyone who runs or volunteers in support of at least one {{ springFall }} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:
 
 {% assign labels = '' %}
 {% for donor in site.data.donors %}

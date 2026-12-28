@@ -1,12 +1,11 @@
 # The Spring and Fall Series take their dates, distances, and number of races
-# from their schedules. {races} in a description becomes that number.
+# from their schedules, and their text from the intro in series-spring.yml and
+# series-fall.yml, which is the introduction in Racertron.
 # Curnow and Voyageur take theirs from race-curnow.yml and race-voyageur.yml.
 # tile is the course on the race's tile: a file in _data/shapes.
 
 - name: NMTC Spring Series
   series: spring
-  description: >- # ignore newlines
-    {races} short-distance races on a mix of surfaces—from creekside paths to gravel roads to sandy stretches along Lake Superior. Races are held across the Twin Ports—most on Wednesday evenings and one on a Sunday morning.
   page: /spring-series
   img: /img/bc-kids.jpeg
   slug: Spring Series
@@ -34,8 +33,6 @@
 
 - name: NMTC Fall Series
   series: fall
-  description: >- # ignore newlines
-    {races} short-distance races over rugged woodland singletrack, held across the Twin Ports starting on Wednesday evenings before switching to Sunday afternoons to maintain daylight.
   page: /fall-series
   img: /img/lift-bridge.jpeg
   slug: Fall Series

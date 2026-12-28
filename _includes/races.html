@@ -10,7 +10,9 @@
       {% include series-facts.html season=event.series %}
       {% assign event_date = facts_dates | replace: ",", "" %}
       {% assign event_distance = facts_distance %}
-      {% assign event_description = event.description | replace: "{races}", facts_count %}
+      {% assign event_file = "series-" | append: event.series %}
+      {% comment %} Only its words, since the whole card is a link {% endcomment %}
+      {% assign event_description = site.data[event_file].intro | markdownify | strip_html | strip %}
       {% capture drawn %}{% for race in facts_races %}{% unless race.cancelled or race.course == "rain-date" %}{{ race.course }}|{{ race.date | date: '%Y-%m-%d' }} {% endunless %}{% endfor %}{% endcapture %}
     {% else %}
       {% include race-facts.html race=event.race %}

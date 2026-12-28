@@ -12,7 +12,7 @@ layout: default
   <div class="map" id="series-map" role="region" aria-label="Map of the race courses"></div>
   <div class="words" data-covers-map>
     <h1>{{ event.slug }}</h1>
-    {% assign event_description = event.description | replace: "{races}", facts_count %}<p>{{ event_description }}</p>
+    {{ series.intro | markdownify }}
     <dl class="facts">
       <div><dt>Dates</dt><dd>{{ facts_dates }}</dd></div>
       <div><dt>Races</dt><dd>{{ facts_count }}</dd></div>
@@ -28,6 +28,12 @@ layout: default
 
 <div class="page">
   <h2 id="schedule-and-race-results" class="first">Schedule</h2>
+  {% if series.whats_new %}
+  <div class="prose">
+    <p><strong>New in {{ series.year }}:</strong></p>
+    {{ series.whats_new | markdownify }}
+  </div>
+  {% endif %}
   <table class="schedule series">
       <thead>
         <tr><th scope="col" aria-label="Distance">Dist</th><th scope="col">Course</th><th scope="col">Date</th><th scope="col">Start</th><th scope="col" aria-label="Driving directions" title="Driving directions">{% include icon-drive-to.html %}</th></tr>
@@ -74,21 +80,7 @@ layout: default
 
   <div class="text with-photo">
   <div class="prose">
-    <h2>{{ event.name }}</h2>
-    {{ series.intro | markdownify }}
-    {% if series.whats_new %}
-      <p><strong><span class="nb">(!)</span></strong> New in {{ series.year }}:</p>
-      {{ series.whats_new | markdownify }}
-    {% endif %}
     {{ content }}
-
-    <h2 id="overall-standings">Race results and series standings</h2>
-    <p>We often post results the same day as the race and alert runners via the <a href="https://www.facebook.com/295987053807192" target="_blank">NMTC Facebook page</a>. We provide all results, and you can filter them by gender category (X=nonbinary, W=women, M=men). Historical data is also accessible here.</p>
-    <div class="buttons">
-      <a class="button" href="/results{{ page.url }}?gender=All">Results</a>
-      <a class="button" href="/standings{{ page.url }}?gender=All">Standings</a>
-    </div>
-
     {% capture seriesDetails %}{% include series-details.md %}{% endcapture %}
     {{ seriesDetails | markdownify | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" }}
   </div>
