@@ -214,6 +214,14 @@
     const fixed = ['Overall Place', 'Gender', 'Place', 'Name', 'Total Points', 'Bonus'];
     const races = [...new Set(rows.flatMap(Object.keys))]
       .filter((key) => key.trim() && !fixed.includes(key));
+    // The dropped score is in brackets. For anyone who missed a race, that's
+    // the first 0. A race still to come doesn't count as missed
+    const held = races.filter((key) => schedule.some((day) => day.course === key && day.published));
+    rows.forEach((row) => {
+      if (races.some((key) => String(row[key]).startsWith('['))) return;
+      const missed = held.find((key) => Number(row[key]) === 0);
+      if (missed) row[missed] = '[0]';
+    });
     columns = [
       place('Overall Place', 'Place'),
       {key: 'Name', title: 'Name', kind: 'name', main: true},
@@ -290,7 +298,7 @@
       const line = make('tr');
       drawn.forEach((column) => {
         const cell = make('td', value(row, column), classOf(column));
-        if (view === 'standings' && value(row, column) === 0) cell.classList.add('zero');
+        if (view === 'standings' && [0, '[0]'].includes(value(row, column))) cell.classList.add('zero');
         // Their place already says VOL, and a phone has no room to say it twice
         if (narrow.matches && column.key === 'clock' && row.place === 'VOL') cell.textContent = '';
         if (column.kind === 'name') {
@@ -346,7 +354,7 @@
       const text = String(value(row, c));
       const pair = make('div');
       pair.append(make('dt', c.title), make('dd', text));
-      if (text === '0' || text === '') pair.className = 'zero';
+      if (['0', '[0]', ''].includes(text)) pair.className = 'zero';
       points.append(pair);
     });
     cell.append(points);
