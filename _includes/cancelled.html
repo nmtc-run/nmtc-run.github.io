@@ -1,2 +1,2 @@
-{%- comment -%} "Cancelled: wildfire smoke", or only "Cancelled" when no reason is given {%- endcomment -%}
-Cancelled{% if include.reason and include.reason != "" %}: {{ include.reason | escape }}{% endif -%}
+{%- comment -%} "Canceled: wildfire smoke", or only "Canceled" when no reason is given {%- endcomment -%}
+Canceled{% if include.reason and include.reason != "" %}: {{ include.reason | escape }}{% endif -%}

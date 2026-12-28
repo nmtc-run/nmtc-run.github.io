@@ -48,7 +48,7 @@ async function loadSchedule(year) {
 
       if (item.cancelled) {
         li.innerHTML =
-          `<strong>${item.course}:</strong> ${formattedDate} (cancelled)`;
+          `<strong>${item.course}:</strong> ${formattedDate} (canceled)`;
       } else if (!item.published) {
         li.innerHTML =
           `<strong>${item.course}:</strong> ${formattedDate}`;

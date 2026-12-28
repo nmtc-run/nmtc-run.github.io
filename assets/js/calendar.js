@@ -44,9 +44,9 @@ function dayOf(date, options) {
     .format(new Date(date + 'T12:00:00Z')).replace(/\bSep\b/, 'Sept');
 }
 
-/* "Cancelled: wildfire smoke", or only "Cancelled" when no reason is given. */
+/* "Canceled: wildfire smoke", or only "Canceled" when no reason is given. */
 function cancelledText(reason) {
-  return 'Cancelled' + (reason ? ': ' + reason : '');
+  return 'Canceled' + (reason ? ': ' + reason : '');
 }
 
 /* Whether a day on the schedule has a race: a rain date does only once

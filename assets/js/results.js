@@ -73,7 +73,7 @@
     years[id].sort((a, b) => b - a);
   }));
 
-  /* "Jul 12, Cancelled: wildfire smoke", for a year Curnow or Voyageur wasn't run. */
+  /* "Jul 12, Canceled: wildfire smoke", for a year Curnow or Voyageur wasn't run. */
   function calledOff(id, of) {
     const day = (RESULTS.cancelled[id] || {})[of];
     if (!day || years[id].includes(Number(of))) return '';

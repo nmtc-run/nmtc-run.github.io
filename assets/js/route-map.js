@@ -157,7 +157,6 @@ function routeMap(box) {
     minZoom: 9, zoomControl: false, fadeAnimation: false
   });
   map.createPane('names').style.zIndex = 620;  // Above the routes and dots
-  // Its credit, to the USGS, is at the foot of every page: see menu-links.html
   var topo = map.topo = new TopoLayer({maxZoom: 19});
   var satellite = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/'
     + 'services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {
