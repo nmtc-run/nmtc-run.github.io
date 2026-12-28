@@ -19,7 +19,7 @@ layout: default
       <button type="button" data-season="{{ event.series | default: event.race }}" style="--color: {{ event.color }}">{{ event.slug | replace: " 50", " 50 mi" | replace_first: " ", " <small>" }}</small></button>
       {% endfor %}
     </div>
-    <a class="season-link" hidden>See the <span></span> page</a>
+    <a class="season-link" hidden>Go to <span></span></a>
   </div>
   <div class="floor" data-map-floor data-covers-map>
     <svg class="ridge live" aria-hidden="true"></svg>
@@ -68,8 +68,12 @@ layout: default
       <img src="/img/park-point-checkin.jpeg" alt="Volunteers at a check-in table, with a jar for donations" loading="lazy">
       {% endcase %}
       <h2{% if card.id == "races" %} id="events"{% endif %}>{{ card.title }}</h2>
-      {% include count-in-words.html text=card.text word="{series_races}" count=series_races %}
-      <div class="buttons"><a class="button" href="{{ card.button_url }}"{% if card.button_url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ card.button_text }}</a></div>
+      {% capture card_text %}{% include count-in-words.html text=card.text word="{series_races}" count=series_races %}{% endcapture %}
+      {% capture card_link %} <a class="go" href="{{ card.link }}"{% if card.link contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ card.link_text }}</a></p>{% endcapture %}
+      {%- comment -%} The link goes at the end of the last paragraph {%- endcomment -%}
+      {% assign card_text = card_text | strip | append: "<!--end-->" %}
+      {% unless card_text contains "</p><!--end-->" %}{% assign card_text = card_text | append: "<p></p><!--end-->" %}{% endunless %}
+      {{ card_text | replace: "</p><!--end-->", card_link | remove: "<!--end-->" }}
     </section>
     {% endfor %}
   </div>
