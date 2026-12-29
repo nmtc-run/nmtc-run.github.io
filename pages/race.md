@@ -10,6 +10,7 @@ img: /img/voyageur-start.jpeg
 permalink: /race
 include-races: true
 redirect_from:
+  - /races/
   - /about-our-races/
   - /about-our-races/nmtc-spring-fall-race-series/
   - /race-information/directions/

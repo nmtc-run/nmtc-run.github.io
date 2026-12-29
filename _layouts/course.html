@@ -26,7 +26,7 @@ layout: default
 <section class="hero with-ridge" style="--color: {{ color }}">
   <div class="map" id="course-map" role="region" aria-label="Map of the course" data-gps="{{ course.start_gps }}" data-color="{{ color }}" data-route="{{ route.path }}"></div>
   <div class="words" data-covers-map>
-    <p class="above">{% if event %}<a href="{{ event.page }}">{{ event.slug }}</a>{% else %}<a href="/courses">All courses</a>{% endif %}</p>
+    <p class="above">{% if event %}<a href="{{ event.page }}">{{ event.slug }}</a>{% else %}<a href="/courses">Past courses</a>{% endif %}</p>
     <h1>{{ course.name }}</h1>
     <dl class="facts">
       <div><dt>Next race</dt><dd id="next-date"{% if race %}{% if race.cancelled %} data-cancelled="yes"{% endif %} data-date="{{ race.date | date: "%Y-%m-%d" }}" data-time="{{ race.time }}">{% include day.html date=race.date %}, {{ race.date | date: "%Y" }}{% if race.cancelled %} <span class="off">{% include cancelled.html reason=race.cancel_reason %}</span>{% elsif race.time %}, {{ race.time }}{% endif %}{% else %}>Not scheduled{% endif %}</dd></div>

@@ -691,7 +691,7 @@ textarea { min-height: 180px; }
 
   /* The home page: the races' buttons on the map, the elevation along its
      bottom, the panel, the headline, and the two buttons. The latest results
-     go last. All Courses keeps its title over its map, which runs up behind it */
+     go last. Past courses keeps its title over its map, which runs up behind it */
   .hero.home { display: grid; grid-template-rows: auto min(420px, 51vh) auto; grid-template-columns: minmax(0, 1fr); background: #fff; }
   .home > .map { grid-row: 1 / 3; grid-column: 1; height: auto; }
   .home.with-ridge .floor { grid-row: 2; }

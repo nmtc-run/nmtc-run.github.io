@@ -1,12 +1,13 @@
 {%- comment -%}
   Every page's link, in groups, for the foot of the page and a phone's menu.
-  The menu leaves out All courses.
+  The menu leaves out the schedule and Past courses.
 {%- endcomment -%}
 <div>
   <h2>Race</h2>
   <ul>
     {% include race-links.html dates=false %}
-    {% unless include.menu %}<li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>All courses</a></li>{% endunless %}
+    {% unless include.menu %}<li><a href="/race"{% if page.permalink == '/race' %} aria-current="page"{% endif %}>{{ site.data.series-spring.year }} schedule</a></li>
+    <li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>Past courses</a></li>{% endunless %}
   </ul>
 </div>
 {%- for group in site.data.menu %}

@@ -18,7 +18,7 @@ sitemap: false
 {"t": {{ course.name | jsonify }}, "k": "Course", "u": {{ course_page.url | jsonify }}, "w": {{ course.start_address | append: " fastest times map" | jsonify }}},
 {%- endif -%}
 {%- endfor %}
-{"t": "All courses", "k": "Page", "u": "/courses", "w": "map"},
+{"t": "Past courses", "k": "Page", "u": "/courses", "w": "map"},
 {"t": "Our races", "k": "Page", "u": "/race", "w": "about"},
 {%- for group in site.data.menu -%}
 {%- if group.page -%}
