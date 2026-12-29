@@ -41,6 +41,7 @@
       also: /legends/
       about: Local trail running legends
 - heading: NMTC
+  strip: false
   items:
     - name: About
       page: /about
