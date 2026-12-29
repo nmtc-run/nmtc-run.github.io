@@ -214,6 +214,7 @@ li { margin-bottom: 7px; }
 :is(.foot, .menu-links) small { white-space: nowrap; }
 :is(.foot, .menu-links) p { margin: 0; color: var(--muted); }
 .foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; grid-column: 1 / -1; }
+.foot-end p a { text-decoration: none; }
 .foot-end .buttons { margin: 0; }
 .foot-end .button { justify-content: center; width: 12em; padding: 6px 10px; border: 1px solid var(--edge-line); background: none; color: var(--muted); font-size: 15px; font-weight: 400; }
 .foot-end .button:hover { background: #fff; color: var(--ink); }
