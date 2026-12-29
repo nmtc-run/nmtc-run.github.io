@@ -167,14 +167,13 @@ function mapRidge(hero, map, names) {
      its route the spot is. That's a race, or an aid station if one is near. */
   function spotAt(event) {
     var x = event.clientX - ridge.getBoundingClientRect().left;
+    var along = Math.max(0, Math.min(1, (x - plan.from) / (plan.to - plan.from)));
     if (!plan.dots[0].course) {
       var stop = plan.dots.slice().sort(function (a, b) {
         return Math.abs(a.x - x) - Math.abs(b.x - x);
       })[0];
-      if (Math.abs(stop.x - x) > DOT_REACH) return null;
-      return {dot: stop, race: season.races[0], part: stop.along};
+      return {dot: Math.abs(stop.x - x) > DOT_REACH ? null : stop, race: season.races[0], part: along};
     }
-    var along = Math.max(0, Math.min(1, (x - plan.from) / (plan.to - plan.from)));
     var dot = tips.spotAt(plan, event);
     return {dot: dot, race: dot.course.race,
             part: Math.max(0, Math.min(1, (along - dot.along) / (dot.to - dot.along)))};
@@ -262,7 +261,7 @@ function mapRidge(hero, map, names) {
   function point(event) {
     if (!plan.dots.length) return;
     var spot = spotAt(event);
-    choose(spot && spot.dot);
+    choose(spot.dot);
     showHere(spot);
   }
   var swipes = swipesOn(ridge);
@@ -277,7 +276,7 @@ function mapRidge(hero, map, names) {
     pressed = null;
     if (!still) return;
     if (event.pointerType === 'touch') point(event);
-    else if (!event.button) window.location.href = (spotAt(event) || {race: season.races[0]}).race.page;
+    else if (!event.button) window.location.href = spotAt(event).race.page;
   });
 
   return {
