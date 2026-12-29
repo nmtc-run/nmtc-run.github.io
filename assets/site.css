@@ -251,17 +251,24 @@ li { margin-bottom: 7px; }
 
 @media (max-width: 1100px) { .home .seg > * { font-size: 16px; } }
 
-.podiums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 30px; }
+.podiums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+/* Each in a box of its own, apart from the photos and words around them */
+#latest > div { --rule: var(--line); padding: 20px 24px 14px; border-radius: var(--round-big); background: var(--land); }
+#latest > div + div { margin-top: 16px; }
 /* A headline with its race or season beside it */
 .titled { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-bottom: 8px; }
 .titled h2, .titled p { margin: 0; }
 :is(.titled, .above) a { text-decoration: none; }
-:is(.titled, .above) a::after { content: " ›"; font-weight: 700; }
+:is(.titled, .above) a::after { content: "\a0›"; font-weight: 700; }
 :is(.titled, .above) a:hover { text-decoration: underline; }
 .titled p { position: relative; top: -1px; }  /* Its small letters sit low beside capitals */
-.leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
-.leaders li { margin: 0; padding: 9px 0; }
-.leaders b { display: block; }
+.leaders { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.leaders li { margin: 0; padding: 9px 0; white-space: nowrap; }
+/* When they don't all fit side by side, home.js stacks them. Each is still on one line */
+.stacked .leaders { grid-template-columns: minmax(0, 1fr); }
+.stacked .leaders li { display: flex; gap: 5px; border-top: 1px solid var(--rule); }
+.stacked .leaders b { flex: none; min-width: 185px; }
+.stacked .leaders span:not(.who) { margin-left: auto; padding-left: 7px; }
 .leaders span { white-space: nowrap; }
 .leaders .who { display: inline-block; max-width: 100%; vertical-align: bottom; }
 .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 40px; margin-top: 44px; }
@@ -713,6 +720,7 @@ textarea { min-height: 180px; }
   .shortcuts a:is(:hover, :active) { background: var(--tab-over); }
   .page:has(> #latest) { display: flex; flex-direction: column; padding-top: 38px; }
   .page > #latest { order: 1; margin-top: 44px; }
+  #latest > div { padding: 16px 18px 6px; }
   #latest + .news { margin-top: 0; }
   .home .seg > * { min-height: 52px; font-size: 17px; }
   .season-link { display: none; }
@@ -723,17 +731,22 @@ textarea { min-height: 180px; }
   .season-panel:active { background: color-mix(in srgb, var(--color) 68%, #000); }
   .season-panel:focus-visible { outline-color: #fff; outline-offset: -4px; }
   .home h1 { max-width: none; text-wrap: balance; }
-  .two, .races a, .podiums, .pages, .text.with-photo, .leaders { grid-template-columns: minmax(0, 1fr); }
-  /* Only the winners, each on a line */
-  .podium { display: flex; border-top: 1px solid var(--rule); }
-  .podium caption { flex: 0 0 104px; padding: 9px 0; }
-  .podium tbody { display: block; flex: 1; }
+  .two, .races a, .podiums, .pages, .text.with-photo, #latest .leaders { grid-template-columns: minmax(0, 1fr); }
+  /* Only the winners, each on a line, or on two when stacked */
+  .podium { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--rule); font-size: 16px; }
+  .podium caption { flex: 0 0 82px; padding: 0; }
+  .podium tbody { display: block; flex: 1; min-width: 0; }
+  .stacked .podium, .stacked .podium caption { display: block; }
   .podium tr:first-child { display: flex; justify-content: space-between; gap: 10px; }
   .podium tr:not(:first-child), .podium td:not(:only-child):first-child { display: none; }
-  .podium td { padding: 9px 0; border: 0; }
-  .podium .who { width: auto; max-width: none; padding-right: 0; }
-  .leaders li { overflow: hidden; border-top: 1px solid var(--rule); font-size: 16px; }
-  .leaders span:not(.who) { float: right; margin-left: 12px; }
+  .podium td { padding: 0; border: 0; }
+  .podium .who { width: auto; min-width: 0; max-width: none; padding-right: 0; }
+  .leaders li { display: flex; gap: 5px; border-top: 1px solid var(--rule); font-size: 16px; }
+  .leaders b { flex: none; min-width: 170px; }
+  .leaders span:not(.who) { margin-left: auto; padding-left: 7px; }
+  .stacked .leaders li { display: block; overflow: hidden; white-space: normal; }
+  .stacked .leaders b { display: block; }
+  .stacked .leaders span:not(.who) { float: right; }
   .two { gap: 34px; }
   .text.with-photo { gap: 26px; }
   .races a > div { padding: 12px 18px 0; }
@@ -760,6 +773,9 @@ textarea { min-height: 180px; }
   .results-page { padding-top: 20px; }
 }
 
+/* The names in both boxes line up */
+@media (min-width: 621px) and (max-width: 860px) { .podium caption { flex-basis: 163px; } }
+
 @media (max-width: 767px) {
   .race.is-next .badge { display: none; }
   .race.is-next .next-up { display: inline; }
@@ -767,6 +783,8 @@ textarea { min-height: 180px; }
 
 @media (max-width: 620px) {
   .news { grid-template-columns: minmax(0, 1fr); row-gap: 38px; }
+  /* Always on a line of its own, since most races' names don't fit beside "Results" */
+  .titled p { flex-basis: 100%; }
   /* The year is in the title's panel, at its right end */
   .results-band .seg { grid-column: 1 / -1; }
   #year { z-index: 1; grid-row: 2; grid-column: 2; align-self: center; width: 96px; height: 44px; margin: 14px calc(var(--edge) - 12px) 0 0; padding-left: 13px; border-radius: var(--round); font-size: 17px; }
@@ -836,6 +854,8 @@ textarea { min-height: 180px; }
 
 @media (max-width: 370px) {
   .shortcuts a { padding: 6px 10px; }
+  #latest > div { padding-inline: 14px; }
+  #latest .titled p { font-size: 16px; }
   .shortcuts .series { width: 90px; }
   .shortcuts small, .shortcuts .series { font-size: 14px; }
   .shortcuts strong { font-size: 16px; }

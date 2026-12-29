@@ -268,12 +268,32 @@
     });
   }
 
+  var boxes = document.querySelectorAll('#latest > div');
+
+  /* Each title, name, and time or points goes on one line. If any in a box
+     don't fit, a computer stacks all of the box's lines rather than having them
+     side by side, and a phone puts all of its names under their titles. */
+  function fitLatest() {
+    boxes.forEach(function (box) {
+      box.classList.remove('stacked');
+      var list = box.querySelector('.leaders');
+      var cut = Array.from(box.querySelectorAll('.who')).some(function (who) {
+        var name = document.createRange();
+        name.selectNodeContents(who);
+        return name.getBoundingClientRect().width > who.getBoundingClientRect().width + 0.1;
+      });
+      box.classList.toggle('stacked', cut || !!list && list.scrollWidth > list.clientWidth);
+    });
+  }
+  window.addEventListener('resize', fitLatest);
+  document.fonts.ready.then(fitLatest);
+
   newest().then(finishesOf).then(function (race) {
-    var boxes = document.querySelectorAll('#latest > div');
     fillShortcut('to-latest', race.page, race.name, race.day);
     if (race.standings) addSeries('to-latest', race.standings.page, 'Overall standings');
     fillResults(boxes[0], race);
     if (race.standings && race.standings.rows.length) fillStandings(boxes[1], race.standings);
+    fitLatest();
   }).catch(function (error) {  // The link to every result still shows
     console.error('No latest results', error);
   });
