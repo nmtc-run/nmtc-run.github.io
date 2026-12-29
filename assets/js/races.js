@@ -54,9 +54,7 @@
         cx: dot.x.toFixed(1), cy: dot.y.toFixed(1), r: width < 500 ? 4 : 5
       });
     });
-    if (joined.dots[0].course) {
-      drawParts(drawing, edge, joined.dots, tops.map(function (top, i) { return [i * STEP, top]; }), DEEP);
-    }
+    drawParts(drawing, edge, joined.dots, tops.map(function (top, i) { return [i * STEP, top]; }), DEEP);
     plan.drawing = drawing;
     plan.dots = joined.dots;
     plan.box.prepend(drawing);

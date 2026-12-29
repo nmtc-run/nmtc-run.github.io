@@ -75,19 +75,24 @@ function addSvg(parent, name, set) {
   return parent.appendChild(item);
 }
 
-/* Each race's part of the ground, from its dot to the next one, which gets
- * darker with its tooltip. line is the elevation's points, and the parts go
- * under the line itself, over.
+/* Each dot's part of the ground, which gets darker with its tooltip. A race's
+ * goes from its dot to the next one. An aid station's is all that's nearer to
+ * it than to the others. line is the elevation's points, and the parts go under
+ * the line itself, over.
  */
 function drawParts(drawing, over, dots, line, bottom) {
+  var edges = dots.map(function (dot, i) {
+    if (!i) return line[0];
+    if (dot.course) return [dot.x, dot.y];
+    return line.find(function (point) { return point[0] >= (dots[i - 1].x + dot.x) / 2; });
+  }).concat([line[line.length - 1]]);
   dots.forEach(function (dot, i) {
-    var after = dots[i + 1];
-    var from = i ? dot.x : line[0][0], to = after ? after.x : line[line.length - 1][0];
-    var top = line.filter(function (point) { return point[0] >= from && point[0] <= to; });
-    if (i) top.unshift([dot.x, dot.y]);
-    if (after) top.push([after.x, after.y]);
+    var from = edges[i], to = edges[i + 1];
+    var top = [from].concat(line.filter(function (point) {
+      return point[0] > from[0] && point[0] < to[0];
+    }), [to]);
     dot.part = addSvg(drawing, 'path', {
-      'class': 'part', d: 'M' + from + ',' + bottom + ' ' + top.join(' ') + ' ' + to + ',' + bottom + 'z'
+      'class': 'part', d: 'M' + from[0] + ',' + bottom + ' ' + top.join(' ') + ' ' + to[0] + ',' + bottom + 'z'
     });
     drawing.insertBefore(dot.part, over);
   });
@@ -114,10 +119,14 @@ function dotTips(frame) {
     return near && away(near) <= DOT_REACH ? near : null;
   }
 
-  /* The race above or below the mouse, however far. Aid stations have to be near. */
+  /* The race above or below the mouse, or the nearest aid station, however far. */
   function spotAt(plan, event) {
-    if (!plan.dots.length || !plan.dots[0].course) return dotAt(plan, event);
     var x = event.clientX - plan.drawing.getBoundingClientRect().left;
+    if (!plan.dots[0].course) {
+      return plan.dots.slice().sort(function (a, b) {
+        return Math.abs(a.x - x) - Math.abs(b.x - x);
+      })[0];
+    }
     return plan.dots.filter(function (dot, i) { return !i || dot.x - 6 <= x; }).pop();
   }
 
