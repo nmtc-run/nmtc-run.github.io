@@ -185,14 +185,7 @@ function mapRidge(hero, map, names) {
     if (here) here.remove();
     var line = spot && spot.race.lines && spot.race.lines[0];
     if (!line) return;
-    var far = [0];
-    for (var i = 1; i < line.length; i++) far.push(far[i - 1] + map.distance(line[i - 1], line[i]));
-    var at = spot.part * far[far.length - 1];
-    var n = Math.max(1, far.findIndex(function (meters) { return meters >= at; }));
-    var part = (at - far[n - 1]) / ((far[n] - far[n - 1]) || 1);
-    here = L.circleMarker([0, 1].map(function (side) {
-      return line[n - 1][side] + (line[n][side] - line[n - 1][side]) * part;
-    }), {radius: 8, color: '#fff', weight: 3, fillColor: season.color,
+    here = L.circleMarker(placeAlong(map, line, spot.part), {radius: 8, color: '#fff', weight: 3, fillColor: season.color,
          fillOpacity: 1, interactive: false, pane: 'markerPane', renderer: names.dots}).addTo(map);
   }
 

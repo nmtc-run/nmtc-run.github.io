@@ -48,11 +48,74 @@
   /* ── The elevation, along the bottom of the map ── */
 
   var ridge = document.querySelector('.ridge');
+  var MILES = 0.621371;  // In a kilometer
   var climb = ridge && ridge.querySelector('path').getAttribute('d').split(' ')
     .slice(1, -1).map(function (point) {
       point = point.split(',');
       return [point[0] / 1200, 1 - point[1] / 100];
     });
+
+  /* Pointing at the elevation, or swiping along it, says how high the course is
+     there and how far along it that is, such as "952 ft at 2.4 mi", and marks the
+     spot on the map. It stays until something else is pointed at. */
+  function tellElevation(map, names) {
+    var hero = mapBox.parentNode;
+    var tip = make('div', undefined, 'races-tip');
+    var levels = climb.map(function (point) { return point[1]; });
+    var low = Math.min.apply(null, levels), high = Math.max.apply(null, levels);
+    var placeAt = null, over = null, here = null;
+    tip.hidden = true;
+    hero.append(tip);
+
+    function draw() {
+      tip.hidden = true;
+      if (here) here.remove();
+      placeAt = drawRidge(mapBox, ridge, climb);
+      over = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      over.setAttribute('class', 'here');
+      over.setAttribute('r', 5);
+      over.setAttribute('visibility', 'hidden');
+      ridge.append(over);
+    }
+
+    function feetAt(along) {
+      var i = Math.min(Math.floor(along * (levels.length - 1)), levels.length - 2);
+      var level = levels[i] + (levels[i + 1] - levels[i]) * (along * (levels.length - 1) - i);
+      return COURSE.low + (level - low) / ((high - low) || 1) * (COURSE.high - COURSE.low);
+    }
+
+    function point(event) {
+      var drawing = ridge.getBoundingClientRect(), frame = hero.getBoundingClientRect();
+      var from = placeAt(0).x, to = placeAt(1).x;
+      var along = Math.max(0, Math.min(1, (event.clientX - drawing.left - from) / (to - from)));
+      var spot = placeAt(along);
+      tip.textContent = Math.round(feetAt(along)).toLocaleString('en-US') + ' ft'
+        + (COURSE.km ? ' at ' + (along * COURSE.km * MILES).toFixed(1) + ' mi' : '');
+      tip.hidden = false;
+      var left = drawing.left - frame.left + spot.x - tip.offsetWidth / 2;
+      tip.style.left = Math.max(8, Math.min(left, frame.width - tip.offsetWidth - 8)) + 'px';
+      tip.style.top = drawing.top - frame.top + spot.y - tip.offsetHeight - 13 + 'px';
+      over.setAttribute('cx', spot.x);
+      over.setAttribute('cy', spot.y);
+      over.setAttribute('visibility', 'visible');
+      if (here) here.remove();
+      if (!names.lines.length) return;  // Its route hasn't loaded
+      here = L.circleMarker(placeAlong(map, names.lines[0], along), {
+        radius: 8, color: '#fff', weight: 3, fillColor: mapBox.dataset.color,
+        fillOpacity: 1, interactive: false, pane: 'markerPane', renderer: names.dots
+      }).addTo(map);
+    }
+
+    var swipes = swipesOn(ridge);
+    ridge.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'touch' || swipes(event)) point(event);
+    });
+    ridge.addEventListener('pointerup', function (event) {
+      if (event.pointerType === 'touch') point(event);
+    });
+    draw();
+    map.on('resize credit', draw);
+  }
 
   /* ── The map ── */
 
@@ -61,12 +124,9 @@
     var at = mapBox.dataset.gps.split(',').map(Number);
     var color = mapBox.dataset.color;
     map.setView(at, 14);
-    if (ridge) {
-      drawRidge(mapBox, ridge, climb);
-      map.on('resize credit', function () { drawRidge(mapBox, ridge, climb); });
-    }
-    map.topo.load(COURSE.id, 12);
     var names = mapNames(map);
+    if (ridge) tellElevation(map, names);
+    map.topo.load(COURSE.id, 12);
     names.add({at: at, name: 'Start', color: color, first: true});
     names.place();
     if (mapBox.dataset.route) {

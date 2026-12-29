@@ -38,7 +38,7 @@ layout: default
     </div>
   </div>
   <div class="floor" data-map-floor data-covers-map>
-    {% if shape.cover %}<svg class="ridge" viewBox="0 0 1200 100" preserveAspectRatio="none" role="img" aria-label="Elevation along the course, from {% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} feet"><path d="{{ shape.cover }}"/></svg>{% endif %}
+    {% if shape.cover %}<svg class="ridge live" viewBox="0 0 1200 100" preserveAspectRatio="none" role="img" aria-label="Elevation along the course, from {% include feet.html feet=shape.low %} to {% include feet.html feet=shape.high %} feet"><path d="{{ shape.cover }}"/></svg>{% endif %}
   </div>
 </section>
 
@@ -73,7 +73,7 @@ layout: default
 
 {% assign built = site.time | date: "%s" %}
 <script>
-  var COURSE = {name: {{ course.name | jsonify }}, km: {{ course.distance_km | jsonify }}, id: {{ course.id | jsonify }}, since: {{ change.since | default: 0 }}, built: {{ built }}};
+  var COURSE = {name: {{ course.name | jsonify }}, km: {{ course.distance_km | jsonify }}, id: {{ course.id | jsonify }}, low: {{ shape.low | jsonify }}, high: {{ shape.high | jsonify }}, since: {{ change.since | default: 0 }}, built: {{ built }}};
 </script>
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/assets/js/route-map.js?v={{ built }}"></script>

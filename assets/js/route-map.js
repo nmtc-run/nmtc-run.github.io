@@ -407,6 +407,18 @@ function swipesOn(ridge) {
   };
 }
 
+/* The spot that's a share of the way along a route's line, from 0 to 1. */
+function placeAlong(map, line, part) {
+  var far = [0];
+  for (var i = 1; i < line.length; i++) far.push(far[i - 1] + map.distance(line[i - 1], line[i]));
+  var at = part * far[far.length - 1];
+  var n = Math.max(1, far.findIndex(function (meters) { return meters >= at; }));
+  var share = (at - far[n - 1]) / ((far[n] - far[n - 1]) || 1);
+  return [0, 1].map(function (side) {
+    return line[n - 1][side] + (line[n][side] - line[n - 1][side]) * share;
+  });
+}
+
 /* A course's elevation, along the bottom of its map. Each point of climb is how
  * far along the course it is, and how high, both from 0 to 1. It returns a
  * function that says where a distance along the course is in the drawing.
