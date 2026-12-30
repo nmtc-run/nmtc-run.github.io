@@ -7,8 +7,8 @@
 {%- assign races_here = false -%}
 {%- if page.layout == 'series' or page.layout == 'event' or page.layout == 'course' or page.layout == 'courses' or page.url == '/race' -%}{%- assign races_here = true -%}{%- endif -%}
 {%- capture page_name -%}{%- include page-name.html -%}{%- endcapture %}
-<header class="top{% if bar_color %} tinted" style="--color: {{ bar_color }}{% endif %}">
-  <a class="mark" href="/"><img src="/assets/logos/nmtc-new-horizontal-dark.svg" alt="NMTC home page" width="612" height="204"></a>
+<header class="top"{% if bar_color %} style="--color: {{ bar_color }}"{% endif %}>
+  <a class="mark" href="/"><img src="/assets/logos/nmtc-new-horizontal-dark.svg" alt="NMTC home page" width="612" height="204">{% if bar_name %}<span class="race-mark" role="img" aria-label="NMTC home page">{% include race-logo.html part="picture" %}{% unless page.layout == "course" %}{% include race-logo.html part="word" name=bar_name %}{% endunless %}</span>{% endif %}</a>
   {{ page_name }}
   <nav class="main" aria-label="Main">
     <ul>

@@ -1,11 +1,11 @@
 {%- comment -%}
-  On a phone, the race a page belongs to, beside the logo in the bar: Spring,
-  Curnow, Voyageur, or Fall, in its color. A course has the name of the series
-  it's in this year. Results and standings have "Results", in the text's color.
-  Any other page has none. Spring and Fall link to their
-  series' page. nav.html tints the bar with bar_color, too.
+  On a phone, the race a page belongs to, in the bar. nav.html shows its logo in
+  place of NMTC's, on a pale tint of bar_color. A course has the logo of the
+  series it's in this year, and the logo's word links to that series' page. So
+  here is that word, or nothing. Results and standings have a Results logo.
 {%- endcomment -%}
 {%- assign bar_color = nil -%}
+{%- assign bar_name = nil -%}
 {%- for item in site.data.event-data -%}
   {%- assign bar_match = false -%}
   {%- if page.layout == 'series' and item.series == page.season -%}
@@ -24,10 +24,7 @@
     {%- break -%}
   {%- endif -%}
 {%- endfor -%}
-{%- if bar_color and bar_event.series -%}
-<a class="page-name" href="{{ bar_event.page }}" aria-label="{{ bar_event.slug }}"{% if page.layout == 'series' %} aria-current="page"{% endif %}>{{ bar_name }}</a>
-{%- elsif bar_color -%}
-<span class="page-name" aria-hidden="true">{{ bar_name }}</span>
-{%- elsif page.layout == 'results' -%}
-<span class="page-name plain" aria-hidden="true">Results</span>
+{%- if page.layout == 'results' -%}{%- assign bar_name = 'Results' -%}{%- endif -%}
+{%- if page.layout == 'course' and bar_color -%}
+<a class="logo-word" href="{{ bar_event.page }}" aria-label="{{ bar_event.slug }}">{% include race-logo.html part="word" name=bar_name %}</a>
 {%- endif -%}
