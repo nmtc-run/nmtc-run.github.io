@@ -2,7 +2,8 @@
   On a phone, the race a page belongs to, in the bar. nav.html shows its logo in
   place of NMTC's, on a pale tint of bar_color. A course has the logo of the
   series it's in this year, and the logo's word links to that series' page. So
-  here is that word, or nothing. Results and standings have a Results logo.
+  here is that word, or nothing. Results have a Results logo, and
+  a series' standings have a Standings logo.
 {%- endcomment -%}
 {%- assign bar_color = nil -%}
 {%- assign bar_name = nil -%}
@@ -25,6 +26,7 @@
   {%- endif -%}
 {%- endfor -%}
 {%- if page.layout == 'results' -%}{%- assign bar_name = 'Results' -%}{%- endif -%}
+{%- if page.layout == 'results' and page.view == 'standings' -%}{%- assign bar_name = 'Standings' -%}{%- endif -%}
 {%- if page.layout == 'course' and bar_color -%}
 <a class="logo-word" href="{{ bar_event.page }}" aria-label="{{ bar_event.slug }}">{% include race-logo.html part="word" name=bar_name %}</a>
 {%- endif -%}
