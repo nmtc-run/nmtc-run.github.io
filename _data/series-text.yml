@@ -1,0 +1,68 @@
+# Edit this file here or in Racertron, whichever is easier. Racertron keeps
+# both sides' changes, but it rewrites the file, so comments won't last.
+#
+# The text on the Spring and Fall pages. Each section shows what's in both,
+# and then that season's own. Don't change, add, or remove an id.
+# The website fills in these words, in either season's text:
+#   {season}: Spring or Fall
+#   {potluck}: a potluck, and where it is
+#   {donate}: the PayPal address, for a link
+
+- id: schedule-notes
+  title: Under the schedule
+  both: |-
+    **Map disclaimer:** Courses change based on trail conditions and the whims of the race directors. Runners don't find out key details until the prerace briefing—all part of the fun.
+
+    **Rainout/cancellation policy:** Check the [NMTC Facebook page](https://www.facebook.com/runnmtc/) for the latest information. If we cancel a race, we announce the cancellation on Facebook at least six hours before the start.
+  spring:
+  fall:
+- id: fun-events-and-competitive-racing
+  title: The vibe
+  both: 'All ages and experience levels are well represented. The vibe is a lot like a neighborhood barbecue: a community gathering to meet old friends and make new ones. Test yourself against many of the area''s fastest trail runners, enjoy a fun run with friends, or both. It''s entirely up to you.'
+  spring:
+  fall:
+- id: overall-standings
+  title: Results and standings
+  both: |-
+    We post [results](/results/{page}) and update the [standings](/standings/{page}) after each race, often the same day, and let runners know on the [NMTC Facebook page](https://www.facebook.com/295987053807192).
+
+    **Scoring:** At each race, the first man, woman, and nonbinary runner each earn 150 points, second place earns 149, and so on. Volunteers earn one point less than the last-place finisher in their gender category. We drop everyone's lowest score. Run or volunteer at every race to earn 25 bonus points.
+
+    **Photos:** Photos are often uploaded to the [NMTC Facebook page](https://www.facebook.com/runnmtc).
+  spring:
+  fall:
+- id: registration
+  title: Registration
+  both: |-
+    **Series races are free.** Free! For those who wish to make a financial contribution to support our grassroots org, look for the donation jar at the check-in table or [chip in via PayPal]({donate}). Every dollar supports the continued viability of the Spring and Fall Series, the Eugene Curnow Trail Marathon, and the Minnesota Voyageur Trail Ultramarathon.
+
+    **Check in at the starting line of each race.** If you arrive about an hour before the race start, look for the person sitting at a folding table with a laptop. And if you arrive a little closer to race time, look for the line of people near the folding table and laptop!
+
+    **Required: submit a waiver once per year.** Waiver forms are provided at the check-in table at all races—or you can download, print, and sign the waiver in advance:
+  spring:
+  fall:
+- id: rules-and-safety
+  title: Rules and safety
+  both: |-
+    Please review the race rules at [nmtc.run/rules](/rules).
+
+    **Trail markings:** Follow the hot orange pin flags with “NMTC” on them. If you don’t see one after 0.1 miles or so, you are off course! Turns are marked with a series of pin flags a few feet apart on the side to which you’ll be turning—for example, a right-hand turn marked with three pin flags on the runner's right hand side. For more, see [course marking](/course-marking).
+
+    **Runner safety:** Series races are designed to avoid road crossings (one counterexample: runners share driving lanes with neighborhood auto traffic during a brief portion of Spirit Mountain, our Spring road race). As always, many of our race courses feature rugged woodland singletrack with roots, rocks, and other potential hazards. Watch footing on the bridges; they can be slippery, especially when wet, and some may have boards missing.
+
+    **Cupless:** NMTC races are cup-free races. We supply water at the start/finish line of every race, but you must bring your own cup.
+  spring:
+  fall:
+- id: volunteer-opportunities
+  title: Volunteer
+  both: |-
+    Not running? Volunteer instead! You'll earn points toward the {season} Series overall standings and stay eligible for the [Ella Fennessey Award](/fennessey-award).
+
+    If you're interested in volunteering, [contact us](/contact) in advance or show up 30 minutes before the start on race day. We'll find a job for everyone!
+  spring:
+  fall:
+- id: potluck--prizes
+  title: Potluck and prizes
+  both: 'Join us after the final race for awards and {potluck}. Bring a dish to share! Everyone who runs or volunteers in support of at least one {season} Series race earns a prize. Prizes are generously donated by individuals and local businesses, including:'
+  spring:
+  fall:

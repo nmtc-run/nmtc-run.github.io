@@ -3,7 +3,7 @@
 # both sides' changes. The text can't have web page code, but the website
 # fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 title: Race Rules
-description: Race rules and procedures are designed for the safety and well-being of everyone involved in the race—including runners, crews, volunteers and spectators.
+description: Race rules and procedures are designed for the safety and well-being of everyone involved in the race—including runners, crews, volunteers, and spectators.
 layout: article
 permalink: /rules
 redirect_from:
@@ -11,22 +11,22 @@ redirect_from:
   - /trail-running-etiquette/
 ---
 
-These race rules and procedures are designed for the safety and well-being of everyone involved in the race including runners, crews, volunteers and spectators. The runner is responsible for knowing all the rules. Failure to comply with these rules may result in the disqualification of the runner.
+These race rules and procedures are designed for the safety and well-being of everyone involved in the race including runners, crews, volunteers, and spectators. The runner is responsible for knowing all the rules and communicating them to their fans and crew. Failure by crew, spectators, or runner to comply with these rules may result in the disqualification of the runner.
 
 # Runner Responsibilities:
 
 1. **Note any aid stations closed to crews and spectators:** The race information page may specify aid stations that are accessible *only* to runners. This may be for the safety of our runners and volunteers, to get permission to locate the aid station, and/or to keep the race running smoothly. As a runner participant, *you* are responsible for your crew and spectators understanding this limitation. If they show up, you will be disqualified.
-2. **Caution at road crossings:** The main concern is the safe movement of pedestrian and vehicle traffic. Vehicles have the right-of-way at all times. There are not that many busy road intersections on the course, but do not be complacent and forget to look both ways before crossing. We will have run officials at the busiest crossings, especially early in the race when runners are grouped together. They are there to stop runners, if necessary, not cars. The runner is a pedestrian and must obey all directions of the race official and all laws pertaining to road pedestrian crossings. Ultimately, you need to be responsible for your safety. Never assume a vehicle will stop for you!
-3. **No unauthorized aid caches/drops or crew help:** No one is allowed to cache, drop or store supplies on the race course before or during the run. Runners are not allowed to receive aid between checkpoints from their crews.
-4. **Do not litter:** Either carry your trash or leave it at the aid stations. We are operating under permits from the City of Duluth and the State of Minnesota and litter could threaten the acquisition of permits in the future. Littering along the trail will be cause for disqualification.
-5. **Cut-off times:** Cut-off times will be strictly enforced at the turn-around and at each aid station thereafter. Decisions are final, no exceptions. Please refer to the aid station chart for cut-off times. Sweeps will be taking down the course behind the last official runner. Anyone refusing to vacate the course will be disqualified!
-6. **Checking in / checking out:** It is the runner’s responsibility to properly check-in and check-out of each aid station. Race numbers must be clearly visible.
-7. **If you decide to drop out of the race:** If any runner is unable to complete the run, the runner must notify the aid station captain and surrender their race number. Upon surrendering their race number, the runner is officially out of the race. If a runner leaves the race and does not show up at the next aid station within a reasonable time, run officials will assume the runner is lost and notify authorities. This situation will cost the race time, money, hardship and credibility. It may also threaten the race’s ability to acquire necessary permits for future races. Leaving a race without informing the aid station captain is grounds for disqualification and restriction of entry in future races.
-8. **If you get lost or injured:** If you get lost or injured, stay on the trail and wait. Inform another runner that you are injured and ask that they notify race officials at the next aid station or checkpoint.
-9. **No pacers allowed:** No one that is not registered and running the race is allowed to run with a competitor for the purpose of pacing and support.
-10. **No course cutting:** Runners must follow the marked course at all times. If the runner departs from the marked course, the runner must return to the point of departure on foot before continuing. Please do not cut switchbacks on the course. Switchbacks are designed to ensure the sustainability of the trail. Doing nothing to risk the sustainability of the trail we are using will ensure that we will be able to use it for future races.
-11. **Passing other runners and trail users:** All runners will meet other runners coming toward them on the trail. Please be considerate of runners coming your way on the narrow trail. Runners going uphill please step off the trail for runners coming downhill. In most cases the runners going downhill will be going faster and concentrating on their footing. It’s easier for the uphill runner to step off the trail.
-12. **Relieving yourself:** It’s a fact of life, so must be mentioned. Solid human waste should be buried (find a stout stick and dig a quick hole with it) well off the trail and away from water. Liquid waste should not be deposited on the trail itself or near water. You should be at least 100 feet from any water source when relieving yourself. A non-entrant in the race should not see you relieve yourself.
+2. **Caution at road crossings:** Give cars the right of way at all times. Never assume a vehicle will stop for you. Stop; look left, right, and left again; cross only after determining it is safe to do so. We place volunteers at key road crossings; their job is to stop runners—not cars. Listen to race volunteers and follow their directions. Ultimately, you are responsible for your safety.
+3. **No unauthorized aid caches/drops or crew help:** No one is allowed to cache, drop, or store supplies on the race course before or during the run. Runners are not allowed to receive any form of aid between checkpoints.
+4. **Do not litter:** Carry your trash until you can leave it at an aid station. We operate under permits from the City of Duluth and the State of Minnesota, and your litter this year could threaten our access to permits in future years. Littering is cause for disqualification.
+5. **Cutoff times:** Cutoff times listed in the aid station chart will be strictly enforced. Decisions are final, no exceptions. Volunteers will sweep the course behind the last official runner. Anyone refusing to vacate the course will be disqualified.
+6. **Checking in / checking out:** It is the runner’s responsibility to properly check-in and check-out of each aid station. Race numbers must be clearly visible, so volunteers—including ham radio operators—can record your presence on course.
+7. **If you decide to drop out of the race:** Runners who choose not to continue on course to the next aid station must—must!—notify a ham radio operator. Talking with an aid station volunteer (including the aid station captain) is not sufficient. We will initiate Search and Rescue operations if we believe one of our runners is missing, which may threaten our ability to acquire permits in future years. Do your part to ensure the race director knows you are safely departing the course. Failure to do so is grounds for disqualification and restriction of entry in future races.
+8. **If an injury prevents you from reaching the next aid station:** Injured runners must stay on the trail and wait. Inform another runner that you are injured, and ask that they notify race officials at the next aid station or checkpoint.
+9. **No pacers allowed:** Everyone running the course must be registered for the race and wearing the bib number provided at the start line.
+10. **No course cutting:** Runners must follow the marked course at all times. If the runner departs from the marked course, the runner must return to the point of departure on foot before continuing. Please do not cut switchbacks, which are designed to ensure the sustainability of the trail. Staying on course is the best way to ensure our beloved trail systems remain available for use in future races.
+11. **Passing other runners and trail users:** All racers will cross paths with other runners and trail users. Be considerate—be the person willing to make space for others. On steep and narrow trails, NMTC believes it is safer for runners headed uphill to step off the trail and allow downhill runners (who are moving faster and carrying more momentum) the space they need to concentrate on their footing.
+12. **Relieving yourself:** It’s a fact of life, so it must be mentioned. Solid human waste should be buried (find a stout stick and dig a quick hole with it) well off the trail and away from water. Liquid waste should not be deposited on the trail itself or near water. You should be at least 100 feet from any water source when relieving yourself. A non-entrant in the race should not see you relieve yourself.
 13. **Have Fun!**
 
 # Trail Running Etiquette
@@ -45,22 +45,24 @@ Running around the puddles/mud only widens the trail, causes further erosion and
 If the trails are extremely wet consider running elsewhere until they dry out to minimize damage to the trail.
 3. **Be Friendly / Don’t Startle other Trail Users.**
 Let other trail users know you are approaching with a friendly “Trail” or “Runner on your left”.
-Be ready to yield to other trail users. Uphill runners yield to downhill runners in most situations except in a race situation where slower runners yield to faster runners.
+Be ready to yield to other trail users. Uphill runners yield to downhill runners in most situations (an exception would be a slower runner yielding to one who is carrying more momentum).
 4. **Don’t Litter in a Race.**
-The sweep is not your housekeeper. They are there to remove trail markings and act as a safety net for other runners, not to clean up garbage.
-Consider carrying a water bottle or hydration pack to eliminate the need for cups (and the litter they cause).
-Learn and use minimum impact methods of disposing of solid human waste. If you do need to stop, ensure that you are far enough off the trail that other trail users will not notice you.
+We have volunteer course “sweepers,” but they are not housekeepers—they exist to ensure everyone has made it to the next aid station.
+Plan a way to carry empty gel wrappers and other trash.
+Practice minimum-impact ways to dispose of solid human waste. If you need to relieve yourself, step far enough off trail to ensure other trail users will not notice you.
 5. **Give Back.**
 Support local trail organizations.
 Volunteer for trail maintenance projects.
-Volunteer at a local trail race.
+Volunteer at local trail races.
 6. **Be Aware.**
-Know what is going on around you, be on the lookout for other trail users.
-Tune into the sounds and sights of the natural environment.
-Some folks like music or podcasts while they run. Keep the volume low enough to stay aware, or even leave an earbud out of one ear.
-Note that some races discourage earphones/buds for safety and insurance reasons. Please respect their requests.
+Know what is going on around you.
+Tune into the sounds and sights of the natural environment and be aware of fellow trail users.
+If you choose to listen to media while you run, ensure other trail users cannot hear it—and that you can hear other trail users.
+Many races discourage or ban headphones for safety reasons. Consider how your choices affect others.
 7. **Remember to say “Thank You”.**
-To the trail organization, race directors, volunteers, and other trail users who yield you the right of way.
+To the trail organization, race directors, and volunteers.
+To the trail users who yield you the right of way.
+To your fellow runners for helping create a fun and competitive experience.
 8. **Don’t Litter Ever!**
 Yeah, you’ve probably figured out by now that this one is a big deal…
 Leave no trace. ’nuff said.

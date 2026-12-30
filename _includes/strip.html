@@ -1,14 +1,18 @@
 {%- comment -%}
-  The strip under a page's title: a race page's sections, or the other pages
-  in the same group. When they don't all fit, a button with a menu of them
+  The strip under a page's title: a link to every main heading that has an id
+  in `include.html`, a race page's sections, or else the other pages in the
+  same group. When they don't all fit, a button with a menu of them
   shows instead.
 {%- endcomment -%}
-{%- if include.sections -%}
+{%- if include.html -%}
 <nav class="strip" aria-label="On this page"><div>
-  {%- assign sections = include.sections | split: ";" -%}
-  {%- for section in sections -%}
-    {%- assign part = section | split: "=" -%}
-    <a href="#{{ part[0] }}">{{ part[1] }}</a>
+  {%- assign parts = include.html | split: "<h2" -%}
+  {%- for part in parts offset: 1 -%}
+    {%- assign tag = part | split: ">" | first -%}
+    {%- unless tag contains ' id="' -%}{%- continue -%}{%- endunless -%}
+    {%- assign id = tag | split: ' id="' | last | split: '"' | first -%}
+    {%- assign name = part | split: "</h2>" | first | prepend: "<h2" | strip_html | strip -%}
+    <a href="#{{ id }}">{{ name }}</a>
   {%- endfor -%}
 </div>{% include strip-menu.html %}</nav>
 {%- else -%}

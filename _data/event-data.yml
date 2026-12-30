@@ -8,6 +8,7 @@
   series: spring
   page: /spring-series
   img: /img/bc-kids.jpeg
+  photo-shows: Four runners on a dirt trail through bare birch trees
   slug: Spring Series
   color: '#2697ad'
   tile: bear-creek
@@ -17,6 +18,7 @@
   race: curnow
   page: /curnow
   img: /img/curnow.jpeg
+  photo-shows: Four runners holding hands as they run down a paved path
   slug: Curnow Marathon
   color: '#d27333'
   tile: curnow
@@ -26,6 +28,7 @@
   race: voyageur
   page: /voyageur
   img: /img/voyageur-runners.jpeg
+  photo-shows: A smiling runner on a wooded trail, with another behind
   slug: Voyageur 50
   color: '#803a3f'
   tile: voyageur
@@ -35,6 +38,7 @@
   series: fall
   page: /fall-series
   img: /img/lift-bridge.jpeg
+  photo-shows: Fall trees above Duluth's Aerial Lift Bridge and Lake Superior
   slug: Fall Series
   color: '#5b3f8f'
   tile: hartley

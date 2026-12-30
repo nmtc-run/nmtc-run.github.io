@@ -304,7 +304,6 @@
       const line = make('tr');
       drawn.forEach((column) => {
         const cell = make('td', value(row, column), classOf(column));
-        if (view === 'standings' && [0, '[0]'].includes(value(row, column))) cell.classList.add('zero');
         // Their place already says VOL, and a phone has no room to say it twice
         if (narrow.matches && column.key === 'clock' && row.place === 'VOL') cell.textContent = '';
         if (column.kind === 'name') {
@@ -357,10 +356,8 @@
     cell.colSpan = line.cells.length;
     const points = make('dl', undefined, 'scores');
     columns.filter((c) => !c.main && c.number && c.key !== 'Place').forEach((c) => {
-      const text = String(value(row, c));
       const pair = make('div');
-      pair.append(make('dt', c.title), make('dd', text));
-      if (['0', '[0]', ''].includes(text)) pair.className = 'zero';
+      pair.append(make('dt', c.title), make('dd', value(row, c)));
       points.append(pair);
     });
     cell.append(points);
@@ -468,7 +465,7 @@
     if (!strip) return;
     const list = strip.querySelector('div');
     list.replaceChildren();
-    const add = (name, link, here, note) => {
+    const add = (name, link, here, note, inMenu) => {
       const item = make(link ? 'a' : 'span', name);
       if (link) {
         const to = new URLSearchParams({year});
@@ -477,7 +474,7 @@
         item.href = link.page + race + '?' + to;
       }
       if (here) item.setAttribute('aria-current', 'page');
-      if (note) item.append(make('small', note));
+      if (note) item.append(make('small', note, inMenu && 'in-menu'));
       list.append(item);
     };
     if (year !== 'All') {
@@ -485,12 +482,13 @@
       list.lastChild.className = 'stays';  // Beside the menu, not in it
     }
     schedule.forEach((day) => {
+      const date = dayOf(day.date.slice(0, 10), {month: 'short', day: 'numeric'});
       if (day.cancelled) add(day.course, null, false, 'Canceled');
-      else if (!day.published) {
-        add(day.course, null, false, dayOf(day.date.slice(0, 10), {month: 'short', day: 'numeric'}));
-      } else {
+      else if (!day.published) add(day.course, null, false, date);
+      else {
+        // The bar has no room for the dates of races with results
         add(day.course, {page: '/results/', course: day.course},
-          view === 'races' && course === day.course);
+          view === 'races' && course === day.course, date, true);
       }
     });
     if (year === 'All' && course !== 'All') {

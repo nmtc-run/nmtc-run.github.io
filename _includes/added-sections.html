@@ -1,0 +1,12 @@
+{%- comment -%}
+  Sections people have added to a page, from _data/added-sections.yml: those
+  that follow `include.after`, a heading's id, on any of `include.pages`.
+  `include.race` or `include.season` is what fills in the {words}.
+{%- endcomment -%}
+{%- assign on_pages = include.pages | split: " " -%}
+{%- assign added = site.data.added-sections | where: "after", include.after | sort_natural: "title" -%}
+{%- for one in added -%}
+  {%- unless on_pages contains one.pages -%}{%- continue -%}{%- endunless %}
+<h2 id="{{ one.id }}">{{ one.title | escape }}</h2>
+{% if include.race %}{% include race-text.html race=include.race text=one.text %}{% else %}{% include series-text.html text=one.text %}{% endif %}
+{%- endfor -%}

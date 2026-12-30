@@ -29,6 +29,7 @@
   var next = document.getElementById('next-date');
   if (next.dataset.date && next.dataset.date < TODAY) {
     next.textContent = 'Not scheduled';
+    document.querySelectorAll('[data-until-raced]').forEach(function (item) { item.remove(); });
   } else if (next.dataset.date && !next.dataset.cancelled && mapBox.dataset.gps) {
     var start = minutesOf(next.dataset.time);
     var place = mapBox.dataset.gps.split(',').map(Number);

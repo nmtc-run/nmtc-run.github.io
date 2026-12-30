@@ -8,6 +8,7 @@ description: This award for dedication to local trail running honors Ella Fennes
 layout: article
 permalink: /fennessey-award
 img: /img/legends/ella-bio.jpeg
+photo-shows: Gene Curnow, Don Fennessey, Barb Curnow, and Ella Fennessey laughing together
 redirect_from:
   - /fennessey/
   - /fennessey

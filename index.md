@@ -3,6 +3,7 @@
 # both sides' changes. The text can't have web page code, but the website
 # fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 article-title: Twin Ports grassroots trail running events
+description: "Grassroots trail racing since 1981: the Voyageur 50, Curnow Marathon, and our free Spring and Fall Series races."
 layout: home
 title: NMTC - Northern Minnesota Track Club
 redirect_from:

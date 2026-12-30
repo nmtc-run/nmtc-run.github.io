@@ -5,10 +5,12 @@
 title: Eugene "Gene" Curnow
 caption: Eugene Curnow climbs a steep section of the Minnesota Voyageur Trail Ultramarathon in 1991. It's one of the few known photos of Gene in which he is not chatting with a fellow runner.
 preview: Gene dubbed it the Half Voyageur, but the Eugene Curnow Trail Marathon now bears the name of its charismatic founder. He created it so more people—especially Voyageur volunteers—could enjoy the race course he loved.
+description: NMTC interviews one running legend (Barb Curnow) about another (her husband, Gene—the namesake of the Curnow Marathon).
 layout: article
 subtitle: <a href="/legends">NMTC Legend</a>
 permalink: /legends/gene
 img: /img/legends/gene-bio.jpeg
+photo-shows: Gene Curnow climbing a hill in a Northern Minnesota Track Club running shirt
 ---
 
 Each July, hundreds of runners, supporters, and volunteers come together to celebrate the latest edition of the [Eugene Curnow Trail Marathon](/curnow). Originally called the Half Voyageur, the race now bears the name of its charismatic founder. Gene was often first to identify new faces at trail races and always went out of his way to make everyone feel welcome. He died in 2013 at age 68, just 28 years into his running career. Gene’s wife and former Voyageur race director Barb Curnow, granddaughter Haley Bengtson, and several friends shared some of the stories that made Gene a legendary figure in trail running.

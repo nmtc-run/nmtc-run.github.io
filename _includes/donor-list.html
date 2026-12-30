@@ -1,0 +1,19 @@
+{%- comment -%} Who gives prizes, from A to Z, from _data/donors.yml {%- endcomment -%}
+{% capture donor_list %}
+{% assign labels = '' %}
+{% for donor in site.data.donors %}
+  {% assign label = donor.person | default: donor.places[0].name %}
+  {% assign labels = labels | append: label | append: '¦' | append: forloop.index0 | append: '¬' %}
+{% endfor %}
+{% assign labels = labels | split: '¬' | sort_natural %}
+{% for label in labels %}
+{%- assign index = label | split: '¦' | last | plus: 0 -%}
+{%- assign donor = site.data.donors[index] -%}
+* {{ donor.person }}{% if donor.person and donor.places %} of {% endif %}
+{%- for place in donor.places -%}
+  {%- if forloop.last and forloop.length > 1 -%}{% if forloop.length > 2 %},{% endif %} and {% elsif forloop.first == false %}, {% endif -%}
+  {%- if place.url -%}[{{ place.name }}]({{ place.url }}){:target="_blank"}{%- else -%}{{ place.name }}{%- endif -%}
+{%- endfor %}
+{% endfor %}
+{% endcapture %}
+{{ donor_list | markdownify }}

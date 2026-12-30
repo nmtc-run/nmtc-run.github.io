@@ -10,6 +10,7 @@ layout: article
 title: Donate
 permalink: /donate
 img: img/park-point-checkin.jpeg
+photo-shows: Two volunteers at a check-in table with a donation jar
 button-external-link: true
 button-down-arrow: false
 redirect_from: /we-can-now-accept-online-donations/
@@ -17,7 +18,7 @@ redirect_from: /we-can-now-accept-online-donations/
 
 ## Let's goooooo!
 
-Every cent supports the continued viability of the NMTC Spring & Fall Race Series, the Eugene Curnow Marathon, and the Minnesota Voyageur Trail Ultramarathon.
+Every cent supports the continued viability of the NMTC Spring and Fall Series, the Eugene Curnow Trail Marathon, and the Minnesota Voyageur Trail Ultramarathon.
 
 * **Your donation supports a community.** Local runners of all ages and experience levels can enjoy {series_races} completely free and absolutely fun Spring and Fall Series events.
 

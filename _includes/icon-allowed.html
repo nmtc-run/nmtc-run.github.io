@@ -1,0 +1,16 @@
+{%- comment -%}
+  Crew or drop bags at an aid station: green if they're allowed, and gray with
+  a slash if not. `what` is "crew" or "bags". With no `yes` or `no`, it's for
+  the key, in the color of the words beside it. The people and the backpack are
+  from Tabler Icons (tabler.io/icons, MIT license).
+{%- endcomment -%}
+{%- if include.what == "crew" -%}{%- assign icon_name = "Crew" -%}{%- else -%}{%- assign icon_name = "Drop bags" -%}{%- endif -%}
+<svg viewBox="0 0 24 24" {% if include.key %}aria-hidden="true"{% elsif include.yes %}class="yes" role="img" aria-label="{{ icon_name }}: yes"{% else %}class="no" role="img" aria-label="{{ icon_name }}: no"{% endif %}>
+  {%- unless include.key %}<title>{{ icon_name }}: {% if include.yes %}yes{% else %}no{% endif %}</title>{% endunless -%}
+  {%- if include.what == "crew" -%}
+  <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0 -3 -3.85"/>
+  {%- else -%}
+  <path d="M5 18v-6a6 6 0 0 1 6 -6h2a6 6 0 0 1 6 6v6a3 3 0 0 1 -3 3h-8a3 3 0 0 1 -3 -3zM10 6v-1a2 2 0 1 1 4 0v1M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4M11 10h2"/>
+  {%- endif -%}
+  {%- unless include.key or include.yes %}<path class="gap" d="M2 2l20 20"/><path d="M2 2l20 20"/>{% endunless -%}
+</svg>

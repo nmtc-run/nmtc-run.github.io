@@ -5,7 +5,7 @@
 title: Waiver
 button-text: Download waiver
 button-url: https://drive.google.com/file/d/1Oi7ZZGoC_LKUgtKJ8Bj_u7ClPld5iRRD/view
-description: Download the waiver form for the Spring/Fall Series.
+description: Download the waiver form for the NMTC Spring and Fall Series.
 layout: page
 article-title: Waiver form
 permalink: /waiver

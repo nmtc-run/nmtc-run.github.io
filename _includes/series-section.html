@@ -1,0 +1,26 @@
+{%- comment -%}
+  A section of _data/series-text.yml, by its id in `include.id`: what both
+  seasons share, and then this one's own. Leaves its text in section_html, and
+  its title in section_title. Without any text, both are empty.
+{%- endcomment -%}
+{%- assign section = site.data.series-text | where: "id", include.id | first -%}
+{%- assign section_own = section[page.season] -%}
+{%- assign section_mark = section_own | slice: 0, 2 -%}
+{%- assign section_html = "" -%}
+{%- assign section_title = "" -%}
+{%- if section.both or section_own -%}
+  {%- assign section_title = section.title | escape -%}
+  {%- if section_mark == "* " -%}
+    {%- comment -%} Bullets carry on the shared list {%- endcomment -%}
+    {%- capture section_text -%}
+{{ section.both }}
+{{ section_own }}
+    {%- endcapture -%}
+    {%- capture section_html -%}{% include series-text.html text=section_text %}{%- endcapture -%}
+  {%- else -%}
+    {%- capture section_html -%}
+      {% if section.both %}{% include series-text.html text=section.both %}{% endif %}
+      {% if section_own %}{% include series-text.html text=section_own %}{% endif %}
+    {%- endcapture -%}
+  {%- endif -%}
+{%- endif -%}

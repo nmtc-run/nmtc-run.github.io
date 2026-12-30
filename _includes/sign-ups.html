@@ -6,9 +6,9 @@
 {%- if sign_ups.size == 0 -%}
 <p class="notice"><strong>Sign-ups aren’t open yet.</strong> Please check back, or <a href="/contact">contact us</a>.</p>
 {%- else -%}
-<div class="buttons">
+<div class="buttons with-icons row-or-column">
   {%- for button in sign_ups %}
-  <a class="button" href="{{ button.url }}" target="_blank" rel="noopener">{{ button.text }}</a>
+  <a class="button" href="{{ button.url }}" target="_blank" rel="noopener">{% include icon-raised-hand.html %}{{ button.text }}</a>
   {%- endfor %}
 </div>
 {%- endif -%}

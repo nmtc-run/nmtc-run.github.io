@@ -1,7 +1,7 @@
 {%- comment -%} A text page's title on a strip of the map, then its photo. Our Races has the
   year of the races in its tables, which races.js keeps right as years change {%- endcomment -%}
 <div class="band"><div>
-  <h1>{% if page.include-races %}<span id="race-year">{{ site.data.series-spring.year }}</span> {{ page.article-title | default: page.title | replace: " running events", " <br>running events" }}{% else %}{{ page.article-title | default: page.title }}{% endif %}</h1>
+  <h1>{% if page.include-races %}<span id="race-year">{{ site.data.series-spring.year }}</span> {% endif %}{{ page.article-title | default: page.title }}</h1>
   {% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
   {% if page.button-text %}{% unless content contains "{button}" %}{% include page-button.html %}{% endunless %}{% endif %}
 </div></div>

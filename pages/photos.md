@@ -3,6 +3,7 @@
 # both sides' changes. The text can't have web page code, but the website
 # fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
 article-title: Race Photos
+description: Find race photos from NMTC events, taken by volunteer photographers.
 layout: article
 title: Photos
 permalink: /photos

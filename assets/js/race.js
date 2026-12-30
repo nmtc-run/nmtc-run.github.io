@@ -24,22 +24,15 @@
 
   /* ── The list ── */
 
-  function open(chosen) {
-    rows.forEach(function (row) {
-      row.classList.toggle('active', row === chosen);
-      row.querySelector('.open').setAttribute(
-        'aria-expanded', row === chosen
-      );
-    });
-  }
-
-  function toggle(row) {
-    open(row.classList.contains('active') ? null : row);
+  /* Any number of them can be open. */
+  function show(row, open) {
+    row.classList.toggle('active', open);
+    row.querySelector('.summary').setAttribute('aria-expanded', open);
   }
 
   rows.forEach(function (row) {
     row.querySelector('.summary').addEventListener('click', function () {
-      toggle(row);
+      show(row, !row.classList.contains('active'));
     });
   });
 
@@ -69,11 +62,10 @@
   /* An out-and-back race passes some places twice. Choosing the pin again
      opens the next time it does. */
   function choose(pin) {
-    var opened = pin.rows.findIndex(function (row) {
-      return row.classList.contains('active');
-    });
-    var row = pin.rows[(opened + 1) % pin.rows.length];
-    open(row);
+    var row = pin.rows.find(function (row) {
+      return !row.classList.contains('active');
+    }) || pin.rows[0];
+    show(row, true);
     showOnMap(row);
   }
 

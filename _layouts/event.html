@@ -22,20 +22,21 @@ layout: default
       <div><dt>Start and finish</dt><dd>{{ race_page.start }}</dd></div>
       {% if race_page.turnaround %}<div><dt>Turnaround</dt><dd>{{ race_page.turnaround }}</dd></div>{% endif %}
       {% endif %}
+      {% if race_page.cost and race_off == nil %}<div><dt>Cost</dt><dd>{{ race_page.cost }}</dd></div>{% endif %}
     </dl>
     {% comment %} Until this year's results are out, register or volunteer {% endcomment %}
     {% assign race_year = race_page.date | date: "%Y" %}
     {% assign results_file = "results-" | append: page.race %}
-    <div class="buttons">
+    <div class="buttons in-column">
       {% if race_off or site.data[results_file][race_year] %}
       <a class="button" href="/results/{{ page.race }}">Results</a>
       {% else %}
       {% if race_page.register_url %}
-      <a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>Register on Ultrasignup</a>
+      <a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>{% include icon-race-bib.html %}Register on Ultrasignup</a>
       {% elsif race_page.register_note %}
-      <a class="button" href="#registration">{{ race_page.register_note }}</a>
+      <a class="button" href="#registration">{% include icon-race-bib.html %}{{ race_page.register_note }}</a>
       {% endif %}
-      <a class="button light" href="/volunteer">Volunteer</a>
+      <a class="button light" href="/volunteer">{% include icon-raised-hand.html %}Volunteer</a>
       {% endif %}
     </div>
   </div>
@@ -45,9 +46,9 @@ layout: default
   </div>
   {% endif %}
 </section>
-{% capture sections %}{% if race_page.overview %}overview=Overview;{% endif %}aid-stations=Aid stations;getting-to-the-start=Getting to the start;runner-support-during-the-race=Runner support;schedule=Schedule;race-rules=Rules;registration=Registration;results=Results;volunteer=Volunteer{% endcapture %}
-{% include strip.html sections=sections %}
-
+{% comment %} The strip links to every main heading, so the page comes first {% endcomment %}
+{% assign added_pages = page.race | prepend: "races " %}
+{% capture race_sections %}
 <div class="page">
   <div class="text with-photo">
   <div class="prose">
@@ -59,81 +60,76 @@ layout: default
       <p><strong><span class="nb">(!)</span></strong> New in {{ race_page.date | date: "%Y" }}:</p>
       {% include race-text.html race=page.race text=race_page.whats_new %}
     {% endif %}
+    {% include added-sections.html pages=added_pages race=page.race after="overview" %}
   </div>
-  <figure class="photo"><img src="{{ race_event.img | default: '/img/vintage-team.jpeg' }}" alt=""></figure>
+  <figure class="photo"><img src="{{ race_event.img | default: '/img/vintage-team.jpeg' }}" alt="{{ race_event.photo-shows | escape }}"></figure>
   </div>
 
   <h2 id="aid-stations">Aid stations</h2>
-  <table class="schedule stations">
-    <thead>
-      <tr><th scope="col">Miles</th><th scope="col">Aid station</th><th scope="col">Cutoff</th><th scope="col">Crew</th><th scope="col">Bags</th></tr>
-    </thead>
+  <p class="stations-key"><span>{% include icon-allowed.html what="crew" key=true %}Crew</span> <span>{% include icon-allowed.html what="bags" key=true %}Drop bags</span></p>
+  <ol class="stations">
     {% for station in race_page.aid_stations %}
     {% assign following = race_page.aid_stations[forloop.index] %}
-    {% if forloop.first %}{% assign before = station.miles %}{% endif %}
-    <tbody class="race" id="aid-{{ forloop.index }}" data-gps="{{ station.gps }}" data-miles="{{ station.miles }}">
-      <tr class="summary">
-        <td class="miles">{{ station.miles }}</td>
-        <th scope="row"><button type="button" class="open" aria-expanded="false" aria-controls="aid-{{ forloop.index }}-details"><span class="as-name">{{ station.name }}</span></button></th>
-        <td class="when">{{ station.cutoff | default: "None" }}</td>
-        <td class="{% if station.crew %}yes{% else %}no{% endif %}">{% if station.crew %}Yes{% else %}No{% endif %}</td>
-        <td class="{% if station.drop_bags %}yes{% else %}no{% endif %}">{% if station.drop_bags %}Yes{% else %}No{% endif %}</td>
-      </tr>
-      <tr class="more" id="aid-{{ forloop.index }}-details">
-        <td colspan="5">
-          <dl class="figures">
-            <div><dt>From last</dt><dd>{% if forloop.first %}None{% else %}{{ station.miles | minus: before | round: 1 }} mi{% endif %}</dd></div>
-            <div><dt>To next</dt><dd>{% if following %}{{ following.miles | minus: station.miles | round: 1 }} mi{% else %}None{% endif %}</dd></div>
-            <div><dt>Crew access</dt><dd>{% if station.crew %}Yes{% else %}No{% endif %}</dd></div>
-            <div><dt>Drop bags</dt><dd>{% if station.drop_bags %}Yes{% else %}No{% endif %}
-              {%- if station.drop_bags and forloop.first %} – deposit bags here{% endif -%}
-              {%- if station.drop_bags and forloop.last %} — collect bags here{% endif -%}</dd></div>
-          </dl>
-          {% if station.gps %}<p><strong>GPS:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener">{{ station.gps }}</a> <a class="go-to-line" href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener" aria-label="{{ station.name | escape }} on Google Maps" title="Google Maps">{% include icon-google-maps.html %}</a></p>{% endif %}
-          {% if station.parking %}<p><strong>Parking:</strong> {{ station.parking | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
-        </td>
-      </tr>
-    </tbody>
+    <li class="race" id="aid-{{ forloop.index }}" data-gps="{{ station.gps }}" data-miles="{{ station.miles }}">
+      <button type="button" class="summary" aria-expanded="false" aria-controls="aid-{{ forloop.index }}-details">
+        <span class="miles"><b>{{ station.miles }}</b> <span>mi</span></span>
+        <span class="as-name">{{ station.name }}</span>
+        <span class="when">{% if station.cutoff %}Cutoff {{ station.cutoff }}{% else %}<span class="none">No cutoff</span>{% endif %}</span>
+        {% include icon-allowed.html what="crew" yes=station.crew %}
+        {% include icon-allowed.html what="bags" yes=station.drop_bags %}
+      </button>
+      <div class="more" id="aid-{{ forloop.index }}-details">
+        <p>{% unless forloop.first %}{{ station.miles | minus: before | round: 1 }} mi from the last stop{% if following %}, {% endif %}{% endunless %}{% if following %}{{ following.miles | minus: station.miles | round: 1 }} mi to the next{% if forloop.first %} stop{% endif %}{% endif %}</p>
+        {% if station.drop_bags %}{% if forloop.first %}<p><strong>Drop bags:</strong> Deposit here</p>{% elsif forloop.last %}<p><strong>Drop bags:</strong> Collect here</p>{% endif %}{% endif %}
+        {% if station.gps %}<p><strong>GPS:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener">{{ station.gps }}</a> <a class="go-to-line" href="https://www.google.com/maps/search/?api=1&amp;query={{ station.gps | url_encode }}" target="_blank" rel="noopener" aria-label="{{ station.name | escape }} on Google Maps" title="Google Maps">{% include icon-google-maps.html %}</a></p>{% endif %}
+        {% if station.parking %}<p><strong>Parking:</strong> {{ station.parking | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
+      </div>
+    </li>
     {% assign before = station.miles %}
     {% endfor %}
-  </table>
+  </ol>
 
   <div class="prose">
+    {% include race-section.html race=page.race id="at-aid-stations" %}
+    {% if section_html != "" %}<h3 id="at-aid-stations">{{ section_title }}</h3>{{ section_html }}{% endif %}
+
     <h3 id="course-data">Course data</h3>
-    <p>We make data available with the cautionary note that race courses are subject to change based on trail conditions and other factors. Race directors may share changes by email and/or during the prerace briefing.</p>
-    <div class="buttons">
-      {% if race_route %}<a class="button" href="{{ race_route.path }}" download="{{ race_event.slug | replace: ' ', '-' }}.gpx">GPX download</a>{% endif %}
-      {% if race_page.plotaroute_url %}<a class="button" href="{{ race_page.plotaroute_url }}" target="_blank" rel="noopener">Plotaroute course view</a>{% endif %}
-      <a class="button" href="/{{ page.race }}/aid-stations">Printable aid stations</a>
+    <p><strong>Disclaimer:</strong> Race directors can change the course at any time in response to trail and weather conditions or other factors—and may share changes by email or the prerace briefing.</p>
+    <div class="buttons with-icons row-or-column">
+      {% if race_route %}<a class="button" href="{{ race_route.path }}" download="{{ race_event.slug | replace: ' ', '-' }}.gpx">{% include icon-download.html %}GPX download</a>{% endif %}
+      {% if race_page.plotaroute_url %}<a class="button" href="{{ race_page.plotaroute_url }}" target="_blank" rel="noopener">{% include icon-map.html %}Plotaroute course view</a>{% endif %}
+      <a class="button" href="/{{ page.race }}/aid-stations">{% include icon-printer.html %}Printable aid stations</a>
     </div>
+    {% include added-sections.html pages=added_pages race=page.race after="aid-stations" %}
 
-    {% include race-section.html race=page.race id="getting-to-the-start" %}
-    {% if section_html != "" %}<h2 id="getting-to-the-start">{{ section_title }}</h2>{{ section_html }}{% endif %}
-
-    {% include race-section.html race=page.race id="race-number-pick-up" %}
-    {% if section_html != "" %}<h2 id="race-number-pick-up">{{ section_title }}</h2>{{ section_html }}{% endif %}
-
-    <h2 id="runner-support-during-the-race">Runner support during the race</h2>
-    {% assign support = "at-aid-stations,drop-bags,crew-access" | split: "," %}
-    {% for id in support %}
-      {% include race-section.html race=page.race id=id %}
-      {% if section_html != "" %}<h3 id="{{ id }}">{{ section_title }}</h3>{{ section_html }}{% endif %}
-    {% endfor %}
-
+    <h2 id="race-day">Race day</h2>
     {% if race_page.schedule %}
-    <h2 id="schedule">Schedule</h2>
+    <h3 id="schedule">Schedule</h3>
     <dl class="agenda">
     {% for row in race_page.schedule %}
       <div><dt>{% include race-text.html race=page.race text=row.time %}</dt><dd>{% include race-text.html race=page.race text=row.text %}</dd></div>
     {% endfor %}
     </dl>
     {% endif %}
+    {% assign parts = "getting-to-the-start,race-number-pick-up" | split: "," %}
+    {% for id in parts %}
+      {% include race-section.html race=page.race id=id %}
+      {% if section_html != "" %}<h3 id="{{ id }}">{{ section_title }}</h3>{{ section_html }}{% endif %}
+    {% endfor %}
+    {% include added-sections.html pages=added_pages race=page.race after="race-day" %}
 
-    {% include race-section.html race=page.race id="details" %}
-    {% if section_html != "" %}<h2 id="details">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    <h2 id="runner-support-during-the-race">Crew and drop bags</h2>
+    {% assign parts = "drop-bags,crew-access" | split: "," %}
+    {% for id in parts %}
+      {% include race-section.html race=page.race id=id %}
+      {% if section_html != "" %}<h3 id="{{ id }}">{{ section_title }}</h3>{{ section_html }}{% endif %}
+    {% endfor %}
+    {% include added-sections.html pages=added_pages race=page.race after="runner-support-during-the-race" %}
 
+    {% comment %} Older links lead to #details {% endcomment %}
     {% include race-section.html race=page.race id="race-rules" %}
-    {% if section_html != "" %}<h2 id="race-rules">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% if section_html != "" %}<h2 id="race-rules"><a id="details"></a>{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% include added-sections.html pages=added_pages race=page.race after="race-rules" %}
 
     {% include race-section.html race=page.race id="registration" %}
     <h2 id="registration">{{ section_title | default: "Registration" }}</h2>{{ section_html }}
@@ -142,24 +138,31 @@ layout: default
     {% if race_off %}
     <p class="off">{% include cancelled.html reason=race_off.reason %}</p>
     {% elsif race_page.register_url %}
-    <div class="buttons"><a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>Ultrasignup</a></div>
+    <div class="buttons with-icons"><a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>{% include icon-race-bib.html %}Ultrasignup</a></div>
     {% elsif race_page.register_note %}
-    <p><strong>{{ race_page.register_note }}</strong></p>
+    {% assign note_end = race_page.register_note | slice: -1 %}
+    <p class="notice"><strong>{{ race_page.register_note }}{% unless ".!?" contains note_end %}.{% endunless %}</strong> Please check back.</p>
     {% endif %}
+    {% include added-sections.html pages=added_pages race=page.race after="registration" %}
 
     {% include race-section.html race=page.race id="results" %}
     <h2 id="results">{{ section_title | default: "Results" }}</h2>{{ section_html }}
-    <div class="buttons"><a class="button" href="/results/{{ page.race }}">{{ race_short }} results</a></div>
+    {% include added-sections.html pages=added_pages race=page.race after="results" %}
 
     {% comment %} The button goes after the section's first paragraph {% endcomment %}
     {% include race-section.html race=page.race id="volunteer" %}
     {% assign first_part = section_html | split: "</p>" | first %}
     <h2 id="volunteer">{{ section_title | default: "Volunteer" }}</h2>{% if first_part != "" %}{{ first_part }}</p>{% endif %}
-    <div class="buttons"><a class="button" href="/volunteer">Volunteer</a></div>
+    <div class="buttons with-icons"><a class="button" href="/volunteer">{% include icon-raised-hand.html %}Volunteer</a></div>
     {% capture first_part %}{{ first_part }}</p>{% endcapture %}
     {{ section_html | remove_first: first_part }}
+    {% include added-sections.html pages=added_pages race=page.race after="volunteer" %}
   </div>
 </div>
+{% endcapture %}
+{% include strip.html html=race_sections %}
+
+{{ race_sections }}
 
 {% assign built = site.time | date: "%s" %}
 <script src="/assets/leaflet/leaflet.js"></script>

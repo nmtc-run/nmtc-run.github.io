@@ -17,6 +17,7 @@ layout: default
       <div><dt>Dates</dt><dd>{{ facts_dates }}</dd></div>
       <div><dt>Races</dt><dd>{{ facts_count }}</dd></div>
       <div><dt>Distance</dt><dd>{{ facts_distance }}</dd></div>
+      <div><dt>Registration</dt><dd>Check-in at race start</dd></div>
       <div><dt>Cost</dt><dd>Free</dd></div>
     </dl>
   </div>
@@ -24,8 +25,9 @@ layout: default
     <svg class="ridge live" aria-hidden="true"></svg>
   </div>
 </section>
-{% include strip.html sections="schedule-and-race-results=Schedule;overall-standings=Results and standings;registration=Registration;details=Details;volunteer-opportunities=Volunteer;potluck--prizes=Potluck and prizes" %}
-
+{% comment %} The strip links to every main heading, so the page comes first {% endcomment %}
+{% assign added_pages = page.season | prepend: "series " %}
+{% capture series_sections %}
 <div class="page">
   <h2 id="schedule-and-race-results" class="first">Schedule</h2>
   {% if series.whats_new %}
@@ -75,18 +77,49 @@ layout: default
   </table>
 
   <div class="prose">
-    <p class="after-table"><span class="nb">¡ NOTE !</span> Routes, distances, and elevation reflect typical courses, which change based on trail conditions and the whims of the race directors. Runners don't find out the exact route until the prerace briefing — all part of the fun.</p>
+    {% include series-section.html id="schedule-notes" %}
+    {% if section_html != "" %}<div class="after-table">{{ section_html }}</div>{% endif %}
+    {% include added-sections.html pages=added_pages season=page.season after="schedule-and-race-results" %}
   </div>
 
   <div class="text with-photo">
   <div class="prose">
     {{ content }}
-    {% capture seriesDetails %}{% include series-details.md %}{% endcapture %}
-    {{ seriesDetails | markdownify | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" }}
+
+    {% include series-section.html id="fun-events-and-competitive-racing" %}
+    {% if section_html != "" %}<h2 id="fun-events-and-competitive-racing">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% include added-sections.html pages=added_pages season=page.season after="fun-events-and-competitive-racing" %}
+
+    {% include series-section.html id="overall-standings" %}
+    {% if section_html != "" %}<h2 id="overall-standings">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% include added-sections.html pages=added_pages season=page.season after="overall-standings" %}
+
+    {% include series-section.html id="registration" %}
+    {% if section_html != "" %}<h2 id="registration">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    <div class="buttons with-icons"><a class="button" href="https://drive.google.com/file/d/1Oi7ZZGoC_LKUgtKJ8Bj_u7ClPld5iRRD/view" target="_blank" rel="noopener">{% include icon-download.html %}Download waiver</a></div>
+    {% include added-sections.html pages=added_pages season=page.season after="registration" %}
+
+    {% comment %} Older links lead to #details {% endcomment %}
+    {% include series-section.html id="rules-and-safety" %}
+    {% if section_html != "" %}<h2 id="rules-and-safety"><a id="details"></a>{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% include added-sections.html pages=added_pages season=page.season after="rules-and-safety" %}
+
+    {% include series-section.html id="volunteer-opportunities" %}
+    {% if section_html != "" %}<h2 id="volunteer-opportunities">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% include added-sections.html pages=added_pages season=page.season after="volunteer-opportunities" %}
+
+    {% include series-section.html id="potluck--prizes" %}
+    {% if section_html != "" %}<h2 id="potluck--prizes">{{ section_title }}</h2>{{ section_html }}{% endif %}
+    {% include donor-list.html %}
+    {% include added-sections.html pages=added_pages season=page.season after="potluck--prizes" %}
   </div>
-  <figure class="photo"><img src="{{ event.img | default: '/img/vintage-team.jpeg' }}" alt="" loading="lazy"></figure>
+  <figure class="photo"><img src="{{ event.img | default: '/img/vintage-team.jpeg' }}" alt="{{ event.photo-shows | escape }}" loading="lazy"></figure>
   </div>
 </div>
+{% endcapture %}
+{% include strip.html html=series_sections %}
+
+{{ series_sections }}
 
 {% assign built = site.time | date: "%s" %}
 <script>

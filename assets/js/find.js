@@ -193,9 +193,15 @@
 
   function name() {
     var stays = strip.querySelector('.stays');
+    // Above the first of a page's own sections
+    if (!current && strip.querySelector('a[href^="#"]')) {
+      menu.querySelector('b').textContent = 'Jump to section';
+      menu.removeAttribute('aria-label');
+      return;
+    }
     var link = current && current !== stays ? current : strip.firstElementChild;
     if (!link) return;
-    var words = link === stays ? 'Races' : link.textContent;
+    var words = link === stays ? 'Races' : link.firstChild.textContent;  // Without its date
     menu.querySelector('b').textContent = words;
     menu.setAttribute('aria-label', bar.getAttribute('aria-label') + ': ' + words);
   }

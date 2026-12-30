@@ -10,6 +10,7 @@ layout: article
 title: Volunteer
 permalink: /volunteer
 img: /img/aid-station.jpeg
+photo-shows: Four volunteers behind aid station tables of snacks, soda, and water
 button-external: false
 button-down-arrow: true
 redirect_from:
@@ -26,7 +27,9 @@ Although we often pretend the course makes the race, it's the people—competito
 
 We rely on all our volunteers to provide a successful event:
 
-* When you volunteer at either the [Curnow Marathon](/curnow) or the [Voyageur 50](/voyageur), we give you a discounted entry to the other race.
+* Volunteer at Voyageur, and your [Curnow](/curnow) entry is $5. Volunteer at Curnow, and your [Voyageur](/voyageur) entry is $10.
+
+* Running the race yourself? Help with prep or cleanup for your own race, and you get the same price.
 
 * If you're volunteering as part of your job, education, or race requirement, we're happy to complete any necessary paperwork to verify your time commitment.
 
@@ -36,19 +39,19 @@ Time commitments vary and many important tasks are appropriate for all ages. Tha
 
 # Curnow Marathon & Voyageur 50
 
-You can volunteer before, during, and after the race—including weeks before the race, through our Trail Maintenance days. The earlier you sign up, the easier it is for us to plan—and you can always return to edit your registration at a later date, if need. So, sign up today!
+You can volunteer before, during, and after the race—including weeks before the race, through our Trail Maintenance days. The earlier you sign up, the easier it is for us to plan—and you can always return to edit your registration at a later date, if needed. So, sign up today!
 
 {sign_ups}
 
 Opportunities include:
 
-* **Aid station volunteers:** This is our highest-priority—far and away our biggest need each year. Fortunately, it’s also one of the most fun things to do on race day. Assemble a group of friends for the day, or just bring yourself and make some great new friends—all while providing the most essential contribution to race day success for our runners!
+* **Aid station volunteers:** This is our highest priority—far and away our biggest need each year. Fortunately, it’s also one of the most fun things to do on race day. Assemble a group of friends for the day, or just bring yourself and make some great new friends—all while providing the most essential contribution to race day success for our runners!
 
 * **Road crossings and road monitoring:** Several aid stations feature this safety role—a responsibility that requires the highest level of commitment and focus. This is generally handled in shifts. We only have a couple of crossings, but their busy nature makes this extremely important.
 
 * **Medical & first aid specialists:** A level of medical training is preferred – e.g. doctor, nurse, EMT, formal first-aid training, or similar.
 
-* **Aid station captains:** Captains tend to be experienced volunteers who oversee setup/takedown, track food/drink inventories, communicate with race organizers and HAM radio operators, and generally empower the team to take great care of runners.
+* **Aid station captains:** Captains tend to be experienced volunteers who oversee setup/takedown, track food/drink inventories, communicate with race organizers and ham radio operators, and generally empower the team to take great care of runners.
 
 * **Drop bag delivery and aid station resupply:** Volunteers drive their own vehicles. Some bring drop bags from the start to aid stations and the finish. Others deliver extra food, water, ice, and other supplies to keep aid stations running smoothly.
 
@@ -58,7 +61,7 @@ Opportunities include:
 
 * **Trail maintenance:** All are welcome. No experience required. Join our trail maintenance day: mowing, lopping, and clearing brush makes for a safer, more runnable course. A few weeks before the race, we cover a good portion of the central part of the course—including Mission Creek, Valley West, and Purgatory.
 
-* **Other roles:** Click into the sign-up form above for a complete list of ways to help before, during, and after the race.
+* **Other roles:** Once sign-ups open, the form above lists all the ways to help before, during, and after the race.
 
 # Spring & Fall Series
 
@@ -68,7 +71,7 @@ When you volunteer for Spring and Fall Series races, you earn points toward the 
 
 ## What happens if I claim the discount but don't volunteer?
 
-Volunteering in exchange for discounted race entry is a very nice benefit, indeed! But please don't sign up to volunteer just for the discount and back out later—it leaves us short-handed on race day. We do audit attendance post-race and contact no-shows to square up.
+Volunteering in exchange for discounted race entry is a very nice benefit, indeed! But please don't sign up to volunteer just for the discount and back out later—it leaves us short-handed on race day. We do audit attendance after the race and contact no-shows to square up.
 
 ## What if my circumstances change, and I can't follow through on my commitment?
 

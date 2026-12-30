@@ -19,15 +19,15 @@
   start_gps: 46.691779, -92.144101
   map_color: '#795548'
   parking:
-  description: Billings Drive is an out-and-back course on all-weather gravel roads in the Superior Municipal Forest with rolling hills throughout. The road is tree-lined with nearby water. The road to the start may be rough in the Spring. Start/Finish across from parking lot at Billings Dr and 42nd street, near disc golf course in Superior WI.
+  description: Billings Drive is an out-and-back course on all-weather gravel roads in the Superior Municipal Forest with rolling hills throughout. The road is tree-lined with nearby water. The road to the start may be rough in the spring. Start/Finish across from the parking lot at Billings Dr. and 42nd St., near the disc golf course in Superior, WI.
 - id: browns-point
   name: Brown's Point
   distance_km: 8.0
-  start_address: Billings Dr & 42nd St Superior, WI 54880
+  start_address: Billings Dr & 42nd St, Superior, WI 54880
   start_gps: 46.691779, -92.144101
   map_color: '#795548'
   parking:
-  description: Parking lot at the intersection of of 42nd St. and Billings Dr. A 5-mile out-and-back course on gravel road and ski trails in the Superior Municipal Forest (Superior, WI). Steep rolling hills. Not technical, but the course is muddy/slippery in wet weather.
+  description: Parking lot at the intersection of 42nd St. and Billings Dr. A 5-mile out-and-back course on gravel road and ski trails in the Superior Municipal Forest (Superior, WI). Steep rolling hills. Not technical, but the course is muddy/slippery in wet weather.
 - id: bull-run
   name: Bull Run
   distance_km: 10.5
@@ -43,7 +43,7 @@
   start_gps: 46.813871, -92.098662
   map_color: '#880e4f'
   parking:
-  description: Chester Bowl is run within the 117 acre Chester Park on ski trails and on the Dan Proctor Hiking Trail singletrack, which runs along both sides of Chester Creek.  The course is very hilly and technical and is a popular hiking destination.  Be sure to say “Hi!” when you cross paths with a hiker!
+  description: Chester Bowl is run within the 117-acre Chester Park on ski trails and on the Dan Proctor Hiking Trail singletrack, which runs along both sides of Chester Creek.  The course is very hilly and technical and is a popular hiking destination.  Be sure to say “Hi!” when you cross paths with a hiker!
 - id: cloquet-forestry-center
   name: Cloquet Forestry Center
   distance_km: 6.5
@@ -59,7 +59,7 @@
   start_gps: 46.8382665, -92.081956
   map_color: '#0097a7'
   parking:
-  description: Loop course beginning on Old Hartley Road and ending in front of the nature center. Moderately technical and moderately hilly multi use singletrack. Mixed forest with pines and the occasional wild flower. Begins and ends near the main parking lot.
+  description: Loop course beginning on Old Hartley Road and ending in front of the nature center. Moderately technical and moderately hilly multiuse singletrack. Mixed forest with pines and the occasional wildflower. Begins and ends near the main parking lot.
 - id: hawk-ridge
   name: Hawk Ridge
   distance_km: 6.0
@@ -67,7 +67,7 @@
   start_gps: 46.860622, -92.016414
   map_color: '#817717'
   parking:
-  description: Loop course with a combination of asphalt, gravel road, two-track, and singletrack. Moderate hills and not too technical. Much of the second half runs along a creek, and there may be a few wet spots. Begins and ends in parking lot off of East Skyline Blvd above Lester Park. Join us at the Lester-Amity Chalet immediately following the race for end of season potluck and prizes for all!
+  description: Loop course with a combination of asphalt, gravel road, two-track, and singletrack. Moderate hills and not too technical. Much of the second half runs along a creek, and there may be a few wet spots. Begins and ends in parking lot off of East Skyline Pkwy above Lester Park. Join us at the Lester Amity Chalet immediately following the race for end of season potluck and prizes for all!
 - id: lester-park
   name: Lester Park
   distance_km: 10.5
@@ -83,7 +83,7 @@
   start_gps: 46.706666, -92.462607
   map_color: '#f9a825'
   parking:
-  description: A quick 5K loop on the ski trails at Pine Valley ski area in Cloquet. Wide, grassy non-technical ski trail with rolling hills. This is our last Wednesday night race of the season. Slower runners may experience some dwindling light. (Subsequent races move to Sunday afternoons.)
+  description: A quick loop on the ski trails at Pine Valley ski area in Cloquet. Wide, grassy non-technical ski trail with rolling hills. This is our last Wednesday night race of the season. Slower runners may experience some dwindling light. (Subsequent races move to Sunday afternoons.)
 - id: point-pine
   name: Point Pine
   distance_km: 6.5
@@ -91,7 +91,7 @@
   start_gps: 46.727079, -92.046745
   map_color: '#e65100'
   parking:
-  description: Point Pine (Neyaashi) is a lollipop course with a long out-and-back section that passes through Pine Point Scientific Natural Area, a remnant of old-growth coastal red and white pine forest. The route offers beautiful views of the outer St. Louis River estuary and Lake Superior. The trail is mostly flat and well drained with a mix of packed gravel, packed earth and short sections with loose sand. The outermost loop portion of the course passes by the brick ruins of the Minnesota Point Light, a navigational aid constructed in 1858. It is the oldest brick structure in Duluth. This is a fast, non-technical course but get ready for some sand in your shoes.
+  description: Point Pine (Neyaashi) is a lollipop course with a long out-and-back section that passes through Pine Point Scientific Natural Area, a remnant of old-growth coastal red and white pine forest. The route offers beautiful views of the outer St. Louis River estuary and Lake Superior. The trail is mostly flat and well drained with a mix of packed gravel, packed earth and short sections with loose sand. The outermost loop portion of the course passes by the brick ruins of the Minnesota Point Light, a navigational aid constructed in 1858. This is a fast, non-technical course but get ready for some sand in your shoes.
 - id: rock-hill
   name: Rock Hill
   distance_km: 6.0
@@ -114,7 +114,7 @@
   start_address: 8551 Grand Ave, Duluth, MN 55808
   start_gps: 46.71529, -92.2055
   map_color: '#0288d1'
-  parking: New in 2026, park near the Grand Ave Chalet 8551 Grand Ave, Duluth, MN 55808. Walk up the ski hill, and you will see the check-in table (which will be located at the finish line). To reach the start line, follow standard NMTC course markings 500 m uphill to the cat track; turn left and continue following orange pin flags 250 m to the start line; you are now warmed up and ready to race.
+  parking: Park near the Grand Ave Chalet, 8551 Grand Ave, Duluth, MN 55808. Walk up the ski hill, and you will see the check-in table (which will be located at the finish line). To reach the start line, follow standard NMTC course markings 500 m uphill to the cat track; turn left and continue following orange pin flags 250 m to the start line; you are now warmed up and ready to race.
   description: Spirit Mountain (Manidoo Wajiw) is a point-to-point road and rails-to-trails run. The 2026 edition introduced a new course, which follows the westernmost section of Skyline Parkway (gravel and asphalt) and returns on the DWP (gravel), finishing near Grand Ave Chalet.
 - id: waabizheshikana
   name: Waabizheshikana
@@ -135,8 +135,8 @@
 - id: zapps-loop
   name: Zapp's Loop
   distance_km: 9.0
-  start_address: 131st Ave W &, W 5th St, Duluth, MN 55808
+  start_address: 131st Ave W & W 5th St, Duluth, MN 55808
   start_gps: 46.66166, -92.273425
   map_color: '#0288d1'
   parking:
-  description: Technical, hilly, singletrack loop course in the Fond du Lac neighborhood. Begins on the paved road next the the park/playground area on 131st street and ends at the trailhead just up the street. Combination of Superior Hiking Trail, Mission Creek Boulevard, and other singletrack. The route crosses Mission Creek twice. You may or may not get your feet wet depending on the water level. Beautiful forest with mushrooms and wildflowers.
+  description: Technical, hilly, singletrack loop course in the Fond du Lac neighborhood. Begins on the paved road next to the park/playground area at 131st Ave W & W 5th St and ends at the trailhead just up the street. Combination of Superior Hiking Trail, Mission Creek Boulevard, and other singletrack. The route crosses Mission Creek twice. You may or may not get your feet wet depending on the water level. Beautiful forest with mushrooms and wildflowers.

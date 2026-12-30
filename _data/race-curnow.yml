@@ -18,10 +18,11 @@ summary: Originally dubbed the Half Voyageur, this challenging point-to-point co
 overview: |-
   The Eugene Curnow Trail Marathon is run over rough woodland trails on a point-to-point course from the Lake Superior Zoo in Duluth, MN, to Carlton, MN.
 
-  The course encompasses one half of the Minnesota Voyageur Trail Ultramarathon, plus a bit extra to reach 26.2 miles. NMTC introduced the race in 1992 as a thank you to Voyageur volunteers and an introduction to the course for those exploring the 50 miler. The race has become wildly popular in its own right.
+  The course encompasses one half of the Minnesota Voyageur Trail Ultramarathon, plus a bit more to reach 26.2 miles. NMTC introduced the race in 1992 as a thank you to Voyageur volunteers and an introduction to the course for those exploring the 50 miler. The race has become a local fixture in its own right.
 
-  Originally called the Half Voyageur Trail Marathon, in 2013 the race took the name of its indefatigable founder, the local trail and ultramarathon running legend [Eugene Curnow](/legends). Gene’s energy, enthusiasm, and volunteer spirit played a significant role in the success of the Minnesota Voyageur, the growth of the northern Minnesota running community, and the development of the sport of trail running in general.
+  Originally called the Half Voyageur Trail Marathon, in 2013 the race took the name of its founder, the local trail and ultramarathon running legend [Eugene Curnow](/legends). Gene’s energy, enthusiasm, and volunteer spirit played a significant role in the success of the Minnesota Voyageur, the growth of the northern Minnesota running community, and the development of the sport of trail running in general.
 whats_new:
+cost: $45 + Ultrasignup fees (~$5)
 register_url:
 register_note: Registration opens in March
 plotaroute_url: https://www.plotaroute.com/route/1854033
@@ -29,9 +30,9 @@ schedule:
   - time: 4:45 AM
     text: Buses depart to bring runners from the finish to the start.
   - time: 5:00 AM
-    text: Runner check-in and bib pick-up in the start area.
+    text: Runner check-in and bib pickup in the start area.
   - time: 5:45 AM
-    text: Pre-race briefing. Attendance is mandatory.
+    text: Prerace briefing. Attendance is mandatory.
   - time: '{start}'
     text: Race starts promptly to ensure accurate splits.
   - time: '{front_runner}'
@@ -49,7 +50,7 @@ aid_stations:
     drop_bags: true
     map_color: '#0f9d58'
     gps: 46.72757, -92.19056
-    parking: We encourage runners to take advantage of the bus from the finish line; however, there are limited spaces available in the Fairmount Park gravel parking lot (adjacent to the Lake Superior Zoo). Runners are responsible for finding a way back to their vehicles.
+    parking: We encourage runners to take advantage of the bus from the finish line; however, there are limited spaces available in the Fairmount Park gravel parking lot (adjacent to the Lake Superior Zoo; do not park in the Zoo lot). Runners are responsible for finding a way back to their vehicles.
   - name: Becks Road
     miles: 7.2
     cutoff: 8:45 AM
@@ -94,4 +95,4 @@ aid_stations:
     drop_bags: true
     map_color: '#e65100'
     gps: 46.66268, -92.42273
-    parking: Park near the Munger Trailhead at Magnum Trucking and Ponderosa Sales in Carlton, MN. Buses depart at 4:45 AM and arrive in plenty of time for check-in and bib pickup.
+    parking: Park near the Munger Trailhead at Magnum LTL Trucking in Carlton, MN. Buses depart at 4:45 AM and arrive in plenty of time for check-in and bib pickup.

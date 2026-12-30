@@ -1,2 +1,8 @@
-{%- comment -%} The page's own button, from the top of its file {%- endcomment -%}
-<div class="buttons"><a class="button" href="{{ page.button-url | escape }}"{% if page.button-url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ page.button-text | escape }}</a></div>
+{%- comment -%} The page's own button, from the top of its file. Its icon goes by where it leads {%- endcomment -%}
+{%- capture button_icon -%}
+  {%- if page.button-url contains "paypal.com" -%}{% include icon-paypal.html %}
+  {%- elsif page.button-url contains "drive.google.com" -%}{% include icon-download.html %}
+  {%- elsif page.button-url contains "/volunteer" -%}{% include icon-raised-hand.html %}
+  {%- endif -%}
+{%- endcapture -%}
+<div class="buttons with-icons"><a class="button" href="{{ page.button-url | escape }}"{% if page.button-url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ button_icon }}{{ page.button-text | escape }}</a></div>

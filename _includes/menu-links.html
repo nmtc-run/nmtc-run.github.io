@@ -1,13 +1,12 @@
 {%- comment -%}
   Every page's link, in groups, for the foot of the page and a phone's menu.
-  The menu leaves out the schedule and Past courses.
+  The schedule and Past courses are only here, not in the bar's own lists.
 {%- endcomment -%}
 <div>
   <h2>Race</h2>
   <ul>
+    <li><a href="/race"{% if page.permalink == '/race' %} aria-current="page"{% endif %}>{{ site.data.series-spring.year }} schedule</a></li>
     {% include race-links.html dates=false %}
-    {% unless include.menu %}<li><a href="/race"{% if page.permalink == '/race' %} aria-current="page"{% endif %}>{{ site.data.series-spring.year }} schedule</a></li>
-    <li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>Past courses</a></li>{% endunless %}
   </ul>
 </div>
 {%- for group in site.data.menu %}
@@ -17,6 +16,9 @@
     {%- for item in group.items %}
     <li><a href="{{ item.page | replace: "/results", latest_results | replace: "/standings", latest_standings }}"{% if page.url == item.page %} aria-current="page"{% elsif item.also and page.url contains item.also %} aria-current="true"{% endif %}>{{ item.name }}</a></li>
     {%- endfor %}
+    {%- if group.heading == "Results" %}
+    <li><a href="/courses"{% if page.layout == 'courses' %} aria-current="page"{% endif %}>Past courses</a></li>
+    {%- endif %}
   </ul>
 </div>
 {%- endfor %}

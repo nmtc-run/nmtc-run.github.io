@@ -7,11 +7,11 @@
 - id: arrowhead-radio-amateurs-club
   name: Arrowhead Radio Amateurs Club
   url: https://www.thearac.org/
-  description: As runners arrive at key checkpoints along the Voyageur 50 and Curnow Marathon courses, licensed Amateur/HAM Radio Operators from the Arrowhead Radio Amateurs Club record each runner's bib number and stay in communication with the rest of the race organization. They play a crucial role in helping to ensure every runner is safe and on course.
+  description: As runners arrive at key checkpoints along the Voyageur 50 and Curnow Marathon courses, licensed amateur (ham) radio operators from the Arrowhead Radio Amateurs Club record each runner's bib number and stay in communication with the rest of the race organization. They play a crucial role in helping to ensure every runner is safe and on course.
 - id: austin-jarrow
-  name: Austin Jarrow
+  name: Austin-Jarrow
   url: https://www.austin-jarrow.com/
-  description: Local running shoe and gear store Austin Jarrow—located on Central Entrance in Duluth—has long served as a pillar of the Twin Ports running community. Its founders, Bill Austin and Jarrow Wahman, also founded several local trail races that are now part of the NMTC Spring and Fall Race Series. In decades of volunteering at trail races, they've played a huge role in the development of the local running scene.
+  description: Local running shoe and gear store Austin-Jarrow—located on Central Entrance in Duluth—has long served as a pillar of the Twin Ports running community. Its founders, Bill Austin and Jarrow Wahman, also founded several local trail races that are now part of the NMTC Spring and Fall Series. In decades of volunteering at trail races, they've played a huge role in the development of the local running scene.
 - id: bernicks
   name: Bernick's
   url: https://www.bernicks.com/
@@ -33,9 +33,9 @@
   url: https://magnoliacafecarlton.com/
   description: Magnolia Cafe offers a quick stop for coffee, espresso, ice cream, or a bite to eat. Magnolia is located right in Carlton, MN, making it a go-to spot for finishers and fans of the Voyageur 50 and Curnow Marathon who want to celebrate on race day.
 - id: magnum-trucking
-  name: Magnum Trucking
+  name: Magnum LTL Trucking
   url: https://magnumlog.com/
-  description: Magnum Trucking provides warehousing and logistics services, and manages a network of terminals throughout ten states—including one in Carlton, Minnesota, near the start/finish of the Voyageur 50 and the finish of the Curnow Marathon. Magnum makes it possible for NMTC to offer easy and reliable parking to Curnow runners who shuttle to the start, as well as family and friends who cheer them on to the finish.
+  description: Magnum LTL Trucking provides warehousing and logistics services, and manages a network of terminals throughout ten states—including one in Carlton, Minnesota, near the start/finish of the Voyageur 50 and the finish of the Curnow Marathon. Magnum makes it possible for NMTC to offer easy and reliable parking to Curnow runners who shuttle to the start, as well as family and friends who cheer them on to the finish.
 - id: perception-coaching
   name: Perception Coaching
   url: https://perceptioncoaching.org/
@@ -43,7 +43,7 @@
 - id: superone-foods
   name: SuperOne Foods
   url: https://www.superonefoods.com/
-  description: SuperOne Foods—headquartered locally in Hermantown, MN—operates 31 stores across Minnesota, Wisconsin, and Michigan. Runners who pause at Curnow and Voyageur aid station to replenish their glycogen stores with savory or sweet snacks have SuperOne to thank for those tasty—and sometimes even race-saving—treats.
+  description: SuperOne Foods—headquartered locally in Hermantown, MN—operates 33 stores across Minnesota, Wisconsin, and Michigan. Runners who pause at Curnow and Voyageur aid stations to replenish their glycogen stores with savory or sweet snacks have SuperOne to thank for those tasty—and sometimes even race-saving—treats.
 - id: wild-state-cider
   name: Wild State Cider
   url: https://wildstatecider.com/

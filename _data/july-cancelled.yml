@@ -12,3 +12,7 @@ curnow:
   2025:
     date: '2025-07-12'
     reason: wildfire smoke
+voyageur:
+  2020:
+    date: '2020-07-25'
+    reason: global pandemic

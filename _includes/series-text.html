@@ -1,0 +1,17 @@
+{%- comment -%}
+  Some of the Spring or Fall page: `include.text`, with its {words} filled in.
+  Links to other websites open in a new tab.
+{%- endcomment -%}
+{%- assign text_donate = site.pages | where: "permalink", "/donate" | first -%}
+{%- assign text_potluck = "a potluck" -%}
+{%- if series.potluck -%}{%- assign text_potluck = series.potluck | prepend: "a potluck at " -%}{%- endif -%}
+{%- assign text_season = page.season | capitalize -%}
+{%- assign text_page = page.url | remove: "/" -%}
+{%- assign series_text = include.text
+  | replace: "{season}", text_season
+  | replace: "{page}", text_page
+  | replace: "{potluck}", text_potluck
+  | replace: "{donate}", text_donate.button-url
+  | markdownify
+  | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' -%}
+{{- series_text -}}
