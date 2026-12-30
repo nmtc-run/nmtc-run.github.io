@@ -421,20 +421,22 @@ li { margin-bottom: 7px; }
 .stations { max-width: 700px; margin: 0; padding: 0; border-top: 3px solid var(--ink); font-family: var(--figures); list-style: none; }
 .stations li { --behind: #fff; border-bottom: 1px solid var(--rule); }
 .stations li:is(.active, :has(.summary:hover)) { --behind: var(--wash); background: var(--wash); }
-.stations .summary { display: grid; grid-template-columns: 40px 126px 22px 22px minmax(0, 1fr) 11px; gap: 3px 10px; align-items: center; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+.stations .summary { display: grid; grid-template-columns: 40px minmax(0, 1fr) 22px 22px; gap: 3px 10px; align-items: center; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
 .stations .miles { display: contents; }
 .stations .miles b { grid-area: 1 / 1; }
 .stations .miles > span { grid-area: 2 / 1; color: var(--muted); font-size: 16px; }
-.stations .as-name { grid-area: 1 / 2 / auto / 6; overflow: hidden; font: 700 17px/1.35 var(--sans); text-overflow: ellipsis; white-space: nowrap; }
+.stations .as-name { grid-area: 1 / 2 / auto / 5; margin-right: 21px; overflow: hidden; font: 700 17px/1.35 var(--sans); text-overflow: ellipsis; white-space: nowrap; }
 .stations .when { grid-area: 2 / 2; font-size: 16px; white-space: nowrap; }
+.stations .when + svg { grid-area: 2 / 3; }
+.stations .when + svg + svg { grid-area: 2 / 4; }
 .stations .none { color: var(--muted); }
-.stations .summary::after { content: ""; grid-area: 1 / 6; justify-self: end; width: 7px; height: 7px; margin-right: 2px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.stations .summary::after { content: ""; grid-area: 1 / 4; justify-self: center; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .stations .active .summary::after { transform: translateY(2px) rotate(-135deg); }
 :is(.stations, .stations-key) svg:not(.go-to-line *) { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .stations .yes { color: #1c7c3c; }
 .stations .no { color: var(--edge-line); }
 .stations .gap { stroke: var(--behind); stroke-width: 4.5; }  /* So that the slash stands out */
-.stations-key { display: flex; gap: 20px; margin: 0 0 10px; color: var(--muted); font-size: 16px; }
+.stations-key { display: flex; justify-content: flex-end; gap: 20px; max-width: 700px; margin: 0 0 10px; color: var(--muted); font-size: 16px; }
 .stations-key span { display: flex; align-items: center; gap: 7px; }
 .stations .more { display: none; padding: 2px 8px 16px 50px; }
 .stations .active .more { display: block; }
@@ -443,9 +445,10 @@ li { margin-bottom: 7px; }
 @media (min-width: 700px) {
   .stations .summary { grid-template-columns: 72px minmax(0, 1fr) 140px 22px 22px 14px; gap: 14px; padding: 11px 0; }
   .stations .miles { display: block; }
-  .stations .as-name { grid-area: auto; font-size: 19px; }
-  .stations .when { grid-area: auto; font-size: 17px; }
-  .stations .summary::after { grid-area: auto; }
+  .stations .as-name { grid-area: auto; margin-right: 0; font-size: 19px; }
+  .stations .when { font-size: 17px; }
+  .stations .summary > :is(.when, svg) { grid-area: auto; }
+  .stations .summary::after { grid-area: auto; justify-self: end; margin-right: 2px; }
   .stations .more { padding-left: 86px; }
 }
 .figures { display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 0 0 12px; }
