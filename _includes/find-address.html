@@ -1,0 +1,25 @@
+{%- comment -%}
+  GitHub Pages treats /curnow, /curnow/, and /Curnow as different addresses, and
+  shows the 404 page for all but the first. So the 404 page tidies the address,
+  and goes to it if it's one of the website's pages. Its section and anything
+  after a question mark are kept.
+{%- endcomment %}
+  <script>
+    (function () {
+      var pages = [
+        {%- for p in site.html_pages -%}
+          {%- unless p.url == '/404.html' or p.url == '/' -%}{{ p.url | jsonify }},{%- endunless -%}
+        {%- endfor -%}
+      ''];
+      function tidy(path) {
+        return path.toLowerCase().replace(/\/+/g, '/').replace(/[\s.,;:!?'")\]>\/]+$/, '')
+          .replace(/\/index\.html?$/, '').replace(/\.html?$/, '');
+      }
+      var asked;
+      try { asked = tidy(decodeURIComponent(location.pathname)); } catch (e) { return; }
+      var page = pages.filter(function (url) { return url && tidy(url) === asked; })[0];
+      if (!page || page === location.pathname) return;
+      document.documentElement.style.visibility = 'hidden';
+      location.replace(page + location.search + location.hash);
+    })();
+  </script>
