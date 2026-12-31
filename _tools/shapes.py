@@ -1,4 +1,5 @@
-# Writes _data/shapes/*.yml from the course routes. Run: python3 _handoff/shapes.py
+# Writes _data/shapes/curnow.yml and voyageur.yml from their routes. Racertron
+# writes the courses' own. Run: python3 _tools/shapes.py
 import time,json,math,re,sys,urllib.request,urllib.parse,pathlib
 from concurrent.futures import ThreadPoolExecutor
 HERE=pathlib.Path(__file__).resolve().parent; SITE=HERE.parent
@@ -62,7 +63,7 @@ def do(a):
                 time.sleep(2+2*t)
         c.write_text(json.dumps(e))
     return id,ls,d,e
-jobs=[(p.stem,p,61) for p in sorted((SITE/'assets/routes').glob('*.gpx'))]+[(r,SITE/f'assets/races/{r}.gpx',n) for r,n in(('curnow',181),('voyageur',241))]
+jobs=[(r,SITE/f'assets/races/{r}.gpx',n) for r,n in(('curnow',181),('voyageur',241))]
 c=(SITE/'_data/courses.yml').read_text()
 km=dict((i,float(k)) for i,k in re.findall(r'- id: (\S+)\n(?:  .*\n)*?  distance_km: ([\d.]+)',c))
 res={}

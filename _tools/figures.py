@@ -2,7 +2,7 @@
 each centered in the same width, so that columns of numbers line up. Libre
 Franklin has no such digits itself. Needs fontTools and brotli:
 
-    python3 _handoff/figures.py
+    python3 _tools/figures.py
 """
 from pathlib import Path
 

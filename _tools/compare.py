@@ -1,4 +1,4 @@
-# Compares two builds of the site. Run: python3 _handoff/compare.py <folder holding old/ and new/>
+# Compares two builds of the site. Run: python3 _tools/compare.py <folder holding old/ and new/>
 import re,html,collections,pathlib,sys
 B=pathlib.Path(sys.argv[1])
 def read(p):
