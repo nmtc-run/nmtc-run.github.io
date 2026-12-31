@@ -138,7 +138,7 @@ layout: default
     {% if race_off %}
     <p class="off">{% include cancelled.html reason=race_off.reason %}</p>
     {% elsif race_page.register_url %}
-    <div class="buttons with-icons"><a class="button" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>{% include icon-race-bib.html %}Ultrasignup</a></div>
+    <div class="buttons with-icons"><a class="button main" href="{{ race_page.register_url }}" target="_blank" rel="noopener" data-ultrasignup>{% include icon-race-bib.html %}Ultrasignup</a></div>
     {% elsif race_page.register_note %}
     {% assign note_end = race_page.register_note | slice: -1 %}
     <p class="notice"><strong>{{ race_page.register_note }}{% unless ".!?" contains note_end %}.{% endunless %}</strong> Please check back.</p>

@@ -222,8 +222,8 @@ li { margin-bottom: 7px; }
 .button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: var(--round); background: var(--tab); color: var(--ink); font: 700 17px/1.25 var(--sans); text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--tab-over); }
 /* The main thing to do on a page */
-:is(.words, .band) .button:not(.light), input.button { background: var(--ink); color: #fff; }
-:is(.words, .band) .button:not(.light):hover, input.button:hover { background: #3a4344; }
+:is(.words, .band) .button:not(.light), .button.main, input.button { background: var(--ink); color: #fff; }
+:is(.words, .band) .button:not(.light):hover, .button.main:hover, input.button:hover { background: #3a4344; }
 .button:disabled { opacity: .5; cursor: default; }
 .button img { width: 1em; height: 1em; filter: invert(1); }
 .button svg { width: 1em; height: 1em; fill: currentColor; }
