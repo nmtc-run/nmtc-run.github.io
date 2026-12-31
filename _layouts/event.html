@@ -118,7 +118,7 @@ layout: default
     {% endfor %}
     {% include added-sections.html pages=added_pages race=page.race after="race-day" %}
 
-    <h2 id="runner-support-during-the-race">Crew and drop bags</h2>
+    <h2 id="runner-support-during-the-race">Drop bags and crew access</h2>
     {% assign parts = "drop-bags,crew-access" | split: "," %}
     {% for id in parts %}
       {% include race-section.html race=page.race id=id %}

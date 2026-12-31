@@ -15,7 +15,8 @@
 
 - id: t-shirts
   title: T-shirt deadline
-  both: Register before {shirt_deadline} to guarantee a T-shirt.
+  both: |-
+    **Register before {shirt_deadline} to guarantee a T-shirt:** When you sign up early, you help us plan. We place our shirt order three weeks before race day, and you must register before then to guarantee yourself a shirt in your size.
   curnow:
   voyageur:
 - id: getting-to-the-start
@@ -26,16 +27,15 @@
 
     **Organize your own ride to the start:** The start area does not have a great deal of room for vehicle traffic. Help us avoid congestion. Have your driver clear the zone, rather than park and idle. Arrive early, or walk a bit rather than drive all the way in. 
 
-    **If you must leave a vehicle near the start line:** Do not park in the paved Lake Superior Zoo lot. [Fairmount Park’s gravel lot](https://maps.app.goo.gl/WEqZECgozhBCdiEw9) can fill up quickly; if you arrive late, plan to walk or run from further afield. You’re responsible for finding a way back to your vehicle after the race. 
+    **If you must leave a vehicle near the start line:** Do not park in the paved Lake Superior Zoo lot. The gravel lot at Fairmount Park [(72nd Avenue West & Grand Avenue, Duluth, MN 55807)](https://maps.app.goo.gl/WEqZECgozhBCdiEw9) can fill up quickly; if you arrive late, plan to walk or run from further afield. You’re responsible for finding a way back to your vehicle after the race. 
   voyageur: |-
-    **Address:** Carlton Munger Trailhead, 406 South Ave, Carlton, MN 55718
+    **Start/finish line:** Carlton Munger Trailhead [406 South Ave, Carlton, MN 55718](https://maps.app.goo.gl/WEqZECgozhBCdiEw9)
 
-    **GPS:** [46.66268, -92.42273](https://maps.app.goo.gl/WEqZECgozhBCdiEw9)
-
-    **Parking at start/finish:** Park at [Magnum LTL Trucking: 406 South Ave, Carlton, MN 55718](https://maps.app.goo.gl/kjTwfMr8rtzLrLYW8). Help us be a good neighbor by avoiding the public parking lot near the pavilion.
+    **Parking lot:** Lot at Magnum LTL Trucking [406 South Ave, Carlton, MN 55718](https://maps.app.goo.gl/kjTwfMr8rtzLrLYW8). Help us be a good neighbor by avoiding the public parking lot near the pavilion.
 - id: race-number-pick-up
   title: Bib pickup
-  both: Bib pickup happens on race morning. At the check-in table in the start area, we will assign and present you with your race number. We provide permanent markers, so you can write that number on your drop bags and place them in vehicles marked for each aid station. 
+  both: |-
+    **Bib pickup happens on race morning:** At the check-in table in the start area, we will assign and present you with your race number. We provide permanent markers, so you can write that number on your drop bags. 
   curnow:
   voyageur:
 - id: at-aid-stations
@@ -55,12 +55,15 @@
 - id: drop-bags
   title: Drop bags
   both: |-
-    * Refer to drop bag access locations in the [aid station](#aid-stations) chart.
-    * Keep your drop bags reasonable in size.
-    * Label bags with your name and race number. Unmarked bags may not be delivered.
-    * You may prep bags at home by affixing a piece of duct tape and writing your name in black permanent marker. Remember to add your race number after you get your bib.
-    * At the race start location, place your clearly marked bags by the signs for the aid station and the finish line, and we will deliver them to the appropriate place.
-    * We will return all drop bags to the finish line for pickup.
+    Refer to drop bag access locations in the [aid station](#aid-stations) chart. 
+    
+    Keep your drop bags reasonable in size. Label bags with your name and race number. Unmarked bags may not be delivered.
+    
+    You may prep bags at home by affixing a piece of duct tape and writing your name in black permanent marker. Remember to add your race number after you get your bib.
+    
+    At the race start location, place your clearly marked bags by the signs for the aid station and the finish line, and we will deliver them to the appropriate place.
+
+    We will return all drop bags to the finish line for pickup after your race.
   curnow:
   voyageur:
 - id: crew-access
@@ -70,9 +73,7 @@
 
     Some aid stations are designated *no crew*, which also means *no spectators*. We have to disqualify runners who ignore this rule. As the participant, you are responsible for your crew and fans understanding this limitation.
 
-    Runners, please warn your crew and fans to drive with care. Reduce vehicle traffic around aid stations by carpooling and parking as far away as your legs allow. Reserve parking spots near aid stations for medical, resupply, and other race vehicles.
-
-    Specifically:
+    Runners, please warn your crew and fans to drive with care. Reduce vehicle traffic around aid stations by carpooling and parking as far away as your legs allow. Reserve parking spots near aid stations for medical, resupply, and other race vehicles. Specifically:
 
     * **Hwy 210:** No crew, no spectators due to limited parking.
     * **Peterson's:** No crew, no spectators due to limited parking.
@@ -86,11 +87,11 @@
 
     **Trail markings:** Follow the hot orange pin flags with “NMTC” on them. If you don’t see one in about 0.1 miles, you are off course! Turns are marked with a series of pin flags a few feet apart on the side to which you’ll be turning—for example, a right-hand turn marked with three pin flags on the runner's right hand side. For more, see [course marking](/course-marking).
 
-    **Traffic warning:** Use care on bike paths and roads. Runners must yield to traffic when crossing roads! A race is just a run; a road crossing is life and death!
+    **Traffic warning:** Use care on bike paths and roads. Runners must yield to traffic when crossing roads. A race is just a run; a road crossing is life and death.
 
     **Footing warning:** The race is run primarily on rugged woodland singletrack with roots, rocks, and other potential hazards. Watch footing on the bridges; they can be slippery, especially when wet, and some may have boards missing.
 
-    **Drop policy:** If you are not continuing to the next aid station, don't go anywhere until you speak with a ham radio operator. Talking with an aid station volunteer is **not** sufficient! We will initiate Search and Rescue operations if we believe one of our runners is missing; please do your part to ensure we know you are safely departing the race course.
+    **Drop policy:** If you are not continuing to the next aid station, don't go anywhere until you speak with a ham radio operator. Talking with an aid station volunteer is **not** sufficient. We will initiate Search and Rescue operations if we believe one of our runners is missing; please do your part to ensure we know you are safely departing the race course.
 
     **Remember:** Whether you drop out or miss a cutoff or finish the race, you're playing your part in making this race day special for everyone—runners, volunteers, and spectators. Not everyone gets the chance—or gives themselves the chance—to put themselves out there. You did. Be proud. Be kind. And as always, be yourself.
   curnow:
@@ -98,7 +99,7 @@
 - id: registration
   title: Registration
   both: |-
-    Registration via Ultrasignup typically opens in March. In addition to the info on this page, runners should review the [race rules](/rules), and the [registration and refund policies](/registration). When you sign up early, you help us plan. We place our shirt order three weeks before race day, and you must register before then to guarantee yourself a shirt in your size.
+    **Rules and policies:** In addition to the info on this page, review the [race rules](/rules), and the [registration and refund policies](/registration). Registration via Ultrasignup typically opens in March.
 
     **Prerace communications:** Keep an eye out for emails from us sent via Ultrasignup. Updates may also appear on the [Facebook page](https://www.facebook.com/minnesotavoyageur).
   curnow:

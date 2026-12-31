@@ -18,15 +18,17 @@
   fall:
 - id: fun-events-and-competitive-racing
   title: The vibe
-  both: 'All ages and experience levels are well represented. The vibe is a lot like a neighborhood barbecue: a community gathering to meet old friends and make new ones. Test yourself against many of the area''s fastest trail runners, enjoy a fun run with friends, or both. It''s entirely up to you.'
+  both: 'All ages and experience levels are well represented. The vibe is a lot like a neighborhood barbecue: a community gathering to meet old friends and make new ones. Test yourself against many of the area''s fastest trail runners, enjoy a fun run with friends—or both.'
   spring:
   fall:
 - id: overall-standings
   title: Results and standings
   both: |-
-    We post [results](/results/{page}) and update the [standings](/standings/{page}) after each race, often the same day, and let runners know on the [NMTC Facebook page](https://www.facebook.com/295987053807192).
+    **Results:** We typically post race [results](/results/{page}) the day of the event and notify runners via the [NMTC Facebook page](https://www.facebook.com/295987053807192).
 
-    **Scoring:** At each race, the first man, woman, and nonbinary runner each earn 150 points, second place earns 149, and so on. Volunteers earn one point less than the last-place finisher in their gender category. We drop everyone's lowest score. Run or volunteer at every race to earn 25 bonus points.
+    **Current standings:** We update the [standings](/standings/{page}) after each race. The first-place runner in each gender category scores 150 points; second place earns 149, and so on. Volunteers earn points equal to what they would have earned, had they finished just after the last-place finisher. 
+
+    **Final standings:** At the end of the season, we drop everyone’s lowest score. It’s our way of giving folks a pass for missing a race. That said, if you run or volunteer at every race, you will earn 25 bonus points. It’s an incentive to [always show up](/fennessey-award). 
 
     **Photos:** Photos are often uploaded to the [NMTC Facebook page](https://www.facebook.com/runnmtc).
   spring:
@@ -50,7 +52,7 @@
 
     **Runner safety:** Series races are designed to avoid road crossings (one counterexample: runners share driving lanes with neighborhood auto traffic during a brief portion of Spirit Mountain, our Spring road race). As always, many of our race courses feature rugged woodland singletrack with roots, rocks, and other potential hazards. Watch footing on the bridges; they can be slippery, especially when wet, and some may have boards missing.
 
-    **Cupless:** NMTC races are cup-free races. We supply water at the start/finish line of every race, but you must bring your own cup.
+    **Cupless:** NMTC races are cup-free races. We supply water at the start/finish line of every race, but you must bring your own drinking vessel.
   spring:
   fall:
 - id: volunteer-opportunities
