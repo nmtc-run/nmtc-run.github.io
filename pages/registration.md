@@ -2,11 +2,13 @@
 # Edit this page here or in Racertron, whichever is easier. Racertron keeps
 # both sides' changes. The text can't have web page code, but the website
 # fills in these words: {button}, {sign_ups}, {facebook}, {awardees}, and {series_races}.
-title: Registration Policies
-description: NMTC policies and procedures.
+title: Policies
+description: NMTC's race registration and website privacy policies.
 layout: article
 permalink: /registration
 ---
+
+# Race registration policies
 
 ## Refund policy
 
@@ -24,3 +26,17 @@ We wish our events to be places where all runners are able to compete as who the
 ## Finisher swag deadline
 
 When you register via Ultrasignup, you may see a T-shirt size option. Because we must order finisher swag three weeks in advance of race day, we cannot guarantee finisher shirts for runners who wait to register until after we place the order. This policy aligns with NMTC's nonprofit mission to keep our expenses as low as possible in order to keep your entry fees as low as possible.
+
+# Website privacy policies
+
+## Contact form
+
+The [contact form](/contact) sends your name, email address, and message to NMTC's volunteers through Google, which also checks that you're not a robot. We use them only to reply to you.
+
+## This website
+
+We use Google Analytics, which relies on cookies, to see which pages and races interest people. We don't use it to show ads or to identify anyone. See [how Google uses this information](https://policies.google.com/technologies/partner-sites).
+
+## Other websites
+
+Registration, donations, and volunteer sign-ups happen on other websites, such as Ultrasignup and PayPal, which have their own privacy policies. So do OpenStreetMap and the US Geological Survey, which provide the street and satellite views on our maps.

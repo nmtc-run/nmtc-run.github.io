@@ -46,7 +46,7 @@ sitemap: false
 {"t": "Crew", "k": "Page", "u": "/crew", "w": "help"},
 {"t": "About NMTC", "k": "Page", "u": "/about", "w": "our mission and committee"},
 {"t": "Contact", "k": "Page", "u": "/contact", "w": "send us a message email"},
-{"t": "Registration policy", "k": "Page", "u": "/registration", "w": "refund transgender swag"},
+{"t": "Policies", "k": "Page", "u": "/registration", "w": "registration refund transgender swag privacy cookies"},
 {"t": "Race rules", "k": "Page", "u": "/rules", "w": "trail etiquette"},
 {"t": "Course marking", "k": "Page", "u": "/course-marking", "w": "flags arrows"},
 {"t": "Waiver form", "k": "Page", "u": "/waiver", "w": "download"}

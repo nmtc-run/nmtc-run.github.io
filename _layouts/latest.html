@@ -1,7 +1,8 @@
 {%- comment -%}
   /results and /standings, which only send people on to the newest ones. The
   menu links straight there, so these are for old links and bookmarks. A year
-  or gender in the address goes along.
+  or gender in the address goes along, and so does the website a visitor came
+  from, or Google Analytics would think it was this one.
 {%- endcomment -%}
 {%- include latest.html -%}
 {%- assign to = latest_results -%}
@@ -13,7 +14,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} - NMTC</title>
   <link rel="canonical" href="{{ site.url }}{{ to }}">
-  <script>location.replace('{{ to }}' + location.search + location.hash);</script>
+  <script>
+    try {
+      if (document.referrer && new URL(document.referrer).host !== location.host) {
+        sessionStorage.setItem('came-from', document.referrer);
+      }
+    } catch (e) {}
+    location.replace('{{ to }}' + location.search + location.hash);
+  </script>
   <noscript><meta http-equiv="refresh" content="0; url={{ to }}"></noscript>
   <meta name="robots" content="noindex">
 </head>
