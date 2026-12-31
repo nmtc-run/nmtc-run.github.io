@@ -19,20 +19,14 @@
   curnow:
   voyageur:
 - id: getting-to-the-start
-  title: Getting to the start
+  title: Getting to the start line
   both:
   curnow: |-
-    **Bus from finish area:** When you park at the finish, your car is ready and waiting when you finish. Park near the Munger Trailhead at Magnum LTL Trucking in Carlton, MN. Buses depart at 4:45 AM and arrive in plenty of time for check-in and bib pickup.
+    **Bus from finish area:** We recommend all runners bus from the finish area. Park near the Munger Trailhead at Magnum LTL Trucking, [406 South Ave, Carlton, MN 55718](https://maps.app.goo.gl/dtaecq7rvTo44A5V6). Buses depart at 4:45 AM, so runners have plenty of time for check-in and bib pickup.
 
-    * **Finish Address:** 406 South Ave, Carlton, MN 55718
-    * **GPS:** [46.6620848, -92.4205273](https://maps.app.goo.gl/dtaecq7rvTo44A5V6)
+    **Organize your own ride to the start:** The start area does not have a great deal of room for vehicle traffic. Help us avoid congestion. Have your driver clear the zone, rather than park and idle. Arrive early, or walk a bit rather than drive all the way in. 
 
-    **Parking at start:**
-
-    Runners are encouraged to take advantage of the bus from the finish. If you must leave a vehicle at the start, know that the Fairmount Park gravel parking lot can fill quickly; if you arrive late, plan to walk or run from further afield. Do **not** park in the adjacent Lake Superior Zoo lot. Runners are responsible for finding a way back to their vehicles after the race.
-
-    * **Start Address:** 7210 Fremont St, Duluth, MN 55807
-    * **GPS:** [46.7264351, -92.1902315](https://maps.app.goo.gl/D8NzRvwSxxSKiKqY7)
+    **If you must leave a vehicle near the start line:** Do not park in the paved Lake Superior Zoo lot. [Fairmount Park’s gravel lot](https://maps.app.goo.gl/WEqZECgozhBCdiEw9) can fill up quickly; if you arrive late, plan to walk or run from further afield. You’re responsible for finding a way back to your vehicle after the race. 
   voyageur: |-
     **Address:** Carlton Munger Trailhead, 406 South Ave, Carlton, MN 55718
 
@@ -41,7 +35,7 @@
     **Parking at start/finish:** Park at [Magnum LTL Trucking: 406 South Ave, Carlton, MN 55718](https://maps.app.goo.gl/kjTwfMr8rtzLrLYW8). Help us be a good neighbor by avoiding the public parking lot near the pavilion.
 - id: race-number-pick-up
   title: Bib pickup
-  both: Everything happens on race morning in the start area. At the check-in desk, we will assign and present you with your race number.
+  both: Bib pickup happens on race morning. At the check-in table in the start area, we will assign and present you with your race number. We provide permanent markers, so you can write that number on your drop bags and place them in vehicles marked for each aid station. 
   curnow:
   voyageur:
 - id: at-aid-stations
