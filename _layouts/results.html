@@ -65,6 +65,7 @@ layout: default
   {% if page.view == "standings" %}
   <p class="scoring" hidden>We drop everyone's [lowest score]. Run or volunteer at every race to earn 25 bonus points.</p>
   {% endif %}
+  {% if site.data.runner-pages.show %}<p class="scoring" hidden>Select a name to see all of that runner's {% if page.view %}Spring and Fall{% else %}Curnow and Voyageur{% endif %} results.</p>{% endif %}
   <div class="buttons under-table">
     <button type="button" class="button" id="more" hidden></button>
     <button type="button" class="button" id="all" hidden></button>
@@ -110,4 +111,5 @@ layout: default
     clubs: [{{ page.fiveHundredMiles | default: 0 }}, {{ page.thousandMiles | default: "Infinity" }}]
   };
 </script>
+<script src="/assets/js/finishes.js?v={{ built }}"></script>
 <script src="/assets/js/results.js?v={{ built }}"></script>

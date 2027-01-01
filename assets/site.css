@@ -620,6 +620,13 @@ textarea { min-height: 180px; }
 .results td.name { max-width: 0; }
 .results .name small { display: block; white-space: normal; color: var(--muted); font-size: 15px; font-weight: 400; }
 .results:not(.wide) .name { width: 100%; }
+/* A name leads to all of that runner's results. It looks like one only when pointed at, since there are so many */
+:is(.results .name, .who) a { padding: 8px 0; text-decoration: none; }
+:is(.results .name, .who) a:hover { text-decoration: underline; }
+.runs .minor { white-space: nowrap; }
+.runs td.name { max-width: none; overflow: visible; white-space: normal; }
+.phone-only { display: none; }
+.results .name small.phone-only { display: none; }
 #results .among { white-space: nowrap; }
 #results td { vertical-align: top; }
 .results.wide td.name { max-width: 240px; }
@@ -844,12 +851,16 @@ textarea { min-height: 180px; }
   .schedule :is(.open, .next-up) { font-size: 17px; }
   .tools #search { flex: 1; width: auto; min-width: 0; }
   .take { display: none; }
-  .results .minor { display: none; }
+  .results .minor, .wide-only { display: none; }
+  .phone-only { display: inline; }
+  .results .name small.phone-only { display: block; }
+  .all-results { margin: 0; padding: 2px 0 14px 40px; font-size: 16px; }
   #results .place { width: 1px; min-width: 0; padding-right: 13px; }
   #results.wide th:last-child button::after { position: absolute; }
   #results:not(.wide) .n:not(.place) { padding-right: 0; }
   #results .name { padding-right: 8px; }
   #results .among { padding-right: 10px; }
+  #results.runs .n.gp { padding-right: 16px; }
   .results .name { min-width: 0; }
   .results.wide td.name { max-width: 0; }
   #results .name { width: 100%; }

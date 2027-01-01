@@ -4,6 +4,7 @@
  * /results/voyageur?year=2026&gender=W, so any of it can be shared.
  */
 (async function () {
+  const {clock, readFinishes, runnerPage} = FINISHES;
   const RECORD_AGES = [
     ['Open', 0, 999], ['U17', 1, 17], ['18-29', 18, 29], ['30-39', 30, 39],
     ['40-49', 40, 49], ['50-59', 50, 59], ['60-69', 60, 69], ['70+', 70, 999]
@@ -49,19 +50,6 @@
     const reply = await fetch(path + '?v=' + RESULTS.built);
     if (!reply.ok) throw new Error(path + ': ' + reply.status);
     return reply.json();
-  }
-
-  function clock(ms) {
-    if (ms === null || ms === undefined || ms === '') return '';
-    const all = Math.floor(ms / 1000);
-    const two = (n) => String(n).padStart(2, '0');
-    const hours = Math.floor(all / 3600), minutes = Math.floor(all / 60) % 60;
-    return (hours ? hours + ':' + two(minutes) : minutes) + ':' + two(all % 60);
-  }
-
-  function seconds(time) {
-    const [h, m, s] = time.split(':').map(Number);
-    return h * 3600 + m * 60 + s;
   }
 
   /* ── The years, and which races have them ── */
@@ -154,27 +142,6 @@
     sort: (row) => (placeAmong(row) || Infinity) * 3 + 'MWX'.indexOf(row.gender || row.Gender)
   };
   const placeAmong = (row) => row.genderPlace || row.gender_place || row.Place;
-
-  /* Every finish, oldest year first, with its gender place and the runner's
-     number of finishes by then. */
-  function readFinishes(all) {
-    const results = [], finishes = {};
-    Object.keys(all).sort().forEach((of) => {
-      const genders = {};
-      all[of].map((row) => ({
-        ...row, year: Number(of), place: Number(row.place), age: Number(row.age) || ''
-      })).sort((a, b) => a.place - b.place).forEach((row) => {
-        row.name = ((row.first || '') + ' ' + (row.last || '')).trim();
-        // person is only there to tell apart two people with the same name
-        row.runner = row.name.toLowerCase() + ' ' + (row.person || 0);
-        row.genderPlace = genders[row.gender] = (genders[row.gender] || 0) + 1;
-        row.finishNumber = finishes[row.runner] = (finishes[row.runner] || 0) + 1;
-        row.seconds = seconds(row.time);
-        results.push(row);
-      });
-    });
-    return results;
-  }
 
   async function load() {
     rows = [];
@@ -312,7 +279,7 @@
             button.type = 'button';
             button.setAttribute('aria-expanded', 'false');
             cell.replaceChildren(button);
-          }
+          } else cell.replaceChildren(nameOf(cell.textContent, row.person));
           const more = small(row);
           if (more) cell.append(make('small', more));
         }
@@ -338,8 +305,16 @@
     if (!rows.length) showTools(false);
     get('filter').classList.toggle('on', gender !== 'All' || get('search').value.trim() !== '');
     document.querySelector('.take').hidden = !shown.length;
-    const scoring = document.querySelector('.scoring');
-    if (scoring) scoring.hidden = !shown.length;
+    document.querySelectorAll('.scoring').forEach((note) => { note.hidden = !shown.length; });
+  }
+
+  /* A name, as a link to that runner's page if they have one. */
+  function nameOf(name, person, text) {
+    const to = runnerPage(isSeries(race) ? 'series' : 'curnow-voyageur', name, person);
+    if (!to) return document.createTextNode(text || name);
+    const link = make('a', text || name);
+    link.href = to;
+    return link;
   }
 
   /* A runner's points from each race, under their row in the standings. */
@@ -361,6 +336,11 @@
       points.append(pair);
     });
     cell.append(points);
+    if (runnerPage('series', row.Name)) {
+      const all = make('p', undefined, 'all-results');
+      all.append(nameOf(row.Name, 0, 'All results'));
+      cell.append(all);
+    }
     const more = make('tr', undefined, 'scores-row');
     more.append(cell);
     line.after(more);
@@ -539,9 +519,13 @@
     lines.forEach((cells, i) => {
       const line = make('tr', undefined, i < atFirst ? '' : 'later');
       cells.forEach((cell) => {
-        const item = make('td', Array.isArray(cell) ? cell[0] : cell);
-        if (Array.isArray(cell) || titles[line.cells.length] === 'Name') item.className = 'who';
-        if (Array.isArray(cell)) item.append(make('small', cell[1]));
+        // A runner is [name, person, small print]
+        const item = make('td', Array.isArray(cell) ? undefined : cell);
+        if (Array.isArray(cell)) {
+          item.className = 'who';
+          item.append(nameOf(cell[0], cell[1]));
+          if (cell[2]) item.append(make('small', cell[2]));
+        }
         line.append(item);
       });
       // A year without a race has only one thing to say
@@ -582,7 +566,7 @@
       RECORD_AGES.map(([category, from, to]) => [category, ...best(
         counted.filter((row) => row.age >= from && row.age <= to),
         (row, found) => row.seconds < found.seconds
-      ).map((row) => (row ? [row.name, row.time + ' (' + row.year + ')'] : ''))]));
+      ).map((row) => (row ? [row.name, row.person, row.time + ' (' + row.year + ')'] : ''))]));
     const held = [...new Set([...events.map((row) => row.year), ...offYears(race).map(Number)])]
       .sort((a, b) => b - a);
     drawSmall('champions', ['Year', 'Men', 'Women', 'Nonbinary'],
@@ -590,7 +574,7 @@
         ? [of, cancelledText(RESULTS.cancelled[race][of].reason)] : [of, ...best(
         events.filter((row) => row.year === of),
         (row, found) => row.place < found.place
-      ).map((row) => (row ? [row.name, row.time] : ''))]), AT_FIRST);
+      ).map((row) => (row ? [row.name, row.person, row.time] : ''))]), AT_FIRST);
     drawClub('fiveHundred', RESULTS.clubs[0], RESULTS.clubs[1]);
     drawClub('thousand', RESULTS.clubs[1], Infinity);
   }
@@ -607,7 +591,7 @@
       .sort((a, b) => b.count - a.count || b.last.year - a.last.year
         || a.first.year - b.first.year)
       .map(({count, first, last}) => [
-        last.name, count + ' (' + first.year + ' - ' + last.year + ')'
+        [last.name, last.person], count + ' (' + first.year + ' - ' + last.year + ')'
       ]), AT_FIRST);
   }
 

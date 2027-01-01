@@ -1,0 +1,11 @@
+# The page each runner has, which their name in the results leads to. It's
+# one page for Curnow and Voyageur, and another for the Spring and Fall Series.
+#
+# To turn all of them off, change show to false. Names are then plain text.
+show: true
+
+# Runners without a page, spelled as they are in the results, such as:
+#   - Sam Example
+# They stay in the results, but their name isn't a link. Anyone can read this
+# file, so don't say why.
+without: []

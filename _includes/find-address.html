@@ -19,6 +19,7 @@
       try { asked = tidy(decodeURIComponent(location.pathname)); } catch (e) { return; }
       var page = pages.filter(function (url) { return url && tidy(url) === asked; })[0];
       if (!page || page === location.pathname) return;
+      window['ga-disable-G-BJHHS843FX'] = true;  // They're not staying, and a runner's name isn't for Google
       document.documentElement.style.visibility = 'hidden';
       location.replace(page + location.search + location.hash);
     })();
