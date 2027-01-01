@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- comment -%}
+  Finds a runner's page by name. Nothing links here yet, and the search box at
+  the top of every page doesn't know of it: the owner wants it kept out of
+  sight for now. Like the runners' pages, it stays out of search engines and
+  Google Analytics, and what someone types is never sent anywhere.
+{%- endcomment -%}
+<div class="band"><div>
+  <h1>{{ page.title }}</h1>
+</div></div>
+<div class="page results-page">
+  {% if site.data.runner-pages.show %}
+  <input type="search" id="who" placeholder="Name" aria-label="Runner's name" autocomplete="off" spellcheck="false">
+  <p id="count" role="status"></p>
+  <ul class="found" id="found"></ul>
+  <noscript><p>Finding a runner needs JavaScript, which is turned off in your browser.</p></noscript>
+  <div class="prose">{% include page-text.html %}</div>
+  {% else %}
+  <p>Runners' pages are turned off.</p>
+  {% endif %}
+</div>
+{% assign built = site.time | date: "%s" %}
+{% if site.data.runner-pages.show %}
+<script>
+  const RUNNERS = {built: '{{ built }}', dates: {{ site.data.july-dates | jsonify }}};
+</script>
+<script src="/assets/js/finishes.js?v={{ built }}"></script>
+<script src="/assets/js/runners.js?v={{ built }}"></script>
+{% endif %}

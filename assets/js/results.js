@@ -4,7 +4,7 @@
  * /results/voyageur?year=2026&gender=W, so any of it can be shared.
  */
 (async function () {
-  const {clock, readFinishes, runnerPage} = FINISHES;
+  const {clock, dated, readFinishes, runnerPage} = FINISHES;
   const RECORD_AGES = [
     ['Open', 0, 999], ['U17', 1, 17], ['18-29', 18, 29], ['30-39', 30, 39],
     ['40-49', 40, 49], ['50-59', 50, 59], ['60-69', 60, 69], ['70+', 70, 999]
@@ -378,12 +378,6 @@
     const about = [year === 'All' ? '' : year,
       view === 'races' && course !== 'All' ? course : NAMES[race]].filter(Boolean).join(' ');
     return 'No results for ' + about + '.';
-  }
-
-  /* "25 Jul 2026" */
-  function dated(day) {
-    return [{day: 'numeric'}, {month: 'short'}, {year: 'numeric'}]
-      .map((part) => dayOf(day.slice(0, 10), part)).join(' ');
   }
 
   /* Under the title: "25 Jul 2026 • 163 finishers". */

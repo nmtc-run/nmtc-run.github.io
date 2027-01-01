@@ -1,7 +1,7 @@
 ---
 ---
-/* What the results pages and the runners' pages both need, so that a time,
- * a place, or who's who can't differ between them.
+/* What the results pages, the runners' pages, and the page that finds them all
+ * need, so that a time, a place, or who's who can't differ between them.
  */
 const FINISHES = (function () {
   // From _data/runner-pages.yml
@@ -20,6 +20,12 @@ const FINISHES = (function () {
   function seconds(time) {
     const [h, m, s] = time.split(':').map(Number);
     return h * 3600 + m * 60 + s;
+  }
+
+  /* "25 Jul 2026" */
+  function dated(day) {
+    return [{day: 'numeric'}, {month: 'short'}, {year: 'numeric'}]
+      .map((part) => dayOf(day.slice(0, 10), part)).join(' ');
   }
 
   /* Who a result belongs to. person is only there to tell apart two people
@@ -55,5 +61,66 @@ const FINISHES = (function () {
     return '/runner/' + races + '#' + who;
   }
 
-  return {clock, seconds, runnerOf, readFinishes, runnerPage};
+  /* ── Everyone's results, for the runners' pages ── */
+
+  const NAMES = {curnow: 'Curnow', voyageur: 'Voyageur'};
+  const ABOUT = {'curnow-voyageur': 'Curnow and Voyageur', series: 'Spring and Fall Series'};
+
+  async function read(path, built) {
+    const reply = await fetch(path + '?v=' + built);
+    if (!reply.ok) throw new Error(path + ': ' + reply.status);
+    return reply.json();
+  }
+
+  async function readJuly({built, dates}) {
+    const races = Object.keys(NAMES);
+    const files = await Promise.all(races.map((race) => read('/results/' + race + '.json', built)));
+    return files.flatMap((file, i) => readFinishes(file).map((row) => ({
+      runner: row.runner, name: row.name, person: row.person, year: row.year, place: row.place,
+      among: row.gender + row.genderPlace, time: row.time, volunteer: false,
+      day: (dates[races[i]] || {})[row.year] || '',
+      race: NAMES[races[i]], page: '/results/' + races[i] + '?year=' + row.year
+    })));
+  }
+
+  async function readSeries({built}) {
+    const all = await Promise.all(['spring-series', 'fall-series'].map(async (series) => {
+      const years = await read('/results/' + series + '/years.json', built);
+      const files = await Promise.all(years.map((year) => read('/results/' + series + '/' + year + '.json', built)));
+      return files.flatMap((file, i) => file.results.map((row) => ({
+        runner: runnerOf(row.name), name: row.name, year: years[i],
+        place: row.volunteer ? '' : row.place, among: row.volunteer ? '' : row.gender + row.gender_place,
+        time: row.volunteer ? 'Volunteered' : clock(row.time), volunteer: Boolean(row.volunteer),
+        day: row.date.slice(0, 10), race: row.course,
+        page: '/results/' + series + '?' + new URLSearchParams({year: years[i], course: row.course})
+      })));
+    }));
+    return all.flat();
+  }
+
+  /* Every result of everyone in those races, newest first. page has when the
+     site was built, and the days Curnow and Voyageur were run. */
+  async function readRunners(races, page) {
+    const rows = await (races === 'series' ? readSeries(page) : readJuly(page));
+    // A few early races' days aren't known
+    const when = (row) => row.day || row.year + '-07';
+    return rows.sort((a, b) => (when(a) < when(b) ? 1 : when(a) > when(b) ? -1 : 0));
+  }
+
+  const plural = (number, one, many) => number.toLocaleString('en-US') + '\u00a0' + (number === 1 ? one : many);
+
+  /* "Curnow and Voyageur, 2006 to 2018: 12 finishes" */
+  function sumUp(races, rows) {
+    const years = rows.map((row) => row.year);
+    const first = Math.min(...years), last = Math.max(...years);
+    const ran = rows.filter((row) => !row.volunteer).length, helped = rows.length - ran;
+    const parts = [
+      ran ? plural(ran, 'finish', 'finishes') : '',
+      helped ? 'volunteered at ' + plural(helped, 'race', 'races') : ''
+    ];
+    return ABOUT[races] + ', ' + first + (last > first ? ' to ' + last : '') + ': '
+      + parts.filter(Boolean).join(' and ');
+  }
+
+  return {ABOUT, clock, dated, runnerOf, readFinishes, runnerPage, readRunners, sumUp};
 })();

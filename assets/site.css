@@ -624,7 +624,23 @@ textarea { min-height: 180px; }
 :is(.results .name, .who) a { padding: 8px 0; text-decoration: none; }
 :is(.results .name, .who) a:hover { text-decoration: underline; }
 .runs .minor { white-space: nowrap; }
+.runs tbody tr { cursor: pointer; }
+.runs tbody tr:hover .name a { text-decoration: underline; }
 .runs td.name { max-width: none; overflow: visible; white-space: normal; }
+/* "Shelly Thompson - Hawk Ridge", once the longest of them all fits on a line */
+.whose { display: none; }
+@media (min-width: 800px) {
+  .whose { display: inline; }
+  .results-page:not(.wide) .one-runner { max-width: 740px; }
+}
+/* The runners found, each with what their page has */
+#who { max-width: 420px; }
+#who + p { margin: 14px 0 6px; }
+.found { max-width: 700px; margin: 0; padding: 0; list-style: none; }
+.found li { margin: 0; border-bottom: 1px solid var(--rule); }
+.found a { display: block; padding: 10px 0; text-decoration: none; }
+.found a:hover b { text-decoration: underline; }
+.found small { display: block; color: var(--muted); font-size: 15px; }
 .phone-only { display: none; }
 .results .name small.phone-only { display: none; }
 #results .among { white-space: nowrap; }
@@ -860,7 +876,6 @@ textarea { min-height: 180px; }
   #results:not(.wide) .n:not(.place) { padding-right: 0; }
   #results .name { padding-right: 8px; }
   #results .among { padding-right: 10px; }
-  #results.runs .n.gp { padding-right: 16px; }
   .results .name { min-width: 0; }
   .results.wide td.name { max-width: 0; }
   #results .name { width: 100%; }

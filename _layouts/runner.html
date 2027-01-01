@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}
   One runner's results, which a name in the results leads to. One page does for
   everyone: the name is at the end of the address, and runner.js fills it in.
-  It shows nothing that isn't in the results, and leaves out ages and genders.
+  It shows nothing that isn't in the results, and leaves out ages.
   Curnow and Voyageur are never mixed with the series, whose results have only
   names, so two people with the same name can't be told apart.
   head.html keeps these pages out of search engines and Google Analytics.
@@ -14,7 +14,7 @@ layout: default
   <p class="lead" id="count" role="status"></p>
 </div></div>
 <div class="page results-page">
-  <div class="table"><table class="results runs" id="results"></table></div>
+  <div class="table one-runner"><table class="results runs" id="results"></table></div>
   <p id="none" hidden></p>
   <noscript><p>Results need JavaScript, which is turned off in your browser.</p></noscript>
   <div class="prose">{% include page-text.html %}</div>
@@ -22,7 +22,7 @@ layout: default
 {% assign built = site.time | date: "%s" %}
 <script>
   const RUNNER = {
-    races: {{ page.races | jsonify }}, about: {{ page.about | jsonify }}, title: {{ page.title | jsonify }}, built: '{{ built }}',
+    races: {{ page.races | jsonify }}, title: {{ page.title | jsonify }}, built: '{{ built }}',
     // The day each Curnow and Voyageur was run, by year
     dates: {{ site.data.july-dates | jsonify }}
   };

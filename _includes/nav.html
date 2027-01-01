@@ -22,7 +22,7 @@
         {%- unless group.page -%}{%- continue -%}{%- endunless -%}
         {%- assign group_here = false -%}
         {%- if page.url == group.page -%}{%- assign group_here = true -%}{%- endif -%}
-        {%- if page.layout == 'runner' and group.page == '/results' -%}{%- assign group_here = true -%}{%- endif -%}
+        {%- if page.layout contains 'runner' and group.page == '/results' -%}{%- assign group_here = true -%}{%- endif -%}
         {%- capture list -%}
           {%- for item in group.items -%}
             {%- assign here = false -%}

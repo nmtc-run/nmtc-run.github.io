@@ -25,7 +25,7 @@
     {%- break -%}
   {%- endif -%}
 {%- endfor -%}
-{%- if page.layout == 'results' or page.layout == 'runner' -%}{%- assign bar_name = 'Results' -%}{%- endif -%}
+{%- if page.layout == 'results' or page.layout contains 'runner' -%}{%- assign bar_name = 'Results' -%}{%- endif -%}
 {%- if page.layout == 'results' and page.view == 'standings' -%}{%- assign bar_name = 'Standings' -%}{%- endif -%}
 {%- if page.layout == 'course' and bar_color -%}
 <a class="logo-word" href="{{ bar_event.page }}" aria-label="{{ bar_event.slug }}">{% include race-logo.html part="word" name=bar_name %}</a>

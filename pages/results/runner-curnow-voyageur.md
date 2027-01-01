@@ -1,7 +1,6 @@
 ---
 layout: runner
 races: curnow-voyageur
-about: Curnow and Voyageur
 title: Runner Results
 description: Every Curnow and Voyageur finish of one runner.
 permalink: /runner/curnow-voyageur

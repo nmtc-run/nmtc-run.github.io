@@ -1,7 +1,6 @@
 ---
 layout: runner
 races: series
-about: Spring and Fall Series
 title: Runner Results
 description: Every Spring and Fall Series race of one runner.
 permalink: /runner/series
