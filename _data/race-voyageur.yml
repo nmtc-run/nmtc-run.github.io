@@ -118,7 +118,7 @@ aid_stations:
     drop_bags: false
     map_color: '#f9a825'
     gps: 46.6538, -92.37318
-    parking:
+    parking: Visitors should display their Minnesota State Park vehicle permit and park in the main lot near the River Inn / Visitor Center.
   - name: 'Finish: Carlton Munger Trailhead'
     miles: 50.0
     cutoff: 8:00 PM

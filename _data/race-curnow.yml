@@ -59,7 +59,7 @@ aid_stations:
     drop_bags: false
     map_color: '#c2185b'
     gps: 46.69069, -92.27712
-    parking:
+    parking: For the safety of our runners, prevent crowding. Park on the road and spectate from the designated area at aid station or further down the trail toward the bridge.
   - name: Hwy 210 (water only)
     miles: 10.2
     cutoff:
@@ -68,7 +68,7 @@ aid_stations:
     drop_bags: false
     map_color: '#0288d1'
     gps: 46.67367, -92.29232
-    parking:
+    parking: No crew, no spectators allowed due to limited parking.
   - name: Peterson's
     miles: 16.8
     cutoff: 12:30 PM
@@ -77,7 +77,7 @@ aid_stations:
     drop_bags: true
     map_color: '#673ab7'
     gps: 46.67616, -92.33634
-    parking:
+    parking: No crew, no spectators allowed due to limited parking.
   - name: Jay Cooke
     miles: 23.0
     cutoff: 2:40 PM
@@ -86,7 +86,7 @@ aid_stations:
     drop_bags: false
     map_color: '#f9a825'
     gps: 46.6538, -92.37318
-    parking:
+    parking: Visitors should display their Minnesota State Park vehicle permit and park in the main lot near the River Inn / Visitor Center.
   - name: 'Finish: Munger Trailhead'
     miles: 26.2
     cutoff: 4:00 PM
