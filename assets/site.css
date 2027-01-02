@@ -535,8 +535,13 @@ textarea { min-height: 180px; }
 .results-band .seg > .on::before, .results-band .seg > .on + *::before { display: none; }
 :is(.results-band .seg, .pick) > .on { background: color-mix(in srgb, var(--color) 82%, #000); }
 #year { width: auto; padding-left: 16px; border: 0; border-radius: var(--round-big); box-shadow: var(--soft-edge); font-size: 18px; font-weight: 600; }
-.results-title { grid-column: 1 / -1; margin-top: 24px; }
+.results-title { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-top: 24px; }
 .results-title p { min-height: 1.5em; margin: 4px 0 0; font-size: 18px; }
+/* The race's page, and its series' page: beside the title, and a menu on a phone */
+.about-race { display: flex; gap: 10px; }
+.about-race a { padding: 11px 16px; border-radius: var(--round); background: #fff; box-shadow: var(--soft-edge); font-weight: 600; line-height: 1.25; text-decoration: none; white-space: nowrap; }
+.about-race a:hover { background: var(--tab); }
+#about { display: none; }
 #season { min-height: 61px; }
 /* All of the Fall Series fits on a laptop */
 @media (min-width: 861px) { #season:not(.folded) :is(a, span) { padding-inline: 8px; } #season:not(.folded) > div { margin-left: 4px; } #season:not(.folded) a[aria-current]::after { right: 6px; left: 6px; } }
@@ -575,11 +580,12 @@ textarea { min-height: 180px; }
 #others svg { flex: none; width: 12px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 #others-list [aria-current] { background: var(--tab); }
 #others-list [aria-current]::after { display: none; }
-#others-list { position: absolute; top: 56px; min-width: 230px; max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); margin: 0; padding: 8px; overflow-y: auto; border-radius: var(--round-big); background: #fff; box-shadow: 0 6px 24px #1f242540; list-style: none; }
-#others-list li { margin: 0; }
-#others-list :is(a, span) { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 9px 12px; }
+.menu-list { position: absolute; top: 56px; min-width: 230px; max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); margin: 0; padding: 8px; overflow-y: auto; border-radius: var(--round-big); background: #fff; box-shadow: 0 6px 24px #1f242540; list-style: none; }
+.menu-list li { margin: 0; }
+.menu-list :is(a, span) { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 9px 12px; }
 #others-list small { white-space: nowrap; }
 #others-list small { margin: 0; color: #6b7371; font-size: 16px; font-weight: 400; }
+#about-list { right: 12px; min-width: 200px; }
 .tools { flex: 1 0 100%; display: flex; min-width: 0; gap: 10px; padding: 3px var(--edge) 13px; }
 .tools #search { width: 290px; height: 46px; }
 .tools select { flex: none; width: auto; font-weight: 600; }
@@ -823,11 +829,17 @@ textarea { min-height: 180px; }
   /* As on the home page: the race buttons, and a panel in the race's color */
   .results-band > div { grid-template-columns: minmax(0, 1fr) auto; padding: 76px 12px 0; }
   .results-band .seg > * { font-size: 17px; }
-  .results-title { margin: 14px -12px 0; padding: 13px var(--edge) 14px; background: color-mix(in srgb, var(--color) 82%, #000); color: #fff; }
+  .results-title { display: block; margin: 14px -12px 0; padding: 13px var(--edge) 14px; background: color-mix(in srgb, var(--color) 82%, #000); color: #fff; }
   .results-title h1 { font-size: 20px; line-height: 1.2; }
   .results-title .long { display: none; }
   .results-title p { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35; min-height: 1.35em; }
   .results-page { padding-top: 20px; }
+  .about-race { display: none; }
+  #about { flex: none; display: grid; place-items: center; width: 42px; height: 42px; margin: 0 calc(var(--edge) - 13px) 0 auto; padding: 0; border: 0; border-radius: var(--round); background: none; color: var(--ink); cursor: pointer; }
+  #about:is(:hover, [aria-expanded=true]) { background: var(--tab); }
+  #about svg { width: 22px; height: 22px; fill: currentColor; }
+  .folded:has(#about) { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .folded #about { grid-column: 4; }
 }
 
 /* The names in both boxes line up */
@@ -932,7 +944,7 @@ textarea { min-height: 180px; }
 @media (prefers-reduced-motion: reduce) { .main li > ul, .find-open path, .bar-off .top, .strip { transition: none; } .open .find-box { animation: none; } }
 
 @media print {
-  .top, .strip, .foot, .results-band .seg, .tools, .buttons, .records .button, .map { display: none !important; }
+  .top, .strip, .foot, .results-band .seg, .about-race, .tools, .buttons, .records .button, .map { display: none !important; }
   .records .later { display: table-row; }
   .band { background: none; }
   .band > div, .page { padding: 0 0 12px; }

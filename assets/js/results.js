@@ -429,6 +429,7 @@
     });
     get('gender').value = gender;
     drawSeason();
+    drawPages();
   }
 
   /* The bar under the title: a series' standings, and each race that counts
@@ -469,6 +470,17 @@
       add(course, {page: '/results/', course}, true);
     }
     add('All races', {page: '/results/', course: 'All'}, view === 'races' && course === 'All');
+  }
+
+  /* The link to a series' race is there only while one race is chosen. Curnow's
+     and Voyageur's pages have theirs from the start. */
+  function drawPages() {
+    if (view === 'finishers') return;
+    const to = view === 'races' && RESULTS.coursePages[course];
+    document.querySelectorAll('[data-page=race]').forEach((link) => {
+      link.hidden = !to;
+      if (to) link.href = to;
+    });
   }
 
   function remember() {
@@ -624,6 +636,22 @@
     if (e.key !== 'Escape' || get('search').value) return;
     showTools(false);
     get('filter').focus();
+  });
+  /* The menu of pages about this race, at the end of a phone's bar. */
+  function showAbout(on) {
+    get('about-list').hidden = !on;
+    get('about').setAttribute('aria-expanded', on);
+  }
+  document.addEventListener('click', (e) => {
+    showAbout(get('about').contains(e.target) && get('about-list').hidden);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || get('about-list').hidden) return;
+    showAbout(false);
+    get('about').focus();
+  });
+  document.querySelector('.strip').addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !e.relatedTarget.closest('#about, #about-list')) showAbout(false);
   });
   /* The bar goes along down the page, so the runners found may be above. */
   function toTop() {

@@ -10,7 +10,7 @@ layout: default
 {%- capture race_buttons -%}
   {%- for event in site.data.event-data -%}
     {%- assign key = event.series | default: event.race -%}
-    {%- if key == season -%}{%- assign color = event.color -%}{%- endif -%}
+    {%- if key == season -%}{%- assign color = event.color -%}{%- assign event_page = event.page -%}{%- endif -%}
     {%- if event.series -%}
     <a href="/{% if page.view == "standings" %}standings{% else %}results{% endif %}/{{ key }}-series" data-race="{{ key }}-series"
     {%- else -%}
@@ -19,13 +19,23 @@ layout: default
     {%- endif %} style="--color: {{ event.color }}"{% if key == season %} class="on" aria-current="true"{% endif %}>{{ event.slug | split: " " | first }}</a>
   {%- endfor -%}
 {%- endcapture -%}
+{%- comment -%}
+  Links to the page about the race, and to its series' page. They're buttons
+  beside the title, or on a phone, a menu at the end of the bar. results.js
+  gives a series' race its link, and hides it while there isn't only one race
+{%- endcomment -%}
+{%- capture race_page -%}<a data-page="race" {% if page.view %}hidden{% else %}href="{{ event_page }}"{% endif %}>View race page</a>{%- endcapture -%}
+{%- capture series_page -%}{% if page.view %}<a href="{{ event_page }}">View series page</a>{% endif %}{%- endcapture -%}
 <div id="results-page"{% if color %} style="--color: {{ color }}"{% endif %}>
 <div class="band results-band"><div>
   <nav class="seg" aria-label="Race" id="race-choice">{{ race_buttons }}</nav>
   <select id="year" aria-label="Year"></select>
   <div class="results-title">
-    <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
-    <p id="count" role="status"></p>
+    <div>
+      <h1 id="all-finishers">{{ page.article-title | default: page.title }}</h1>
+      <p id="count" role="status"></p>
+    </div>
+    <div class="about-race">{{ race_page }}{{ series_page }}</div>
   </div>
 </div></div>
 {%- comment -%}
@@ -47,6 +57,8 @@ layout: default
   {%- endfor -%}
   </div>
   {% include strip-menu.html %}
+  <button type="button" id="about" aria-label="More about this race" title="More about this race" aria-expanded="false" aria-controls="about-list"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+  <ul id="about-list" class="menu-list" hidden><li>{{ race_page }}</li>{% if page.view %}<li>{{ series_page }}</li>{% endif %}</ul>
   <section class="tools" id="tools" aria-label="Which runners to show" hidden>
     <input type="search" id="search" placeholder="Find a runner" aria-label="Search for a runner">
     <select id="gender" aria-label="Gender">
@@ -103,6 +115,8 @@ layout: default
 <script>
   const RESULTS = {
     race: {{ page.race | jsonify }}, view: {{ page.view | jsonify }}, built: '{{ built }}',
+    // The page of each course in a series, by the name results give it
+    coursePages: { {%- if page.view %}{% for course in site.data.courses %}{% assign course_page = site.pages | where: "course", course.id | first %}{% if course_page %}{{ course.name | jsonify }}: {{ course_page.url | jsonify }}, {% endif %}{% endfor %}{% endif -%} },
     // The day each Curnow and Voyageur was run, by year
     dates: {{ site.data.july-dates | jsonify }},
     // Years without results, such as {curnow: {2025: {date: '2025-07-12', reason: 'wildfire smoke'}}}
