@@ -24,8 +24,8 @@ layout: default
   beside the title, or on a phone, a menu at the end of the bar. results.js
   gives a series' race its link, and hides it while there isn't only one race
 {%- endcomment -%}
-{%- capture race_page -%}<a data-page="race" {% if page.view %}hidden{% else %}href="{{ event_page }}"{% endif %}>View race page</a>{%- endcapture -%}
-{%- capture series_page -%}{% if page.view %}<a href="{{ event_page }}">View series page</a>{% endif %}{%- endcapture -%}
+{%- capture race_page -%}<a data-page="race" {% if page.view %}hidden{% else %}href="{{ event_page }}"{% endif %}>Go to course</a>{%- endcapture -%}
+{%- capture series_page -%}{% if page.view %}<a href="{{ event_page }}">Go to series</a>{% endif %}{%- endcapture -%}
 <div id="results-page"{% if color %} style="--color: {{ color }}"{% endif %}>
 <div class="band results-band"><div>
   <nav class="seg" aria-label="Race" id="race-choice">{{ race_buttons }}</nav>
